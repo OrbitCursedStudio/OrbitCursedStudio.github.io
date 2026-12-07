@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/cactus-choir/?daily" style="--c: var(--cc)"><span class="ico">🌵</span><span><b>Cactus Choir</b><small id="d-cc">Today's rain, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/stampede-valet/?daily" style="--c: var(--sv)"><span class="ico">👾</span><span><b>Stampede Valet</b><small id="d-sv">Today's rush hour, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/puddle-jockey/?daily" style="--c: var(--pj)"><span class="ico">🍃</span><span><b>Puddle Jockey</b><small id="d-pj">Today's gutter, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/last-call/?daily" style="--c: var(--lc)"><span class="ico">☕</span><span><b>Last Call for Gravity</b><small id="d-lc">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -247,6 +248,22 @@
     </div>
 
     <div class="grid">
+      <article class="card cc" data-tags="phone quick">
+        <canvas class="art" id="art-cc" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Raindrop cascade</div>
+          <h3>Cactus Choir</h3>
+          <p class="tag">Rain at last. Grow cactus arms so each drop rolls down them, singing a note on every arm, and drips onto a thirsty flower. The lowest arm decides where it lands.</p>
+          <div class="stats" id="stats-cc"></div>
+          <div class="xp"><i id="xp-cc" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/cactus-choir/">PLAY</a>
+            <a class="btn" href="games/cactus-choir/?daily">DAILY RAIN</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card sv" data-tags="phone quick">
         <canvas class="art" id="art-sv" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -297,7 +314,6 @@
 
       <article class="card bb" data-tags="phone quick">
         <canvas class="art" id="art-bb" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Storm-night juggling</div>
           <h3>Bellhop Blackout</h3>
@@ -592,6 +608,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("cc", "cactus", "cactus.best", "cactus.daily", "Today's rain is");
 fill("sv", "valet", "valet.best", "valet.daily", "Today's rush is");
 fill("pj", "puddle", "puddle.best", "puddle.daily", "Today's race is");
 fill("lc", "lastcall", "lastcall.best", "lastcall.daily", "Today's shift is");
@@ -765,6 +782,25 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-cc"), (x, t) => { // Cactus Choir: a drop rolls down two arms and drips onto a flower
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a1840"); g.addColorStop(1, "#ff8a5c"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#4a2240"; x.beginPath(); x.moveTo(0, 185); x.lineTo(0, 140); x.lineTo(120, 140); x.lineTo(140, 120); x.lineTo(220, 120); x.lineTo(240, 150); x.lineTo(420, 150); x.lineTo(440, 110); x.lineTo(560, 110); x.lineTo(580, 140); x.lineTo(640, 140); x.lineTo(640, 185); x.fill();
+  x.fillStyle = "#d8a066"; x.fillRect(0, 185, W, 15);
+  x.fillStyle = "#4f9a4a"; x.beginPath(); x.roundRect ? x.roundRect(308, 30, 24, 160, 12) : x.rect(308, 30, 24, 160); x.fill();
+  x.lineCap = "round"; x.strokeStyle = "#4f9a4a"; x.lineWidth = 11;
+  const arms = [[308, 70, 268, 82], [308, 130, 218, 157]];
+  for (const [a, b, c, d] of arms) { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); }
+  x.fillStyle = "#ff8fb8"; for (const y of [60, 100, 140]) { x.beginPath(); x.arc(334, y, 4, 0, Math.PI * 2); x.fill(); }
+  // the drop: falls, rolls arm 1, drips, rolls arm 2, drips onto the flower
+  const k = (t * 0.45) % 1, P = [[300, 0], [300, 64], [268, 76], [268, 124], [218, 150], [218, 172]], seg = Math.min(4.999, k * 5), i = Math.floor(seg), f = seg - i;
+  const dx = P[i][0] + (P[i + 1][0] - P[i][0]) * f, dy = P[i][1] + (P[i + 1][1] - P[i][1]) * f;
+  x.fillStyle = "#9fd4ff"; x.beginPath(); x.arc(dx, dy, 6, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#b5653a"; x.fillRect(208, 178, 20, 9);
+  const open = k > 0.95 ? 1.3 : 1;
+  x.fillStyle = "#ff6fa8"; for (let p = 0; p < 5; p++) { const a = p / 5 * Math.PI * 2 + t * 0.5; x.beginPath(); x.ellipse(218 + Math.cos(a) * 7 * open, 168 + Math.sin(a) * 7 * open, 7, 4.5, a, 0, Math.PI * 2); x.fill(); }
+  x.fillStyle = "#fff2a8"; x.beginPath(); x.arc(218, 168, 4.5, 0, Math.PI * 2); x.fill();
+  if (i === 1 || i === 3) { x.fillStyle = "#ffe08a"; x.font = "900 18px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("♪", dx - 6, dy - 16); }
+});
 runWhenVisible(document.getElementById("art-sv"), (x, t) => { // Stampede Valet: two monsters cross the yard on chalk lanes and just miss
   x.fillStyle = "#1a2329"; x.fillRect(0, 0, W, H);
   for (let r = 0; r < 10; r++) for (let c = 0; c < 12; c++) { x.fillStyle = (r * 7 + c * 5) % 3 ? "#242d36" : "#2c363f"; x.fillRect(c * 56 + (r % 2) * 28 - 28, r * 22, 54, 20); }

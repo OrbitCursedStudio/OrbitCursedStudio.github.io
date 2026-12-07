@@ -64,6 +64,10 @@
 /games/stampede-valet/*
 !/games/stampede-valet/index.html
 !/games/stampede-valet/game.js
+!/games/cactus-choir/
+/games/cactus-choir/*
+!/games/cactus-choir/index.html
+!/games/cactus-choir/game.js
 
 # never
 *.env
