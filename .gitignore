@@ -28,6 +28,10 @@
 /games/one-way-ghost/*
 !/games/one-way-ghost/index.html
 !/games/one-way-ghost/game.js
+!/games/tether-toast/
+/games/tether-toast/*
+!/games/tether-toast/index.html
+!/games/tether-toast/game.js
 
 # never
 *.env

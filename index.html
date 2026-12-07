@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -222,6 +222,7 @@
       <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico">👻</span><span><b>Ghost Lap · Daily Track</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk · Daily Shift</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost · Daily House</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go">Play ›</span></a>
+      <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast · Daily Campfire</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press · Daily Puzzle</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go">Play ›</span></a>
     </div>
   </section>
@@ -238,6 +239,22 @@
     </div>
 
     <div class="grid">
+      <article class="card tt" data-tags="phone quick">
+        <canvas class="art" id="art-tt" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Swing &amp; toast</div>
+          <h3>Tether &amp; Toast</h3>
+          <p class="tag">A marshmallow on a string. Hold it over the campfire until it's golden, dodge the flare-ups, and swing hard if it catches fire.</p>
+          <div class="stats" id="stats-tt"></div>
+          <div class="xp"><i id="xp-tt" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/tether-toast/">PLAY</a>
+            <a class="btn" href="games/tether-toast/?daily">DAILY FIRE</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card ow" data-tags="phone quick">
         <canvas class="art" id="art-ow" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -446,6 +463,7 @@ fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
 fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
+fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
 (function () {
@@ -611,6 +629,20 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-tt"), (x, t) => { // Tether & Toast: a marshmallow swings on a string over a campfire, slowly turning golden
+  x.fillStyle = "#0c1230"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 30; i++) { x.fillStyle = "#ffffff" + ((i * 41) % 60 + 30).toString(16); x.fillRect((i * 97) % W, (i * 31) % 120, 1.5, 1.5); }
+  const g = x.createRadialGradient(320, 196, 4, 320, 196, 150); g.addColorStop(0, "#ff9a3d88"); g.addColorStop(1, "#ff9a3d00"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#4a2c1d"; x.fillRect(250, 186, 140, 10);
+  for (let i = 0; i < 7; i++) { const fx = 262 + i * 19, fh = 18 + Math.sin(t * 7 + i * 1.7) * 6 + (i % 3) * 4; x.fillStyle = i % 2 ? "#ff7a3d" : "#ffb84d"; x.beginPath(); x.moveTo(fx - 7, 188); x.quadraticCurveTo(fx, 188 - fh * 1.5, fx + 7, 188); x.fill(); }
+  const tipX = 300 + Math.sin(t * 0.9) * 40, tipY = 52, a = Math.sin(t * 2.1) * 0.5, mx = tipX + Math.sin(a) * 70, my = tipY + Math.cos(a) * 70;
+  x.strokeStyle = "#8a5a35"; x.lineWidth = 5; x.lineCap = "round"; x.beginPath(); x.moveTo(480, 150); x.lineTo(tipX, tipY); x.stroke();
+  x.strokeStyle = "#e9e3d0aa"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(tipX, tipY); x.lineTo(mx, my - 14); x.stroke();
+  const k = (t * 0.12) % 1, c = [Math.round(250 - k * 30), Math.round(247 - k * 80), Math.round(240 - k * 170)];
+  x.fillStyle = `rgb(${c.join(",")})`; x.beginPath(); x.roundRect ? x.roundRect(mx - 14, my - 13, 28, 26, 8) : x.rect(mx - 14, my - 13, 28, 26); x.fill();
+  x.fillStyle = "#3b2a1d"; x.fillRect(mx - 7, my - 4, 3, 3); x.fillRect(mx + 4, my - 4, 3, 3);
+  x.strokeStyle = "#3b2a1d"; x.lineWidth = 1.5; x.beginPath(); x.arc(mx, my + 2, 4, 0.3, Math.PI - 0.3); x.stroke();
+});
 (function () { // One-Way Ghost: a ghost drifts a fixed route through a 6x3 house; every dashed wall it crosses seals solid
   const C = 6, R = 3, s = 48, bx = 320 - C * s / 2, by = 100 - R * s / 2;
   const route = [[1, 0], [0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [1, 2], [0, 2], [0, 3], [1, 3], [1, 4], [0, 4], [0, 5], [1, 5], [2, 5]];
