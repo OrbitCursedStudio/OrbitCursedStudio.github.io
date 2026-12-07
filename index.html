@@ -941,7 +941,7 @@
         </div>
       </article>
 
-      <article class="card inf" data-cat="adventure" data-tags="">
+      <article class="card inf" data-cat="adventure" data-tags="phone">
         <canvas class="art" id="art-inf" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">DEMO</span>
         <div class="body">
@@ -1115,7 +1115,7 @@ fill("rr", "rivet", "rivet.best", "rivet.daily", "Today's yard is");
   setPills("cb", pills);
 })();
 // The Unity and Godot games keep their saves in the browser's game storage, so their cards say what they need.
-setPills("inf", [pill("🖥 Best on a computer"), pill("Keyboard, mouse or gamepad")]);
+setPills("inf", [pill("📱 Touch controls on phones"), pill("Keyboard, mouse or gamepad")]);
 setPills("tue", [pill("🖥 Best on a computer"), pill("Keyboard · headphones")]);
 setPills("pp", [pill("🖥 Best on a computer"), pill("Mouse + keyboard or gamepad")]);
 document.getElementById("today").textContent = `${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} · the same challenge for everyone, new every day.`;
