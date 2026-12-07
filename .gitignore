@@ -5,6 +5,17 @@
 !/index.html
 !/README.md
 !/LICENSE
+!/favicon.svg
+!/favicon-32.png
+!/apple-touch-icon.png
+!/og.png
+# finished games that live inside the site (protected builds only)
+!/games/
+/games/*
+!/games/peel-the-planet/
+/games/peel-the-planet/*
+!/games/peel-the-planet/index.html
+!/games/peel-the-planet/Build/
 
 # never
 *.env

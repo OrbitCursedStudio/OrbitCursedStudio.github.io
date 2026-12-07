@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07060f">
+  <meta name="description" content="Peel the Planet by Orbit Cursed Studio: peel tiny planets layer by layer from a cozy reclamation ship.">
+  <title>Peel the Planet · Orbit Cursed Studio</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script>
+    // Only runs on the studio's own site, never inside another site's frame.
+    (function () {
+      var ok = ["orbitcursedstudio.github.io", "localhost", "127.0.0.1"];
+      var home = "https://orbitcursedstudio.github.io/";
+      try { if (window.top !== window.self) { window.top.location.href = home; } } catch (e) { location.href = home; }
+      if (ok.indexOf(location.hostname) < 0) location.replace(home);
+    })();
+  </script>
+  <style>
+    :root { --bg: #07060f; --line: #2a2448; --text: #efe9ff; --dim: #8d87b0; --acc: #f2a541; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+                 font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overscroll-behavior: none; }
+    /* starfield + purple glow behind the game (same look as the studio hub) */
+    body { position: fixed; inset: 0; display: flex; flex-direction: column;
+           background: radial-gradient(900px 500px at 50% 0%, #1c1238 0%, transparent 70%),
+                       radial-gradient(1px 1px at 12% 22%, #fff8 50%, transparent 51%),
+                       radial-gradient(1px 1px at 78% 14%, #fff6 50%, transparent 51%),
+                       radial-gradient(1px 1px at 33% 78%, #fff5 50%, transparent 51%),
+                       radial-gradient(1px 1px at 88% 66%, #fff7 50%, transparent 51%),
+                       radial-gradient(1px 1px at 54% 40%, #fff4 50%, transparent 51%),
+                       var(--bg); }
+    #bar { flex: 0 0 auto; height: 44px; display: flex; align-items: center; justify-content: space-between;
+           padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+           margin-top: env(safe-area-inset-top); }
+    #bar a { color: var(--dim); text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: .5px; }
+    #bar a:hover { color: var(--text); }
+    #bar .title { font-weight: 900; letter-spacing: 4px; color: var(--acc); font-size: 13px; }
+    #fs { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 8px; padding: 6px 10px;
+          font: 700 12px system-ui, sans-serif; cursor: pointer; visibility: hidden; }
+    #fs:hover { color: var(--text); border-color: var(--acc); }
+    /* the game keeps 16:9 and fits the space under the bar */
+    #stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+             padding: 0 max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+    #frame { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100dvh - 56px) * 16 / 9)); max-height: 100%;
+             border-radius: 10px; overflow: hidden; background: #0b1016;
+             box-shadow: 0 0 0 1px var(--line), 0 20px 60px #000c, 0 0 80px #f2a5411f; }
+    #game { width: 100%; height: 100%; display: block; background: #0b1016; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+               color: #e8dcc4; text-align: center; padding: 16px; }
+    #loading h1 { margin: 0; font-size: clamp(20px, 4vw, 30px); letter-spacing: 0.18em; font-weight: 700; }
+    #lb { width: min(360px, 70%); height: 8px; border-radius: 4px; background: #1d2732; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: var(--acc); transition: width 0.2s; }
+    #status { font-size: 13px; color: #9aa7b4; max-width: 520px; }
+    #needs { display: none; font-size: 15px; color: var(--acc); max-width: 520px; }
+    @media (max-width: 520px) { #bar .title { display: none; } #stage { padding-left: 6px; padding-right: 6px; } }
+    @media (max-height: 500px) { #bar { height: 30px; } #fs { padding: 3px 8px; } #stage { padding-bottom: 6px; } #frame { width: min(100%, calc((100dvh - 36px) * 16 / 9)); } }
+  </style>
+</head>
+<body>
+  <div id="bar">
+    <a href="../../" title="Back to all games">← Orbit Cursed Studio</a>
+    <span class="title">PEEL THE PLANET</span>
+    <button id="fs" type="button" title="Fullscreen">⛶ Fullscreen</button>
+  </div>
+  <div id="stage">
+    <div id="frame">
+      <canvas id="game" tabindex="-1"></canvas>
+      <div id="loading">
+        <h1>PEEL THE PLANET</h1>
+        <div id="lb"><div id="fill"></div></div>
+        <div id="status">Loading the ship. Your progress is saved in this browser. Private windows may not keep it.</div>
+        <div id="needs">This game needs a keyboard and mouse, or a controller. It cannot be played by touch yet.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var canvas = document.querySelector("#game");
+    var buildUrl = "Build";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/Web.data.unityweb",
+      frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+      codeUrl: buildUrl + "/Web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      fullscreenElementID: "frame",
+      companyName: "Orbital Reclamation Co",
+      productName: "Peel The Planet",
+      productVersion: "0.10.0",
+      autoSyncPersistentDataPath: true,   // saves reach the browser's storage as soon as each file closes
+      showBanner: function (message, type) {
+        if (type === "error") { document.querySelector("#status").textContent = message; document.querySelector("#loading").style.display = "flex"; }
+        else console.warn(message);
+      },
+    };
+    // A phone or tablet with only a touch screen is told before the game starts.
+    var touchOnly = !!(window.matchMedia && matchMedia("(any-pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches);
+    if (touchOnly) document.querySelector("#needs").style.display = "block";
+
+    var script = document.createElement("script");
+    script.src = buildUrl + "/Web.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        document.querySelector("#fill").style.width = (100 * progress) + "%";
+      }).then(function (instance) {
+        var loading = document.querySelector("#loading");
+        if (touchOnly) {
+          // The note stays over the game until it is touched away, in case a controller is in hand after all.
+          document.querySelector("#lb").style.display = "none";
+          document.querySelector("#status").textContent = "Touch here to go on with a controller.";
+          loading.style.background = "rgba(11, 16, 22, 0.85)";
+          loading.addEventListener("pointerdown", function () { loading.style.display = "none"; canvas.focus(); });
+        } else {
+          loading.style.display = "none";
+        }
+        var fs = document.querySelector("#fs");
+        fs.style.visibility = "visible";
+        fs.onclick = function () { instance.SetFullscreen(1); canvas.focus(); };
+        canvas.focus();
+      }).catch(function (message) {
+        document.querySelector("#status").textContent = "The game could not start in this browser: " + message;
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

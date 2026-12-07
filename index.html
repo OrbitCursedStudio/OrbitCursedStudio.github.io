@@ -3,152 +3,355 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Orbit Cursed Studio — free original browser games: Infinity, Curfew Buck, TUESDAY, Swap Runner and Riffle Press. No install, play on phone or computer.">
-  <meta name="theme-color" content="#0b0a12">
-  <title>Orbit Cursed Studio · Free browser games</title>
+  <title>Orbit Cursed Studio · Free original browser games</title>
+  <meta name="description" content="Orbit Cursed Studio makes strange little original games you can play free in your browser, on phone or computer: Infinity, Curfew Buck, TUESDAY, Peel the Planet, Swap Runner and Riffle Press.">
+  <meta name="theme-color" content="#07060f">
+  <link rel="canonical" href="https://orbitcursedstudio.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- link previews (Discord, iMessage, X, Facebook...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit Cursed Studio">
+  <meta property="og:title" content="Orbit Cursed Studio · Free original browser games">
+  <meta property="og:description" content="Strange little games you can play right now. No install, no account: phone or computer.">
+  <meta property="og:url" content="https://orbitcursedstudio.github.io/">
+  <meta property="og:image" content="https://orbitcursedstudio.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orbit Cursed Studio: a ringed planet over a starfield">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root { --bg: #0b0a12; --card: #15132a; --line: #2a2748; --text: #f1edff; --dim: #8d87b0;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; }
+    :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
+            --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -200px, #1d1840, var(--bg));
-           color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
            -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-    main { max-width: 1180px; margin: 0 auto; padding: 36px 16px 56px; }
-    header { text-align: center; margin-bottom: 30px; }
-    .logo { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: var(--inf); text-transform: uppercase; }
-    h1 { margin: 2px 0 0; font-size: clamp(34px, 8vw, 60px); font-weight: 900; letter-spacing: 1px; line-height: 1.05;
-         background: linear-gradient(90deg, var(--inf), var(--sr), var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    header p { margin: 8px 0 0; color: var(--dim); }
-    .today { margin: 18px auto 0; display: inline-block; padding: 8px 16px; border: 1px solid var(--line);
-             border-radius: 999px; color: var(--hot); font-weight: 700; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden;
-            display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
-    .card:hover { transform: translateY(-4px); }
-    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); } .card.cb:hover { border-color: var(--cb); } .card.inf:hover { border-color: var(--inf); } .card.tue:hover { border-color: var(--tue); }
-    .cb h2 { color: var(--cb); } .cb .btn.main { background: var(--cb); } .cb .xp > i { background: var(--cb); }
-    .inf h2 { color: var(--inf); } .inf .btn.main { background: var(--inf); }
-    .tue h2 { color: #e8e4d8; letter-spacing: 3px; } .tue .btn.main { background: var(--tue); color: #fff; }
-    .badge { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--bg); border-radius: 6px; padding: 2px 7px; vertical-align: middle; margin-left: 6px; }
-    .cb .badge { background: var(--cb); } .inf .badge { background: var(--inf); } .tue .badge { background: var(--tue); color: #fff; letter-spacing: .5px; }
-    .art { height: 190px; display: block; width: 100%; background: #08070f; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+
+    /* ---- top navigation ---- */
+    nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          background: #07060fcc; border-bottom: 1px solid #ffffff0d; padding-top: env(safe-area-inset-top); }
+    nav .wrap { height: 60px; display: flex; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; letter-spacing: .5px; white-space: nowrap; }
+    .brand svg { width: 30px; height: 30px; flex: none; }
+    .links { margin-left: auto; display: flex; gap: 4px; }
+    .links a { text-decoration: none; color: var(--dim); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 10px; }
+    .links a:hover { color: var(--text); background: #ffffff0d; }
+    .links a.cta { color: var(--bg); background: var(--text); }
+    .links a.cta:hover { background: #fff; }
+
+    /* ---- hero ---- */
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid #ffffff0a;
+            background: radial-gradient(900px 520px at 70% 10%, #2a1650 0%, transparent 65%),
+                        radial-gradient(700px 400px at 10% 90%, #0d2a3a 0%, transparent 70%), var(--bg); }
+    #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 24px;
+                  padding-top: 64px; padding-bottom: 70px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px;
+              text-transform: uppercase; color: var(--acc2); }
+    .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    h1 { margin: 12px 0 14px; font-size: clamp(38px, 6.4vw, 74px); line-height: 1.02; font-weight: 900; letter-spacing: -1px; }
+    h1 span { background: linear-gradient(90deg, var(--acc), var(--acc2) 55%, var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; max-width: 540px; color: #c9c3e6; font-size: 18px; }
+    .heroBtns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .big { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; padding: 14px 22px;
+           border-radius: 14px; border: 2px solid var(--line); background: #0f0d20; }
+    .big.main { background: linear-gradient(90deg, var(--acc), #7d5bff); border: none; color: #fff; box-shadow: 0 10px 30px #7d5bff44; }
+    .big:hover { filter: brightness(1.12); } .big:active { transform: scale(.98); }
+    .facts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--dim); font-size: 14px; font-weight: 600; }
+    .facts b { color: var(--text); font-size: 20px; display: block; line-height: 1.1; }
+    .planet { width: 100%; max-width: 420px; justify-self: center; aspect-ratio: 1; }
+
+    /* ---- sections ---- */
+    main > section { margin-top: 64px; }
+    .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    h2.sec { margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 900; letter-spacing: -.5px; }
+    .sub { margin: 4px 0 0; color: var(--dim); }
+
+    /* daily strip */
+    .dailies { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .daily { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 18px; text-decoration: none;
+             background: linear-gradient(135deg, var(--card2), var(--card)); border: 1px solid var(--line); }
+    .daily:hover { border-color: var(--c); }
+    .daily .ico { width: 54px; height: 54px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 26px;
+                  background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+    .daily b { display: block; font-size: 17px; }
+    .daily small { display: block; color: var(--dim); font-size: 14px; }
+    .daily .go { margin-left: auto; font-weight: 900; color: var(--c); white-space: nowrap; }
+
+    /* filters */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font: 700 14px system-ui, sans-serif; color: var(--dim); background: #0f0d20; border: 1px solid var(--line);
+            padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+    .chip:hover { color: var(--text); }
+    .chip[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+
+    /* game cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card { --c: var(--acc); position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+            display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
+    .card[hidden] { display: none; }
+    .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); }
+    .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
+    .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
+              border-radius: 8px; background: var(--c); color: #0b0a12; }
+    .tue .ribbon { color: #fff; }
     .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    h2 { margin: 0; font-size: 26px; font-weight: 900; }
-    .sr h2 { color: var(--sr); } .rp h2 { color: var(--rp); }
-    .tag { margin: 0; color: var(--text); }
+    .card h3 { margin: 0; font-size: 26px; font-weight: 900; color: var(--c); line-height: 1.15; }
+    .tue h3 { color: #e8e4d8; letter-spacing: 3px; }
+    .genre { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+    .tag { margin: 0; color: #ddd8f3; }
     .stats { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #0d0c1c; border: 1px solid var(--line); color: var(--dim); }
+    .pill { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #0b0a18; border: 1px solid var(--line); color: var(--dim); }
     .pill.on { color: var(--hot); border-color: #5a4320; }
     .pill.done { color: var(--sr2); border-color: #23502f; }
-    .xp { height: 8px; border-radius: 99px; background: #0d0c1c; overflow: hidden; }
-    .xp > i { display: block; height: 100%; border-radius: 99px; }
-    .sr .xp > i { background: var(--sr2); } .rp .xp > i { background: var(--rp); }
+    .xp { height: 8px; border-radius: 99px; background: #0b0a18; overflow: hidden; }
+    .xp > i { display: block; height: 100%; border-radius: 99px; background: var(--c); }
     .buttons { display: flex; gap: 10px; margin-top: auto; padding-top: 6px; }
     .btn { flex: 1; text-align: center; text-decoration: none; font-weight: 800; padding: 13px 10px; border-radius: 14px;
            border: 2px solid var(--line); color: var(--text); background: #0f0e20; }
-    .btn.main { color: #0b0a12; border: none; }
-    .sr .btn.main { background: var(--sr); } .rp .btn.main { background: var(--rp); }
-    .btn:hover { filter: brightness(1.1); }
-    .btn:active { transform: scale(0.98); }
-    footer { margin-top: 40px; text-align: center; color: var(--dim); font-size: 13px; }
-    /* Phones: a touch of extra breathing room and bigger tap targets. */
-    @media (max-width: 560px) {
-      main { padding: 24px 12px 44px; }
-      .art { height: 150px; }
-      .body { padding: 16px 16px 18px; }
-      h2 { font-size: 23px; }
-      .btn { padding: 15px 10px; }
+    .btn.main { color: #0b0a12; border: none; background: var(--c); }
+    .tue .btn.main { color: #fff; }
+    .btn:hover { filter: brightness(1.1); } .btn:active { transform: scale(.98); }
+
+    /* coming soon */
+    .soon { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px;
+            border: 1px dashed var(--line); color: var(--dim); }
+    .soon b { color: var(--text); }
+
+    /* about */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .about p { margin: 0 0 14px; color: #ccc6e8; }
+    .promise { display: grid; gap: 12px; }
+    .promise div { display: flex; gap: 14px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+    .promise span { font-size: 24px; line-height: 1; }
+    .promise b { display: block; } .promise small { color: var(--dim); font-size: 14px; }
+
+    footer { margin-top: 70px; border-top: 1px solid #ffffff0d; padding: 28px 0 calc(34px + env(safe-area-inset-bottom)); color: var(--dim); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+    footer nav { position: static; background: none; border: 0; backdrop-filter: none; padding: 0; display: flex; gap: 18px; }
+    footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 48px; }
+      .planet { position: absolute; right: -60px; top: 10px; width: 230px; opacity: .45; pointer-events: none; }
+      .about { grid-template-columns: 1fr; }
     }
+    @media (max-width: 560px) {
+      nav .wrap { height: 54px; gap: 10px; }
+      .brand span { font-size: 15px; }
+      .links a { padding: 8px 9px; font-size: 13px; }
+      .links a.hide-s { display: none; }
+      .lead { font-size: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .art { height: 160px; }
+      .body { padding: 16px 16px 18px; }
+      .card h3 { font-size: 23px; }
+      .btn { padding: 15px 10px; }
+      main > section { margin-top: 48px; }
+    }
+    @media (max-width: 380px) { .brand span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .card:hover { transition: none; transform: none; } }
   </style>
 </head>
 <body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Orbit Cursed Studio, top of page">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06dff"/><stop offset="1" stop-color="#4df3ff"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="15" fill="url(#lg)"/><ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="#ffd166" stroke-width="3.5" transform="rotate(-22 32 32)"/><circle cx="56" cy="21" r="3.5" fill="#ff6a3d"/></svg>
+      <span>Orbit Cursed Studio</span>
+    </a>
+    <div class="links">
+      <a href="#games">Games</a>
+      <a href="#daily" class="hide-s">Daily</a>
+      <a href="#about">About</a>
+      <a href="#games" class="cta">Play</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Indie game studio</div>
+      <h1>Strange little games.<br><span>Free in your browser.</span></h1>
+      <p class="lead">Original games built by one small studio. No install and no account: they run right here, on your phone or your computer.</p>
+      <div class="heroBtns">
+        <a class="big main" href="#games">▶ Browse the games</a>
+        <a class="big" href="#daily">☀ Today's daily challenges</a>
+      </div>
+      <div class="facts">
+        <div><b id="nGames">6</b>games to play</div>
+        <div><b>2</b>daily challenges</div>
+        <div><b>$0</b>free, always</div>
+      </div>
+    </div>
+    <svg class="planet" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9a8ff"/><stop offset=".45" stop-color="#7d4bd6"/><stop offset="1" stop-color="#1b0f3a"/></radialGradient>
+        <radialGradient id="glow" r=".5"><stop offset="0" stop-color="#b06dff55"/><stop offset="1" stop-color="#b06dff00"/></radialGradient>
+        <clipPath id="front"><rect x="0" y="200" width="400" height="200"/></clipPath>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+      <ellipse cx="200" cy="200" rx="185" ry="54" fill="none" stroke="#ffd16655" stroke-width="10" transform="rotate(-18 200 200)"/>
+      <circle cx="200" cy="200" r="104" fill="url(#pg)"/>
+      <path d="M120 170 q40 -20 80 0 t80 0" stroke="#ffffff22" stroke-width="9" fill="none"/>
+      <path d="M110 220 q50 18 95 0 t85 4" stroke="#00000033" stroke-width="12" fill="none"/>
+      <g clip-path="url(#front)" transform="rotate(-18 200 200)"><ellipse cx="200" cy="200" rx="185" ry="54" fill="none" stroke="#ffd166" stroke-width="10"/></g>
+      <g><circle r="9" fill="#ff6a3d"><animateMotion dur="9s" repeatCount="indefinite" path="M15 260 A185 54 -18 1 1 385 140 A185 54 -18 1 1 15 260"/></circle></g>
+    </svg>
+  </div>
+</header>
+
 <main>
-  <header>
-    <div class="logo">Orbit Cursed Studio</div>
-    <h1>PLAY NOW</h1>
-    <p>Original games you can play right now. No install — phone or computer.</p>
-    <div class="today" id="today">New daily challenges every day</div>
-  </header>
-
-  <section class="grid">
-    <article class="card inf">
-      <canvas class="art" id="art-inf" width="600" height="190" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Infinity <span class="badge">DEMO</span></h2>
-        <p class="tag">A hardcore pixel-art climb up a tower that swallowed dying worlds. Light the seals on each floor, read the boss's warnings, take the Stair up. Die and the save is gone.</p>
-        <div class="stats" id="stats-inf"></div>
-        <div class="buttons">
-          <a class="btn main" href="infinity-demo/">PLAY</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card cb">
-      <canvas class="art" id="art-cb" width="600" height="190" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Curfew Buck <span class="badge">STORY</span></h2>
-        <p class="tag">A top-down comedy stealth hunt. Bowhunt the deer eating the subdivision's hostas, sell the meat, save Grandpa's woods. Don't let your ex see you.</p>
-        <div class="stats" id="stats-cb"></div>
-        <div class="buttons">
-          <a class="btn main" href="curfew-buck/">PLAY</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card tue">
-      <canvas class="art" id="art-tue" width="600" height="190" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>TUESDAY <span class="badge">HORROR</span></h2>
-        <p class="tag">A side-view psychological horror game. It is your first week at Heldwell, and your first week is your last. Finish your tasks, keep your head down, and don't get caught.</p>
-        <div class="stats" id="stats-tue"></div>
-        <div class="buttons">
-          <a class="btn main" href="tuesday-game/">PLAY</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card sr">
-      <canvas class="art" id="art-sr" width="600" height="190" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Swap Runner</h2>
-        <p class="tag">You have no weapon. Click two moving things and they swap their motion: fling enemies into walls and each other.</p>
-        <div class="stats" id="stats-sr"></div>
-        <div class="xp"><i id="xp-sr" style="width:0"></i></div>
-        <div class="buttons">
-          <a class="btn main" href="swap-runner/">PLAY</a>
-          <a class="btn" href="swap-runner/?daily" id="daily-sr">DAILY RUN</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card rp">
-      <canvas class="art" id="art-rp" width="600" height="190" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Riffle Press</h2>
-        <p class="tag">A one-thumb puzzle. Two belts, one track: choose which belt goes next, merge, beat and chain. Don't jam.</p>
-        <div class="stats" id="stats-rp"></div>
-        <div class="xp"><i id="xp-rp" style="width:0"></i></div>
-        <div class="buttons">
-          <a class="btn main" href="riffle-press/">PLAY</a>
-          <a class="btn" href="riffle-press/?daily" id="daily-rp">DAILY PUZZLE</a>
-        </div>
-      </div>
-    </article>
+  <section id="daily" class="wrap">
+    <div class="head">
+      <div><h2 class="sec">Today's daily challenges</h2><p class="sub" id="today">Same puzzle for everyone, new every day.</p></div>
+    </div>
+    <div class="dailies">
+      <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico">⚡</span><span><b>Swap Runner · Daily Run</b><small id="d-sr">One try at today's arena</small></span><span class="go">Play ›</span></a>
+      <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press · Daily Puzzle</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go">Play ›</span></a>
+    </div>
   </section>
 
-  <footer>Progress is saved in this browser only. © 2026 Orbit Cursed Studio. All rights reserved.</footer>
+  <section id="games" class="wrap">
+    <div class="head">
+      <div><h2 class="sec">Games</h2><p class="sub">Tap a card to play. Your progress stays in this browser.</p></div>
+      <div class="chips" role="group" aria-label="Filter games">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="phone" aria-pressed="false">📱 Plays on phones</button>
+        <button class="chip" data-f="quick" aria-pressed="false">Quick play</button>
+        <button class="chip" data-f="story" aria-pressed="false">Story</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card cb" data-tags="phone story">
+        <canvas class="art" id="art-cb" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">STORY</span>
+        <div class="body">
+          <div class="genre">Comedy stealth</div>
+          <h3>Curfew Buck</h3>
+          <p class="tag">Bowhunt the deer eating the subdivision's hostas, sell the meat, save Grandpa's woods. Don't let your ex see you.</p>
+          <div class="stats" id="stats-cb"></div>
+          <div class="buttons"><a class="btn main" href="curfew-buck/">PLAY</a></div>
+        </div>
+      </article>
+
+      <article class="card pp" data-tags="story">
+        <canvas class="art" id="art-pp" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Cozy 3D</div>
+          <h3>Peel the Planet</h3>
+          <p class="tag">Peel tiny planets layer by layer from a cozy reclamation ship. Sell what comes off, upgrade your blade, and find out what the company buried inside them.</p>
+          <div class="stats" id="stats-pp"></div>
+          <div class="buttons"><a class="btn main" href="games/peel-the-planet/">PLAY</a></div>
+        </div>
+      </article>
+
+      <article class="card tue" data-tags="story">
+        <canvas class="art" id="art-tue" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">HORROR</span>
+        <div class="body">
+          <div class="genre">Psychological horror</div>
+          <h3>TUESDAY</h3>
+          <p class="tag">It is your first week at Heldwell, and your first week is your last. Finish your tasks, keep your head down, and don't get caught.</p>
+          <div class="stats" id="stats-tue"></div>
+          <div class="buttons"><a class="btn main" href="tuesday-game/">PLAY</a></div>
+        </div>
+      </article>
+
+      <article class="card inf" data-tags="">
+        <canvas class="art" id="art-inf" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">DEMO</span>
+        <div class="body">
+          <div class="genre">Pixel-art roguelike</div>
+          <h3>Infinity</h3>
+          <p class="tag">A hardcore climb up a tower that swallowed dying worlds. Light the seals on each floor, read the boss's warnings, take the Stair up. Die and the save is gone.</p>
+          <div class="stats" id="stats-inf"></div>
+          <div class="buttons"><a class="btn main" href="infinity-demo/">PLAY</a></div>
+        </div>
+      </article>
+
+      <article class="card sr" data-tags="phone quick">
+        <canvas class="art" id="art-sr" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">ARCADE</span>
+        <div class="body">
+          <div class="genre">Arcade</div>
+          <h3>Swap Runner</h3>
+          <p class="tag">You have no weapon. Tap two moving things and they swap their motion: fling enemies into walls and each other.</p>
+          <div class="stats" id="stats-sr"></div>
+          <div class="xp"><i id="xp-sr" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="swap-runner/">PLAY</a>
+            <a class="btn" href="swap-runner/?daily">DAILY RUN</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rp" data-tags="phone quick">
+        <canvas class="art" id="art-rp" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">PUZZLE</span>
+        <div class="body">
+          <div class="genre">One-thumb puzzle</div>
+          <h3>Riffle Press</h3>
+          <p class="tag">Two belts, one track: choose which belt goes next, merge, beat and chain. Don't jam.</p>
+          <div class="stats" id="stats-rp"></div>
+          <div class="xp"><i id="xp-rp" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="riffle-press/">PLAY</a>
+            <a class="btn" href="riffle-press/?daily">DAILY PUZZLE</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="soon"><b>More on the way.</b> New games land here as they are finished, each one free to play.</div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="head"><h2 class="sec">About the studio</h2></div>
+    <div class="about">
+      <div>
+        <p><b>Orbit Cursed Studio</b> is a tiny independent studio making original games: arcade toys, puzzles, comedy, horror and cozy worlds. Every game here is our own idea, built from scratch.</p>
+        <p>They are made to be picked up in a minute and played anywhere. Most run on a phone held either way as well as on a computer, and the rest say so on their card.</p>
+        <p>Your progress, streaks and unlocks are saved in this browser on this device, so there is nothing to sign up for.</p>
+      </div>
+      <div class="promise">
+        <div><span>🎮</span><p><b>Free to play</b><small>Every game on this site is free. No paywalls in the middle of a run.</small></p></div>
+        <div><span>⚖️</span><p><b>Fair by design</b><small>No loot boxes, no fake countdowns, no pressure to pay. Dailies and streaks are just for fun.</small></p></div>
+        <div><span>🔒</span><p><b>No account, no tracking</b><small>We don't ask who you are. Saves live on your device only.</small></p></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Orbit Cursed Studio. All rights reserved.</div>
+    <nav aria-label="Footer"><a href="#games">Games</a><a href="#daily">Daily</a><a href="#about">About</a><a href="#top">Top ↑</a></nav>
+  </div>
+</footer>
 
 <script>
 "use strict";
-// Read each game's progress from this browser (same site, so the games' saved data is visible here).
+// ---------- progress from this browser (same site, so the games' saved data is visible here) ----------
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const day = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
 const gap = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
 const xpNeeded = (level) => Math.round(150 * Math.pow(level, 1.3)); // same curve as the games
 
-// Saved data is never trusted: every value is checked to be a whole number or a date, and pills
-// are built with textContent (never innerHTML), so nothing stored can run as code on this page.
+// Saved data is never trusted: every value is checked to be a whole number or a date, and all text
+// is set with textContent (never innerHTML), so nothing stored can run as code on this page.
 const int = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : 0);
 const isDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 function profile(prefix) {
@@ -161,17 +364,17 @@ function profile(prefix) {
     missionsDone: Array.isArray(raw.daily) ? raw.daily.filter((m) => m && m.done === true).length : 0,
   };
 }
-
 function pill(text, cls) {
   const s = document.createElement("span");
   s.className = "pill" + (cls ? " " + cls : "");
   s.textContent = text;
   return s;
 }
+const setPills = (id, pills) => document.getElementById("stats-" + id).replaceChildren(...pills);
 
 function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   const p = profile(prefix), best = int(get(bestKey)), daily = int(get(`${dailyPrefix}.${day}`));
-  const pills = [];
+  const pills = [pill("📱 Phone + computer")];
   if (p && p.runs) {
     pills.push(pill(`Level ${p.level}`));
     if (best) pills.push(pill(`Best ${best.toLocaleString()}`));
@@ -183,171 +386,172 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   } else {
     pills.push(pill("New! Start playing", "on"));
   }
-  pills.push(daily ? pill(`${dailyLabel} done · ${daily.toLocaleString()}`, "done") : pill(`${dailyLabel} waiting`, "on"));
-  document.getElementById("stats-" + id).replaceChildren(...pills);
+  setPills(id, pills);
+  // the daily strip at the top
+  document.getElementById("d-" + id).textContent = daily ? `Done today · score ${daily.toLocaleString()} ✓` : (p && p.streak && p.lastDay && gap(p.lastDay, day) === 1 ? `Waiting · your ${p.streak}-day streak is on the line` : `${dailyLabel} waiting for you`);
 }
+fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
+fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
+
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
-(function fillCB() {
+(function () {
   let save = null;
   try { save = JSON.parse(get("hs_save") || "null"); } catch { save = null; }
   const night = save && typeof save === "object" ? int(save.night) : 0, best = int(get("hs_best"));
-  const pills = [];
+  const pills = [pill("📱 Phone + computer")];
   if (night) pills.push(pill(`Saved season · night ${night}`, "on"));
   if (best) pills.push(pill(`Best season ${best.toLocaleString()}`));
   if (!night && !best) pills.push(pill("New! Start a season", "on"));
-  pills.push(pill("Mouse, keyboard, gamepad or touch"));
-  document.getElementById("stats-cb").replaceChildren(...pills);
+  setPills("cb", pills);
 })();
-// Infinity is a Unity game: it keeps its save in the browser's game storage, not here, so the hub
-// just shows what it is rather than a score.
-(function fillINF() {
-  const pills = [pill("Pixel-art roguelike", "on"), pill("Best on desktop · keyboard, mouse or gamepad")];
-  document.getElementById("stats-inf").replaceChildren(...pills);
-})();
-// TUESDAY is a Godot game: its saves live in the browser's game storage, so the hub shows what it is.
-(function fillTUE() {
-  const pills = [pill("Psychological horror", "on"), pill("Best on desktop · keyboard · headphones")];
-  document.getElementById("stats-tue").replaceChildren(...pills);
-})();
-fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Daily Run");
-fill("rp", "riffle", "riffle.best", "riffle.daily", "Daily Puzzle");
-document.getElementById("today").textContent = `Today's daily challenges: ${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`;
+// The Unity and Godot games keep their saves in the browser's game storage, so their cards say what they need.
+setPills("inf", [pill("🖥 Best on a computer"), pill("Keyboard, mouse or gamepad")]);
+setPills("tue", [pill("🖥 Best on a computer"), pill("Keyboard · headphones")]);
+setPills("pp", [pill("🖥 Best on a computer"), pill("Mouse + keyboard or gamepad")]);
+document.getElementById("today").textContent = `${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} · the same challenge for everyone, new every day.`;
+document.getElementById("nGames").textContent = String(document.querySelectorAll(".card").length);
 
-// Little animated previews (pure drawing, no images to download).
-function animSR(c) {
-  const x = c.getContext("2d"), bodies = [];
-  for (let i = 0; i < 9; i++) bodies.push({ x: Math.random() * 600, y: 20 + Math.random() * 150, vx: (Math.random() - 0.5) * 160, vy: (Math.random() - 0.5) * 160, t: i % 3 });
-  let last = performance.now();
-  (function f(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    x.fillStyle = "rgba(8,7,15,0.35)"; x.fillRect(0, 0, 600, 190);
+// ---------- filters ----------
+const chips = document.querySelectorAll(".chip");
+chips.forEach((c) => c.addEventListener("click", () => {
+  chips.forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
+  const f = c.dataset.f;
+  document.querySelectorAll(".card").forEach((card) => { card.hidden = f !== "all" && !card.dataset.tags.split(" ").includes(f); });
+}));
+
+// ---------- starfield behind the hero ----------
+const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function sky() {
+  const c = document.getElementById("sky"), x = c.getContext("2d");
+  let stars = [], w = 0, h = 0;
+  function size() {
+    const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    w = r.width; h = r.height; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({ length: Math.round(w * h / 2600) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .2, p: Math.random() * 6.3, s: .3 + Math.random() }));
+  }
+  size(); addEventListener("resize", size);
+  (function f(t) {
+    x.clearRect(0, 0, w, h);
+    for (const s of stars) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s)); x.fillStyle = "#fff"; x.fillRect(s.x, s.y, s.r, s.r); }
+    x.globalAlpha = 1;
+    if (!calm) requestAnimationFrame(f);
+  })(0);
+})();
+
+// ---------- little animated previews (pure drawing, no images to download) ----------
+// Each runs only while its card is on screen, so a phone isn't drawing six animations at once.
+const W = 640, H = 200;
+function runWhenVisible(canvas, step) {
+  const x = canvas.getContext("2d");
+  let on = false, t = 0, last = 0;
+  const loop = (now) => { if (!on) return; const dt = Math.min(0.05, last ? (now - last) / 1000 : 0); last = now; t += dt; step(x, t, dt); requestAnimationFrame(loop); };
+  step(x, 0, 0);
+  if (calm) return;
+  new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !on) { on = true; last = 0; requestAnimationFrame(loop); } else if (!v) on = false; }).observe(canvas);
+}
+
+(function () { // Swap Runner: glowing bodies bouncing, now and then two swap their motion
+  const bodies = Array.from({ length: 10 }, (_, i) => ({ x: Math.random() * W, y: 20 + Math.random() * 160, vx: (Math.random() - .5) * 170, vy: (Math.random() - .5) * 170, t: i % 3 }));
+  let link = 0, la = null, lb = null;
+  runWhenVisible(document.getElementById("art-sr"), (x, t, dt) => {
+    x.fillStyle = "rgba(8,7,15,0.35)"; x.fillRect(0, 0, W, H);
     for (const b of bodies) {
       b.x += b.vx * dt; b.y += b.vy * dt;
-      if (b.x < 10 || b.x > 590) b.vx *= -1; if (b.y < 10 || b.y > 180) b.vy *= -1;
+      if (b.x < 10 || b.x > W - 10) b.vx *= -1; if (b.y < 10 || b.y > H - 10) b.vy *= -1;
       x.fillStyle = ["#ff4d6d", "#ffb84d", "#4df3ff"][b.t]; x.shadowColor = x.fillStyle; x.shadowBlur = 12;
       x.beginPath(); x.arc(b.x, b.y, b.t === 2 ? 9 : 7, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
     }
-    if (Math.random() < 0.01) { const a = bodies[0], b = bodies[1 + Math.floor(Math.random() * 8)]; [a.vx, b.vx] = [b.vx, a.vx]; [a.vy, b.vy] = [b.vy, a.vy];
-      x.strokeStyle = "#7dff9b"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
-    requestAnimationFrame(f);
-  })(last);
-}
-function animRP(c) {
-  const x = c.getContext("2d"), cols = ["#4aa8ff", "#ff6a3d", "#5fd068"];
-  let t = 0, last = performance.now();
-  (function f(now) {
-    t += Math.min(0.05, (now - last) / 1000); last = now;
-    x.fillStyle = "#08070f"; x.fillRect(0, 0, 600, 190);
-    for (let i = 0; i < 8; i++) {
-      x.fillStyle = "#17142a"; x.fillRect(60 + i * 62, 30, 54, 54);
-      const show = (Math.floor(t * 1.5) + i) % 11 < 6 - (i % 3);
-      if (show) { x.fillStyle = cols[(i * 7) % 3]; x.shadowColor = x.fillStyle; x.shadowBlur = 10; x.beginPath(); x.arc(87 + i * 62, 57, 18, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
-        x.fillStyle = "#0b0a12"; x.font = "900 18px system-ui"; x.textAlign = "center"; x.fillText(String(1 + (i % 3)), 87 + i * 62, 64); }
+    if (dt && Math.random() < 0.012) { la = bodies[0]; lb = bodies[1 + Math.floor(Math.random() * 9)]; [la.vx, lb.vx] = [lb.vx, la.vx]; [la.vy, lb.vy] = [lb.vy, la.vy]; link = .4; }
+    if (link > 0 && la) { link -= dt; x.strokeStyle = "#7dff9b"; x.lineWidth = 2; x.beginPath(); x.moveTo(la.x, la.y); x.lineTo(lb.x, lb.y); x.stroke(); }
+  });
+})();
+runWhenVisible(document.getElementById("art-rp"), (x, t) => { // Riffle Press: the track filling, two belts feeding
+  const cols = ["#4aa8ff", "#ff6a3d", "#5fd068"];
+  x.fillStyle = "#08070f"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 8; i++) {
+    x.fillStyle = "#17142a"; x.fillRect(78 + i * 62, 30, 54, 54);
+    if ((Math.floor(t * 1.5) + i) % 11 < 6 - (i % 3)) {
+      x.fillStyle = cols[(i * 7) % 3]; x.shadowColor = x.fillStyle; x.shadowBlur = 10; x.beginPath(); x.arc(105 + i * 62, 57, 18, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+      x.fillStyle = "#0b0a12"; x.font = "900 18px system-ui"; x.textAlign = "center"; x.fillText(String(1 + (i % 3)), 105 + i * 62, 64);
     }
-    for (const s of [0, 1]) {
-      const bx = 180 + s * 240;
-      x.fillStyle = "#17142a"; x.fillRect(bx - 50, 105, 100, 80);
-      const y = 145 - ((t * 40) % 40);
-      x.fillStyle = cols[(s + Math.floor(t)) % 3]; x.beginPath(); x.arc(bx, y + 20, 16, 0, Math.PI * 2); x.fill();
-    }
-    requestAnimationFrame(f);
-  })(last);
-}
-// Curfew Buck preview: night in the subdivision, deer wandering past the hostas, a flashlight sweeping.
-function animCB(c) {
-  const x = c.getContext("2d");
-  const trees = Array.from({ length: 14 }, (_, i) => ({ x: 20 + i * 44 + (i % 3) * 9, y: 18 + (i % 2) * 150, r: 22 + (i % 3) * 6 }));
-  const deer = [{ x: 120, y: 95, d: 1 }, { x: 430, y: 125, d: -1 }];
-  let t = 0, last = performance.now();
-  (function f(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-    x.fillStyle = "#0a140d"; x.fillRect(0, 0, 600, 190);
-    x.fillStyle = "#12241a"; x.fillRect(0, 70, 600, 70); // the lawn strip
-    for (let i = 0; i < 12; i++) { x.fillStyle = "#2f6b3a"; x.beginPath(); x.arc(30 + i * 50, 105 + (i % 2) * 20, 7, 0, Math.PI * 2); x.fill(); } // hostas
+  }
+  for (const s of [0, 1]) {
+    const bx = 200 + s * 240;
+    x.fillStyle = "#17142a"; x.fillRect(bx - 50, 108, 100, 80);
+    x.fillStyle = cols[(s + Math.floor(t)) % 3]; x.beginPath(); x.arc(bx, 168 - ((t * 40) % 40), 16, 0, Math.PI * 2); x.fill();
+  }
+});
+(function () { // Curfew Buck: night in the subdivision, deer past the hostas, a flashlight sweeping
+  const trees = Array.from({ length: 15 }, (_, i) => ({ x: 20 + i * 44 + (i % 3) * 9, y: 18 + (i % 2) * 160, r: 22 + (i % 3) * 6 }));
+  const deer = [{ x: 120, y: 100, d: 1 }, { x: 460, y: 130, d: -1 }];
+  runWhenVisible(document.getElementById("art-cb"), (x, t, dt) => {
+    x.fillStyle = "#0a140d"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#12241a"; x.fillRect(0, 72, W, 74);
+    for (let i = 0; i < 13; i++) { x.fillStyle = "#2f6b3a"; x.beginPath(); x.arc(30 + i * 50, 110 + (i % 2) * 20, 7, 0, Math.PI * 2); x.fill(); }
     for (const d of deer) {
-      d.x += d.d * 22 * dt; if (d.x < 40 || d.x > 560) d.d *= -1;
-      x.fillStyle = "#b07a45";
-      x.beginPath(); x.ellipse(d.x, d.y, 14, 7, 0, 0, Math.PI * 2); x.fill();
+      d.x += d.d * 22 * dt; if (d.x < 40 || d.x > W - 40) d.d *= -1;
+      x.fillStyle = "#b07a45"; x.beginPath(); x.ellipse(d.x, d.y, 14, 7, 0, 0, Math.PI * 2); x.fill();
       x.beginPath(); x.arc(d.x + d.d * 14, d.y - 6, 5, 0, Math.PI * 2); x.fill();
       x.strokeStyle = "#e8d2a6"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(d.x + d.d * 15, d.y - 10); x.lineTo(d.x + d.d * 18, d.y - 17); x.stroke();
     }
     for (const tr of trees) { x.fillStyle = "#0f2a16"; x.beginPath(); x.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); x.fill(); }
-    // flashlight from the watch volunteer
-    const a = Math.sin(t * 0.8) * 0.7 + Math.PI / 2, px = 300, py = 0;
-    const g = x.createRadialGradient(px, py, 10, px, py, 200);
+    const a = Math.sin(t * 0.8) * 0.7 + Math.PI / 2, g = x.createRadialGradient(320, 0, 10, 320, 0, 210);
     g.addColorStop(0, "rgba(255,240,170,0.35)"); g.addColorStop(1, "rgba(255,240,170,0)");
-    x.fillStyle = g; x.beginPath(); x.moveTo(px, py); x.arc(px, py, 200, a - 0.3, a + 0.3); x.closePath(); x.fill();
-    // the hunter, sneaking
-    const hx = 60 + ((t * 30) % 480);
-    x.fillStyle = "#ff9f43"; x.beginPath(); x.arc(hx, 160, 8, 0, Math.PI * 2); x.fill();
-    requestAnimationFrame(f);
-  })(last);
-}
-// Infinity preview: a dark tower, three glowing seals lighting up, a climber ascending the stair.
-function animINF(c) {
-  const x = c.getContext("2d");
-  let t = 0, last = performance.now();
-  (function f(now) {
-    t += Math.min(0.05, (now - last) / 1000); last = now;
-    x.fillStyle = "#070610"; x.fillRect(0, 0, 600, 190);
-    // tower bricks
-    for (let r = 0; r < 6; r++) for (let col = 0; col < 20; col++) {
-      x.fillStyle = (r + col) % 2 ? "#141026" : "#0f0b1e";
-      x.fillRect(180 + col * 12, 10 + r * 30, 11, 29);
-    }
-    // three seals, lighting one at a time in a cycle
-    const lit = Math.floor(t) % 4;
-    for (let i = 0; i < 3; i++) {
-      const sx = 230 + i * 70, on = i < lit;
-      x.fillStyle = on ? "#b06dff" : "#2a2440"; x.shadowColor = on ? "#b06dff" : "transparent"; x.shadowBlur = on ? 16 : 0;
-      x.beginPath(); x.arc(sx, 60, 11, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
-    }
-    // climber hopping up a stair of steps on the left
-    for (let i = 0; i < 6; i++) { x.fillStyle = "#1a1530"; x.fillRect(20 + i * 22, 170 - i * 22, 24, 10); }
-    const step = Math.floor(t * 2) % 6;
-    x.fillStyle = "#4df3ff"; x.shadowColor = "#4df3ff"; x.shadowBlur = 10;
-    x.beginPath(); x.arc(32 + step * 22, 160 - step * 22 - Math.abs(Math.sin(t * 6)) * 6, 6, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
-    requestAnimationFrame(f);
-  })(last);
-}
-// TUESDAY preview: a dim office hallway, a flickering ceiling light, a shape passing behind the far door.
-function animTUE(c) {
-  const x = c.getContext("2d");
-  let t = 0, last = performance.now();
-  (function f(now) {
-    t += Math.min(0.05, (now - last) / 1000); last = now;
-    const flick = Math.sin(t * 23) > 0.93 || (t % 7) > 6.7 ? 0.35 : 1; // the light stutters now and then
-    x.fillStyle = "#07070a"; x.fillRect(0, 0, 600, 190);
-    x.fillStyle = "#1b1d1f"; x.fillRect(0, 30, 600, 110);              // wall
-    x.fillStyle = "#2a1c16"; x.fillRect(0, 110, 600, 30);              // wainscot
-    x.fillStyle = "#121315"; x.fillRect(0, 140, 600, 50);              // floor
-    for (let i = 0; i < 20; i++) { x.fillStyle = i % 2 ? "#16171a" : "#131417"; x.fillRect(i * 30, 140, 30, 50); }
-    // ceiling lights and their cones
-    for (const lx of [110, 300, 490]) {
-      const a = (lx === 300 ? flick : 1) * 0.16;
-      x.fillStyle = "rgba(220,225,200," + a * 4 + ")"; x.fillRect(lx - 22, 30, 44, 3);
-      const g = x.createLinearGradient(0, 33, 0, 150); g.addColorStop(0, "rgba(220,225,200," + a + ")"); g.addColorStop(1, "rgba(220,225,200,0)");
-      x.fillStyle = g; x.beginPath(); x.moveTo(lx - 22, 33); x.lineTo(lx + 22, 33); x.lineTo(lx + 70, 150); x.lineTo(lx - 70, 150); x.closePath(); x.fill();
-    }
-    // the far door, a little open, and a pale shape crossing behind it every few seconds
-    x.fillStyle = "#2b1f19"; x.fillRect(520, 62, 42, 78);
-    x.fillStyle = "#050506"; x.fillRect(526, 68, 16, 72);
-    const p = (t % 9) / 9, sx = 520 + p * 40;
-    if (p > 0.15 && p < 0.55) { x.save(); x.beginPath(); x.rect(526, 68, 16, 72); x.clip(); x.fillStyle = "#c9c6ba"; x.fillRect(sx - 4, 76, 9, 26); x.fillStyle = "#c23b3b"; x.fillRect(sx - 1, 84, 2, 2); x.restore(); }
-    // the new hire at a desk, the clock on the wall
-    x.fillStyle = "#3a3026"; x.fillRect(150, 118, 70, 6); x.fillRect(156, 124, 4, 16); x.fillRect(210, 124, 4, 16);
-    x.fillStyle = "#4a8fd0"; x.fillRect(176, 104, 18, 13);
-    x.fillStyle = "#d8d6cc"; x.fillRect(232, 106, 8, 12); x.fillStyle = "#2b2b33"; x.fillRect(231, 118, 10, 18);
-    x.fillStyle = "#d8d6cc"; x.beginPath(); x.arc(380, 60, 8, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = "#111"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(380, 60); x.lineTo(380 + Math.cos(t * 0.6) * 6, 60 + Math.sin(t * 0.6) * 6); x.stroke();
-    requestAnimationFrame(f);
-  })(last);
-}
-animINF(document.getElementById("art-inf"));
-animTUE(document.getElementById("art-tue"));
-animCB(document.getElementById("art-cb"));
-animSR(document.getElementById("art-sr"));
-animRP(document.getElementById("art-rp"));
+    x.fillStyle = g; x.beginPath(); x.moveTo(320, 0); x.arc(320, 0, 210, a - 0.3, a + 0.3); x.closePath(); x.fill();
+    x.fillStyle = "#ff9f43"; x.beginPath(); x.arc(60 + ((t * 30) % 520), 168, 8, 0, Math.PI * 2); x.fill();
+  });
+})();
+runWhenVisible(document.getElementById("art-inf"), (x, t) => { // Infinity: a dark tower, seals lighting, a climber on the stair
+  x.fillStyle = "#070610"; x.fillRect(0, 0, W, H);
+  for (let r = 0; r < 6; r++) for (let col = 0; col < 22; col++) { x.fillStyle = (r + col) % 2 ? "#141026" : "#0f0b1e"; x.fillRect(190 + col * 12, 12 + r * 31, 11, 30); }
+  const lit = Math.floor(t) % 4;
+  for (let i = 0; i < 3; i++) {
+    const on = i < lit; x.fillStyle = on ? "#b06dff" : "#2a2440"; x.shadowColor = on ? "#b06dff" : "transparent"; x.shadowBlur = on ? 16 : 0;
+    x.beginPath(); x.arc(250 + i * 70, 62, 11, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+  }
+  for (let i = 0; i < 6; i++) { x.fillStyle = "#1a1530"; x.fillRect(24 + i * 24, 180 - i * 24, 26, 10); }
+  const step = Math.floor(t * 2) % 6;
+  x.fillStyle = "#4df3ff"; x.shadowColor = "#4df3ff"; x.shadowBlur = 10;
+  x.beginPath(); x.arc(37 + step * 24, 170 - step * 24 - Math.abs(Math.sin(t * 6)) * 6, 6, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+});
+runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim hallway, a stuttering light, a shape behind the far door
+  const flick = Math.sin(t * 23) > 0.93 || (t % 7) > 6.7 ? 0.35 : 1;
+  x.fillStyle = "#07070a"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#1b1d1f"; x.fillRect(0, 30, W, 115);
+  x.fillStyle = "#2a1c16"; x.fillRect(0, 115, W, 30);
+  for (let i = 0; i < 22; i++) { x.fillStyle = i % 2 ? "#16171a" : "#131417"; x.fillRect(i * 30, 145, 30, 55); }
+  for (const lx of [120, 320, 520]) {
+    const a = (lx === 320 ? flick : 1) * 0.16;
+    x.fillStyle = "rgba(220,225,200," + a * 4 + ")"; x.fillRect(lx - 22, 30, 44, 3);
+    const g = x.createLinearGradient(0, 33, 0, 155); g.addColorStop(0, "rgba(220,225,200," + a + ")"); g.addColorStop(1, "rgba(220,225,200,0)");
+    x.fillStyle = g; x.beginPath(); x.moveTo(lx - 22, 33); x.lineTo(lx + 22, 33); x.lineTo(lx + 70, 155); x.lineTo(lx - 70, 155); x.closePath(); x.fill();
+  }
+  x.fillStyle = "#2b1f19"; x.fillRect(560, 64, 42, 81);
+  x.fillStyle = "#050506"; x.fillRect(566, 70, 16, 75);
+  const p = (t % 9) / 9, sx = 560 + p * 40;
+  if (p > 0.15 && p < 0.55) { x.save(); x.beginPath(); x.rect(566, 70, 16, 75); x.clip(); x.fillStyle = "#c9c6ba"; x.fillRect(sx - 4, 78, 9, 26); x.fillStyle = "#c23b3b"; x.fillRect(sx - 1, 86, 2, 2); x.restore(); }
+  x.fillStyle = "#3a3026"; x.fillRect(160, 122, 70, 6); x.fillRect(166, 128, 4, 17); x.fillRect(220, 128, 4, 17);
+  x.fillStyle = "#4a8fd0"; x.fillRect(186, 108, 18, 13);
+  x.fillStyle = "#d8d6cc"; x.fillRect(242, 110, 8, 12); x.fillStyle = "#2b2b33"; x.fillRect(241, 122, 10, 18);
+  x.fillStyle = "#d8d6cc"; x.beginPath(); x.arc(400, 62, 8, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = "#111"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(400, 62); x.lineTo(400 + Math.cos(t * 0.6) * 6, 62 + Math.sin(t * 0.6) * 6); x.stroke();
+});
+runWhenVisible(document.getElementById("art-pp"), (x, t) => { // Peel the Planet: a tiny world spinning, a strip of crust curling away
+  x.fillStyle = "#0b1016"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { x.fillStyle = "#ffffff" + ((i * 37) % 60 + 20).toString(16); x.fillRect((i * 97) % W, (i * 53) % H, 1.5, 1.5); }
+  const cx = 320, cy = 104, R = 70, layers = ["#6b8f4e", "#a0734a", "#c4553a", "#f2a541"];
+  const k = Math.floor(t / 3) % 4, f = (t % 3) / 3;               // which layer is coming off, and how far
+  x.fillStyle = layers[Math.min(3, k + 1)]; x.beginPath(); x.arc(cx, cy, R - (k + 1) * 6, 0, Math.PI * 2); x.fill();
+  x.save(); x.beginPath(); x.arc(cx, cy, R - k * 6, 0, Math.PI * 2); x.clip();
+  x.fillStyle = layers[k]; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R, -Math.PI / 2 + f * Math.PI * 2, Math.PI * 1.5); x.closePath(); x.fill();
+  for (let i = 0; i < 6; i++) { x.fillStyle = "#00000022"; x.beginPath(); x.arc(cx - 40 + ((i * 29 + t * 18) % 90), cy - 30 + (i * 17) % 60, 7, 0, Math.PI * 2); x.fill(); }
+  x.restore();
+  const a = -Math.PI / 2 + f * Math.PI * 2, ex = cx + Math.cos(a) * (R - k * 6), ey = cy + Math.sin(a) * (R - k * 6);
+  x.strokeStyle = layers[k]; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(ex, ey);
+  x.quadraticCurveTo(ex + Math.cos(a) * 30, ey + Math.sin(a) * 30, ex + Math.cos(a + 1) * 46, ey + Math.sin(a + 1) * 46); x.stroke();
+  x.fillStyle = "#e8dcc4"; x.beginPath(); x.arc(ex + Math.cos(a + 1) * 52, ey + Math.sin(a + 1) * 52, 4, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#f2a54155"; x.fillRect(0, H - 4, W * f, 4);
+});
 </script>
 </body>
 </html>
