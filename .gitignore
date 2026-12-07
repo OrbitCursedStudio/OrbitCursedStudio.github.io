@@ -44,6 +44,10 @@
 /games/firefly-shepherd/*
 !/games/firefly-shepherd/index.html
 !/games/firefly-shepherd/game.js
+!/games/mirror-pair/
+/games/mirror-pair/*
+!/games/mirror-pair/index.html
+!/games/mirror-pair/game.js
 
 # never
 *.env

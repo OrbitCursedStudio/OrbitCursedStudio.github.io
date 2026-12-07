@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/mirror-pair/?daily" style="--c: var(--mp)"><span class="ico">🪞</span><span><b>Mirror Pair</b><small id="d-mp">Today's puzzles, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/firefly-shepherd/?daily" style="--c: var(--fy)"><span class="ico">✨</span><span><b>Firefly Shepherd</b><small id="d-fy">Today's night, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/hourglass-keep/?daily" style="--c: var(--hk)"><span class="ico">⏳</span><span><b>Hourglass Keep</b><small id="d-hk">Today's waves, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/rivet-rust/?daily" style="--c: var(--rr)"><span class="ico">🔩</span><span><b>Rivet &amp; Rust</b><small id="d-rr">Today's sculptures, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -242,6 +243,22 @@
     </div>
 
     <div class="grid">
+      <article class="card mp" data-tags="phone quick">
+        <canvas class="art" id="art-mp" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Puzzle against the clock</div>
+          <h3>Mirror Pair</h3>
+          <p class="tag">One swipe moves two twins, the second one mirrored. Use the walls to line them up and bring both home at the same moment, before the clock runs out.</p>
+          <div class="stats" id="stats-mp"></div>
+          <div class="xp"><i id="xp-mp" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/mirror-pair/">PLAY</a>
+            <a class="btn" href="games/mirror-pair/?daily">DAILY PAIR</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card fy" data-tags="phone quick">
         <canvas class="art" id="art-fy" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -515,6 +532,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("mp", "mirror", "mirror.best", "mirror.daily", "Today's mirror is");
 fill("fy", "firefly", "firefly.best", "firefly.daily", "Today's night is");
 fill("hk", "hourglass", "hourglass.best", "hourglass.daily", "Today's keep is");
 fill("rr", "rivet", "rivet.best", "rivet.daily", "Today's yard is");
@@ -683,6 +701,24 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-mp"), (x, t) => { // Mirror Pair: two twins step toward each other across a mirror line, then back
+  x.fillStyle = "#0d0b1f"; x.fillRect(0, 0, W, H);
+  const cs = 40, rows = 4, cols = 3, oy = 100 - rows * cs / 2, left = 320 - cs / 2 - cols * cs, right = 320 + cs / 2;
+  for (const ox of [left, right]) for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const wall = (ox === left && r === 1 && c === 0) || (ox === right && r === 2 && c === 2);
+    x.fillStyle = wall ? "#4b3f8f" : (r + c) % 2 ? "#241e4a" : "#2a2354"; x.fillRect(ox + c * cs + 1, oy + r * cs + 1, cs - 2, cs - 2);
+  }
+  x.strokeStyle = "#ffffff30"; x.lineWidth = 2; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(320, oy - 6); x.lineTo(320, oy + rows * cs + 6); x.stroke(); x.setLineDash([]);
+  const k = (Math.sin(t * 1.4) + 1) / 2, step = Math.round(k * 2), row = 2;
+  const ax = left + (step + 0.5) * cs, bx = right + (cols - 1 - step + 0.5) * cs, y = oy + (row + 0.5) * cs;
+  for (const [gx, col] of [[left + 2.5 * cs, "#6be4ff"], [right + 0.5 * cs, "#ff7ad9"]]) { x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(gx, y, 15, 0, Math.PI * 2); x.stroke(); }
+  for (const [px, col, d] of [[ax, "#6be4ff", 1], [bx, "#ff7ad9", -1]]) {
+    x.fillStyle = col + "33"; x.beginPath(); x.arc(px, y, 20, 0, Math.PI * 2); x.fill();
+    x.fillStyle = col; x.beginPath(); x.arc(px, y, 13, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#fff"; for (const s of [-1, 1]) { x.beginPath(); x.arc(px + s * 4 + d * 2, y - 2, 3, 0, Math.PI * 2); x.fill(); }
+    x.fillStyle = "#14102a"; for (const s of [-1, 1]) { x.beginPath(); x.arc(px + s * 4 + d * 3, y - 2, 1.5, 0, Math.PI * 2); x.fill(); }
+  }
+});
 runWhenVisible(document.getElementById("art-fy"), (x, t) => { // Firefly Shepherd: a glow drifts across a dark meadow with a trail of fireflies, toward a lantern that lights up
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#050d14"); g.addColorStop(1, "#13301f"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.strokeStyle = "#1d3a26"; x.lineWidth = 2; x.lineCap = "round";
