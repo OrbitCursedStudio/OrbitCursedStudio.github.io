@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/bonsai-barber/?daily" style="--c: var(--bz)"><span class="ico">✂️</span><span><b>Bonsai Barber</b><small id="d-bz">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/cactus-choir/?daily" style="--c: var(--cc)"><span class="ico">🌵</span><span><b>Cactus Choir</b><small id="d-cc">Today's rain, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/stampede-valet/?daily" style="--c: var(--sv)"><span class="ico">👾</span><span><b>Stampede Valet</b><small id="d-sv">Today's rush hour, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/puddle-jockey/?daily" style="--c: var(--pj)"><span class="ico">🍃</span><span><b>Puddle Jockey</b><small id="d-pj">Today's gutter, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -248,6 +249,22 @@
     </div>
 
     <div class="grid">
+      <article class="card bz" data-tags="phone quick">
+        <canvas class="art" id="art-bz" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Swipe-to-trim</div>
+          <h3>Bonsai Barber</h3>
+          <p class="tag">A barber shop for trees. Swipe to snip stray shoots so the canopy fills the customer's dotted shape, but every cut makes the tree push growth somewhere else. 45 seconds a customer.</p>
+          <div class="stats" id="stats-bz"></div>
+          <div class="xp"><i id="xp-bz" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/bonsai-barber/">PLAY</a>
+            <a class="btn" href="games/bonsai-barber/?daily">DAILY TRIM</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card cc" data-tags="phone quick">
         <canvas class="art" id="art-cc" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -298,7 +315,6 @@
 
       <article class="card lc" data-tags="phone quick">
         <canvas class="art" id="art-lc" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Gravity-flip pouring</div>
           <h3>Last Call for Gravity</h3>
@@ -608,6 +624,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("bz", "bonsai", "bonsai.best", "bonsai.daily", "Today's trim is");
 fill("cc", "cactus", "cactus.best", "cactus.daily", "Today's rain is");
 fill("sv", "valet", "valet.best", "valet.daily", "Today's rush is");
 fill("pj", "puddle", "puddle.best", "puddle.daily", "Today's race is");
@@ -782,6 +799,25 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-bz"), (x, t) => { // Bonsai Barber: a stray shoot grows past the dotted shape and gets snipped
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5a3040"); g.addColorStop(1, "#3a2230"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#6b4030"; x.fillRect(0, 176, W, 24);
+  x.save(); x.translate(-55, 0);
+  x.fillStyle = "#3f8f8a"; x.beginPath(); x.moveTo(280, 160); x.lineTo(360, 160); x.lineTo(350, 184); x.lineTo(290, 184); x.fill();
+  x.setLineDash([3, 6]); x.lineWidth = 2.5; x.strokeStyle = "#ffe8d8aa"; x.beginPath(); x.arc(270, 92, 44, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(350, 74, 50, 0, Math.PI * 2); x.stroke(); x.setLineDash([]);
+  x.lineCap = "round"; x.strokeStyle = "#6a4128"; x.lineWidth = 9; x.beginPath(); x.moveTo(320, 162); x.quadraticCurveTo(310, 120, 330, 90); x.stroke();
+  x.lineWidth = 5; x.beginPath(); x.moveTo(318, 120); x.lineTo(275, 98); x.moveTo(326, 98); x.lineTo(352, 72); x.stroke();
+  const k = (t * 0.4) % 1, len = k < 0.7 ? k / 0.7 : 1, cut = k >= 0.7, fall = cut ? (k - 0.7) * 260 : 0;
+  x.strokeStyle = "#9a6a40"; x.lineWidth = 5; x.beginPath(); x.moveTo(380, 70); x.lineTo(380 + 70 * len, 70 - 26 * len + fall); x.stroke();
+  const clump = (cx, cy, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); };
+  clump(270, 94, 34, "#4f8a5a"); clump(258, 86, 18, "#6aa36a"); clump(350, 74, 38, "#4f8a5a"); clump(338, 64, 20, "#6aa36a");
+  clump(380 + 70 * len, 70 - 26 * len + fall, 7 + 8 * len, "#5d9a5e");
+  if (k > 0.55 && k < 0.85) { const a = Math.sin((k - 0.55) * 40) * 0.35; x.save(); x.translate(415, 52); x.rotate(-0.4); x.strokeStyle = "#e8e8f0"; x.lineWidth = 4;
+    x.beginPath(); x.moveTo(-20, -4 - a * 20); x.lineTo(16, 4); x.moveTo(-20, 4 + a * 20); x.lineTo(16, -4); x.stroke();
+    x.strokeStyle = "#ff9fb8"; x.lineWidth = 3; x.beginPath(); x.arc(-26, -8 - a * 20, 6, 0, Math.PI * 2); x.arc(-26, 8 + a * 20, 6, 0, Math.PI * 2); x.stroke(); x.restore(); }
+  if (cut) { x.strokeStyle = "#ffffff" + Math.round(Math.max(0, 1 - (k - 0.7) * 5) * 255).toString(16).padStart(2, "0"); x.lineWidth = 3; x.beginPath(); x.moveTo(395, 40); x.lineTo(430, 90); x.stroke(); }
+  x.restore();
+});
 runWhenVisible(document.getElementById("art-cc"), (x, t) => { // Cactus Choir: a drop rolls down two arms and drips onto a flower
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a1840"); g.addColorStop(1, "#ff8a5c"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#4a2240"; x.beginPath(); x.moveTo(0, 185); x.lineTo(0, 140); x.lineTo(120, 140); x.lineTo(140, 120); x.lineTo(220, 120); x.lineTo(240, 150); x.lineTo(420, 150); x.lineTo(440, 110); x.lineTo(560, 110); x.lineTo(580, 140); x.lineTo(640, 140); x.lineTo(640, 185); x.fill();

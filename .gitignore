@@ -68,6 +68,10 @@
 /games/cactus-choir/*
 !/games/cactus-choir/index.html
 !/games/cactus-choir/game.js
+!/games/bonsai-barber/
+/games/bonsai-barber/*
+!/games/bonsai-barber/index.html
+!/games/bonsai-barber/game.js
 
 # never
 *.env
