@@ -88,6 +88,14 @@
 /games/parcel-panic/*
 !/games/parcel-panic/index.html
 !/games/parcel-panic/game.js
+!/games/echo-sculptor/
+/games/echo-sculptor/*
+!/games/echo-sculptor/index.html
+!/games/echo-sculptor/game.js
+!/games/return-job/
+/games/return-job/*
+!/games/return-job/index.html
+!/games/return-job/game.js
 
 # never
 *.env

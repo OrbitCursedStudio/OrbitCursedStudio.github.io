@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,8 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/return-job/?daily" style="--c: var(--rj)"><span class="ico">🧦</span><span><b>Return Job</b><small id="d-rj">Today's houses, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/echo-sculptor/?daily" style="--c: var(--es)"><span class="ico">🦇</span><span><b>Echo Sculptor</b><small id="d-es">Today's cave, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/parcel-panic/?daily" style="--c: var(--pz)"><span class="ico">📦</span><span><b>Parcel Panic: Zero-G</b><small id="d-pz">Today's routes, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/bag-it/?daily" style="--c: var(--bi)"><span class="ico">🛍️</span><span><b>Bag It</b><small id="d-bi">Today's belt, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/hexsmith/?daily" style="--c: var(--hx)"><span class="ico">⚒️</span><span><b>Hexsmith</b><small id="d-hx">Today's anvil, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -253,6 +255,38 @@
     </div>
 
     <div class="grid">
+      <article class="card rj" data-tags="phone quick">
+        <canvas class="art" id="art-rj" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Sneaky puzzle</div>
+          <h3>Return Job</h3>
+          <p class="tag">A reformed burglar breaks in at night to put the stolen things back. Tiptoe round creaky boards, mind the cat, and get out the window before anyone wakes.</p>
+          <div class="stats" id="stats-rj"></div>
+          <div class="xp"><i id="xp-rj" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/return-job/">PLAY</a>
+            <a class="btn" href="games/return-job/?daily">DAILY JOB</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card es" data-tags="phone quick">
+        <canvas class="art" id="art-es" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Echo flyer</div>
+          <h3>Echo Sculptor</h3>
+          <p class="tag">A blind bat in a pitch-dark cave. Tap to sing and the echo lights the walls for a moment, then fly from memory. Moths give your voice back.</p>
+          <div class="stats" id="stats-es"></div>
+          <div class="xp"><i id="xp-es" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/echo-sculptor/">PLAY</a>
+            <a class="btn" href="games/echo-sculptor/?daily">DAILY CAVE</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card pz" data-tags="phone quick">
         <canvas class="art" id="art-pz" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -287,7 +321,6 @@
 
       <article class="card hx" data-tags="phone quick">
         <canvas class="art" id="art-hx" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Rune-chain forging</div>
           <h3>Hexsmith</h3>
@@ -303,7 +336,6 @@
 
       <article class="card ck" data-tags="phone quick">
         <canvas class="art" id="art-ck" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Quick-tap shopkeeping</div>
           <h3>Curse Counter</h3>
@@ -688,6 +720,8 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("rj", "returnjob", "returnjob.best", "returnjob.daily", "Today's job is");
+fill("es", "echo", "echo.best", "echo.daily", "Today's cave is");
 fill("pz", "parcel", "parcel.best", "parcel.daily", "Today's post is");
 fill("bi", "bagit", "bagit.best", "bagit.daily", "Today's till is");
 fill("hx", "hexsmith", "hexsmith.best", "hexsmith.daily", "Today's forge is");
@@ -867,6 +901,40 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-rj"), (x, t) => { // Return Job: a burglar tiptoes past a sleeper to put a vase back
+  x.fillStyle = "#0c1028"; x.fillRect(0, 0, W, H);
+  for (let c = 0; c < 9; c++) for (let r = 0; r < 4; r++) { x.fillStyle = (c + r) % 2 ? "#3a3040" : "#463a4e"; x.fillRect(160 + c * 36, 28 + r * 36, 36, 36); }
+  x.fillStyle = "#15121e"; x.fillRect(150, 18, 344, 10); x.fillRect(150, 172, 344, 10);
+  x.fillStyle = "#5a4a6a"; x.fillRect(178, 40, 90, 64); x.fillStyle = "#d8d0e8"; x.fillRect(182, 44, 24, 56); x.fillStyle = "#6a7ab8"; x.fillRect(206, 42, 60, 60);
+  x.fillStyle = "#e8c0a0"; x.beginPath(); x.arc(194, 72, 9, 0, Math.PI * 2); x.fill();
+  const k = (t * 0.25) % 1, zz = (t * 0.8) % 1; x.globalAlpha = 1 - zz; x.fillStyle = "#c8d8ff"; x.font = "800 18px system-ui, sans-serif"; x.fillText("z", 214 + zz * 16, 50 - zz * 24); x.globalAlpha = 1;
+  for (const [cx, cy] of [[322, 118], [358, 118]]) { x.fillStyle = "#00000055"; x.fillRect(cx - 16, cy - 14, 32, 28); x.strokeStyle = "#c89a7a"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 10, cy - 8); x.lineTo(cx, cy + 2); x.lineTo(cx + 10, cy + 8); x.stroke(); }
+  x.fillStyle = "#5a4a6a"; x.fillRect(420, 46, 60, 26);
+  x.strokeStyle = "#ffe08a"; x.lineWidth = 2; x.setLineDash([5, 4]); x.strokeRect(434, 80, 30, 30); x.setLineDash([]);
+  const bx = 230 + Math.min(1, k * 1.3) * 210, by = 150 - Math.max(0, Math.min(1, (k * 1.3 - 0.55) * 2.2)) * 55, bob = Math.sin(t * 12) * 1.5;
+  if (k > 0.8) { x.fillStyle = "#5ab0d8"; x.beginPath(); x.ellipse(449, 95, 7, 11, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = "#9fffb0"; x.font = "900 15px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("+100", 449, 72); x.textAlign = "start"; }
+  x.fillStyle = "#c8b08a"; x.beginPath(); x.arc(bx - 14, by + 4 + bob, 9, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#f0f0f0"; x.fillRect(bx - 9, by - 6 + bob, 18, 18); x.fillStyle = "#1a1a24"; x.fillRect(bx - 9, by - 1 + bob, 18, 3); x.fillRect(bx - 9, by + 6 + bob, 18, 3);
+  x.fillStyle = "#e8c0a0"; x.beginPath(); x.arc(bx, by - 13 + bob, 8, 0, Math.PI * 2); x.fill(); x.fillStyle = "#1a1a24"; x.fillRect(bx - 8, by - 16 + bob, 16, 4);
+});
+runWhenVisible(document.getElementById("art-es"), (x, t) => { // Echo Sculptor: a bat sings and the echo lights the cave walls
+  x.fillStyle = "#05040b"; x.fillRect(0, 0, W, H);
+  const top = (px) => 40 + Math.sin(px * 0.018 + 1) * 22, bot = (px) => 160 + Math.sin(px * 0.015 + 3) * 20;
+  const k = (t * 0.6) % 1, ex = 230, ey = 100, rad = k * 260;
+  for (let px = 0; px < W; px += 4) {
+    const d1 = Math.hypot(px - ex, top(px) - ey), d2 = Math.hypot(px - ex, bot(px) - ey);
+    const l1 = d1 < rad ? Math.max(0, 1 - (rad - d1) / 160) : 0, l2 = d2 < rad ? Math.max(0, 1 - (rad - d2) / 160) : 0;
+    if (l1) { x.globalAlpha = l1; x.fillStyle = "#b3a1ff"; x.fillRect(px, top(px) - 1, 4, 3); x.globalAlpha = l1 * 0.12; x.fillRect(px, 0, 4, top(px)); }
+    if (l2) { x.globalAlpha = l2; x.fillStyle = "#7ce0d7"; x.fillRect(px, bot(px) - 1, 4, 3); x.globalAlpha = l2 * 0.12; x.fillRect(px, bot(px), 4, H); }
+  }
+  x.globalAlpha = 1 - k; x.strokeStyle = "#c5b7ff"; x.lineWidth = 2; x.beginPath(); x.arc(ex, ey, rad, 0, Math.PI * 2); x.stroke(); x.globalAlpha = 1;
+  x.fillStyle = "#f4ca8d"; x.globalAlpha = 0.7; x.beginPath(); x.arc(390, 96 + Math.sin(t * 3) * 6, 5, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
+  const flap = Math.sin(t * 20) * 8; x.fillStyle = "#221a37"; x.strokeStyle = "#625184"; x.lineWidth = 1.5;
+  for (const s of [-1, 1]) { x.beginPath(); x.moveTo(ex, ey); x.quadraticCurveTo(ex - 6, ey + s * 22, ex - 22 + flap, ey + s * (30 - flap * 0.4)); x.quadraticCurveTo(ex - 14, ey + s * 14, ex - 10, ey); x.closePath(); x.fill(); x.stroke(); }
+  x.fillStyle = "#241a35"; x.beginPath(); x.ellipse(ex - 5, ey, 10, 8, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#d8c5e9"; x.beginPath(); x.ellipse(ex + 4, ey, 8, 7, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#272038"; x.beginPath(); x.arc(ex + 6, ey - 3, 1.6, 0, Math.PI * 2); x.arc(ex + 6, ey + 3, 1.6, 0, Math.PI * 2); x.fill();
+});
 runWhenVisible(document.getElementById("art-pz"), (x, t) => { // Parcel Panic: a parcel curves round a planet into a mailbox
   const g = x.createRadialGradient(320, 100, 20, 320, 100, 340); g.addColorStop(0, "#1a2a5a"); g.addColorStop(1, "#070b1c"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#ffffff"; for (let i = 0; i < 50; i++) { x.globalAlpha = 0.3 + 0.3 * Math.sin(t * 2 + i); x.fillRect((i * 97) % W, (i * 53) % H, 2, 2); } x.globalAlpha = 1;
