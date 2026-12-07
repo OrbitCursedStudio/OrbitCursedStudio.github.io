@@ -2,29 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free original browser games: Curfew Buck, Swap Runner and Riffle Press. No install, play on phone or computer.">
-  <title>Mini Arcade · Free original browser games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Orbit Cursed Studio — free original browser games: Infinity, Curfew Buck, Swap Runner and Riffle Press. No install, play on phone or computer.">
+  <meta name="theme-color" content="#0b0a12">
+  <title>Orbit Cursed Studio · Free browser games</title>
   <style>
     :root { --bg: #0b0a12; --card: #15132a; --line: #2a2748; --text: #f1edff; --dim: #8d87b0;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; --cb: #9be564; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; --cb: #9be564; --inf: #b06dff; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -200px, #1d1840, var(--bg));
-           color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 1180px; margin: 0 auto; padding: 40px 20px 60px; }
-    header { text-align: center; margin-bottom: 34px; }
-    h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); font-weight: 900; letter-spacing: 1px;
-         background: linear-gradient(90deg, var(--sr), var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    header p { margin: 6px 0 0; color: var(--dim); }
+           color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+           -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    main { max-width: 1180px; margin: 0 auto; padding: 36px 16px 56px; }
+    header { text-align: center; margin-bottom: 30px; }
+    .logo { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: var(--inf); text-transform: uppercase; }
+    h1 { margin: 2px 0 0; font-size: clamp(34px, 8vw, 60px); font-weight: 900; letter-spacing: 1px; line-height: 1.05;
+         background: linear-gradient(90deg, var(--inf), var(--sr), var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header p { margin: 8px 0 0; color: var(--dim); }
     .today { margin: 18px auto 0; display: inline-block; padding: 8px 16px; border: 1px solid var(--line);
              border-radius: 999px; color: var(--hot); font-weight: 700; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden;
             display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
     .card:hover { transform: translateY(-4px); }
-    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); } .card.cb:hover { border-color: var(--cb); }
+    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); } .card.cb:hover { border-color: var(--cb); } .card.inf:hover { border-color: var(--inf); }
     .cb h2 { color: var(--cb); } .cb .btn.main { background: var(--cb); } .cb .xp > i { background: var(--cb); }
-    .badge { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--bg); background: var(--cb); border-radius: 6px; padding: 2px 7px; vertical-align: middle; margin-left: 6px; }
+    .inf h2 { color: var(--inf); } .inf .btn.main { background: var(--inf); }
+    .badge { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--bg); border-radius: 6px; padding: 2px 7px; vertical-align: middle; margin-left: 6px; }
+    .cb .badge { background: var(--cb); } .inf .badge { background: var(--inf); }
     .art { height: 190px; display: block; width: 100%; background: #08070f; }
     .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     h2 { margin: 0; font-size: 26px; font-weight: 900; }
@@ -43,18 +48,40 @@
     .btn.main { color: #0b0a12; border: none; }
     .sr .btn.main { background: var(--sr); } .rp .btn.main { background: var(--rp); }
     .btn:hover { filter: brightness(1.1); }
+    .btn:active { transform: scale(0.98); }
     footer { margin-top: 40px; text-align: center; color: var(--dim); font-size: 13px; }
+    /* Phones: a touch of extra breathing room and bigger tap targets. */
+    @media (max-width: 560px) {
+      main { padding: 24px 12px 44px; }
+      .art { height: 150px; }
+      .body { padding: 16px 16px 18px; }
+      h2 { font-size: 23px; }
+      .btn { padding: 15px 10px; }
+    }
   </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>MINI ARCADE</h1>
-    <p>Original games you can play right now. No install, phone or computer.</p>
+    <div class="logo">Orbit Cursed Studio</div>
+    <h1>PLAY NOW</h1>
+    <p>Original games you can play right now. No install — phone or computer.</p>
     <div class="today" id="today">New daily challenges every day</div>
   </header>
 
   <section class="grid">
+    <article class="card inf">
+      <canvas class="art" id="art-inf" width="600" height="190" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Infinity <span class="badge">DEMO</span></h2>
+        <p class="tag">A hardcore pixel-art climb up a tower that swallowed dying worlds. Light the seals on each floor, read the boss's warnings, take the Stair up. Die and the save is gone.</p>
+        <div class="stats" id="stats-inf"></div>
+        <div class="buttons">
+          <a class="btn main" href="infinity-demo/">PLAY</a>
+        </div>
+      </div>
+    </article>
+
     <article class="card cb">
       <canvas class="art" id="art-cb" width="600" height="190" aria-hidden="true"></canvas>
       <div class="body">
@@ -96,7 +123,7 @@
     </article>
   </section>
 
-  <footer>Progress is saved in this browser only. © 2026 All rights reserved.</footer>
+  <footer>Progress is saved in this browser only. © 2026 Orbit Cursed Studio. All rights reserved.</footer>
 </main>
 
 <script>
@@ -157,6 +184,12 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   if (!night && !best) pills.push(pill("New! Start a season", "on"));
   pills.push(pill("Mouse, keyboard, gamepad or touch"));
   document.getElementById("stats-cb").replaceChildren(...pills);
+})();
+// Infinity is a Unity game: it keeps its save in the browser's game storage, not here, so the hub
+// just shows what it is rather than a score.
+(function fillINF() {
+  const pills = [pill("Pixel-art roguelike", "on"), pill("Best on desktop · keyboard, mouse or gamepad")];
+  document.getElementById("stats-inf").replaceChildren(...pills);
 })();
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Daily Run");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Daily Puzzle");
@@ -232,6 +265,34 @@ function animCB(c) {
     requestAnimationFrame(f);
   })(last);
 }
+// Infinity preview: a dark tower, three glowing seals lighting up, a climber ascending the stair.
+function animINF(c) {
+  const x = c.getContext("2d");
+  let t = 0, last = performance.now();
+  (function f(now) {
+    t += Math.min(0.05, (now - last) / 1000); last = now;
+    x.fillStyle = "#070610"; x.fillRect(0, 0, 600, 190);
+    // tower bricks
+    for (let r = 0; r < 6; r++) for (let col = 0; col < 20; col++) {
+      x.fillStyle = (r + col) % 2 ? "#141026" : "#0f0b1e";
+      x.fillRect(180 + col * 12, 10 + r * 30, 11, 29);
+    }
+    // three seals, lighting one at a time in a cycle
+    const lit = Math.floor(t) % 4;
+    for (let i = 0; i < 3; i++) {
+      const sx = 230 + i * 70, on = i < lit;
+      x.fillStyle = on ? "#b06dff" : "#2a2440"; x.shadowColor = on ? "#b06dff" : "transparent"; x.shadowBlur = on ? 16 : 0;
+      x.beginPath(); x.arc(sx, 60, 11, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+    }
+    // climber hopping up a stair of steps on the left
+    for (let i = 0; i < 6; i++) { x.fillStyle = "#1a1530"; x.fillRect(20 + i * 22, 170 - i * 22, 24, 10); }
+    const step = Math.floor(t * 2) % 6;
+    x.fillStyle = "#4df3ff"; x.shadowColor = "#4df3ff"; x.shadowBlur = 10;
+    x.beginPath(); x.arc(32 + step * 22, 160 - step * 22 - Math.abs(Math.sin(t * 6)) * 6, 6, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+    requestAnimationFrame(f);
+  })(last);
+}
+animINF(document.getElementById("art-inf"));
 animCB(document.getElementById("art-cb"));
 animSR(document.getElementById("art-sr"));
 animRP(document.getElementById("art-rp"));
