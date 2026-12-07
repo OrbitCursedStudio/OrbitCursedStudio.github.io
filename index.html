@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free original browser games: Swap Runner and Riffle Press. No install, play on phone or computer.">
+  <meta name="description" content="Free original browser games: Curfew Buck, Swap Runner and Riffle Press. No install, play on phone or computer.">
   <title>Mini Arcade · Free original browser games</title>
   <style>
     :root { --bg: #0b0a12; --card: #15132a; --line: #2a2748; --text: #f1edff; --dim: #8d87b0;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; --cb: #9be564; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -200px, #1d1840, var(--bg));
            color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 20px 60px; }
     header { text-align: center; margin-bottom: 34px; }
     h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); font-weight: 900; letter-spacing: 1px;
          background: linear-gradient(90deg, var(--sr), var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -22,7 +22,9 @@
     .card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden;
             display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
     .card:hover { transform: translateY(-4px); }
-    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); }
+    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); } .card.cb:hover { border-color: var(--cb); }
+    .cb h2 { color: var(--cb); } .cb .btn.main { background: var(--cb); } .cb .xp > i { background: var(--cb); }
+    .badge { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--bg); background: var(--cb); border-radius: 6px; padding: 2px 7px; vertical-align: middle; margin-left: 6px; }
     .art { height: 190px; display: block; width: 100%; background: #08070f; }
     .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     h2 { margin: 0; font-size: 26px; font-weight: 900; }
@@ -53,6 +55,18 @@
   </header>
 
   <section class="grid">
+    <article class="card cb">
+      <canvas class="art" id="art-cb" width="600" height="190" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Curfew Buck <span class="badge">STORY</span></h2>
+        <p class="tag">A top-down comedy stealth hunt. Bowhunt the deer eating the subdivision's hostas, sell the meat, save Grandpa's woods. Don't let your ex see you.</p>
+        <div class="stats" id="stats-cb"></div>
+        <div class="buttons">
+          <a class="btn main" href="curfew-buck/">PLAY</a>
+        </div>
+      </div>
+    </article>
+
     <article class="card sr">
       <canvas class="art" id="art-sr" width="600" height="190" aria-hidden="true"></canvas>
       <div class="body">
@@ -132,6 +146,18 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   pills.push(daily ? pill(`${dailyLabel} done · ${daily.toLocaleString()}`, "done") : pill(`${dailyLabel} waiting`, "on"));
   document.getElementById("stats-" + id).replaceChildren(...pills);
 }
+// Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
+(function fillCB() {
+  let save = null;
+  try { save = JSON.parse(get("hs_save") || "null"); } catch { save = null; }
+  const night = save && typeof save === "object" ? int(save.night) : 0, best = int(get("hs_best"));
+  const pills = [];
+  if (night) pills.push(pill(`Saved season · night ${night}`, "on"));
+  if (best) pills.push(pill(`Best season ${best.toLocaleString()}`));
+  if (!night && !best) pills.push(pill("New! Start a season", "on"));
+  pills.push(pill("Mouse, keyboard, gamepad or touch"));
+  document.getElementById("stats-cb").replaceChildren(...pills);
+})();
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Daily Run");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Daily Puzzle");
 document.getElementById("today").textContent = `Today's daily challenges: ${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`;
@@ -176,6 +202,37 @@ function animRP(c) {
     requestAnimationFrame(f);
   })(last);
 }
+// Curfew Buck preview: night in the subdivision, deer wandering past the hostas, a flashlight sweeping.
+function animCB(c) {
+  const x = c.getContext("2d");
+  const trees = Array.from({ length: 14 }, (_, i) => ({ x: 20 + i * 44 + (i % 3) * 9, y: 18 + (i % 2) * 150, r: 22 + (i % 3) * 6 }));
+  const deer = [{ x: 120, y: 95, d: 1 }, { x: 430, y: 125, d: -1 }];
+  let t = 0, last = performance.now();
+  (function f(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    x.fillStyle = "#0a140d"; x.fillRect(0, 0, 600, 190);
+    x.fillStyle = "#12241a"; x.fillRect(0, 70, 600, 70); // the lawn strip
+    for (let i = 0; i < 12; i++) { x.fillStyle = "#2f6b3a"; x.beginPath(); x.arc(30 + i * 50, 105 + (i % 2) * 20, 7, 0, Math.PI * 2); x.fill(); } // hostas
+    for (const d of deer) {
+      d.x += d.d * 22 * dt; if (d.x < 40 || d.x > 560) d.d *= -1;
+      x.fillStyle = "#b07a45";
+      x.beginPath(); x.ellipse(d.x, d.y, 14, 7, 0, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.arc(d.x + d.d * 14, d.y - 6, 5, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = "#e8d2a6"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(d.x + d.d * 15, d.y - 10); x.lineTo(d.x + d.d * 18, d.y - 17); x.stroke();
+    }
+    for (const tr of trees) { x.fillStyle = "#0f2a16"; x.beginPath(); x.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); x.fill(); }
+    // flashlight from the watch volunteer
+    const a = Math.sin(t * 0.8) * 0.7 + Math.PI / 2, px = 300, py = 0;
+    const g = x.createRadialGradient(px, py, 10, px, py, 200);
+    g.addColorStop(0, "rgba(255,240,170,0.35)"); g.addColorStop(1, "rgba(255,240,170,0)");
+    x.fillStyle = g; x.beginPath(); x.moveTo(px, py); x.arc(px, py, 200, a - 0.3, a + 0.3); x.closePath(); x.fill();
+    // the hunter, sneaking
+    const hx = 60 + ((t * 30) % 480);
+    x.fillStyle = "#ff9f43"; x.beginPath(); x.arc(hx, 160, 8, 0, Math.PI * 2); x.fill();
+    requestAnimationFrame(f);
+  })(last);
+}
+animCB(document.getElementById("art-cb"));
 animSR(document.getElementById("art-sr"));
 animRP(document.getElementById("art-rp"));
 </script>
