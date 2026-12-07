@@ -16,6 +16,10 @@
 /games/peel-the-planet/*
 !/games/peel-the-planet/index.html
 !/games/peel-the-planet/Build/
+!/games/ghost-lap/
+/games/ghost-lap/*
+!/games/ghost-lap/index.html
+!/games/ghost-lap/game.js
 
 # never
 *.env

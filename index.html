@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -191,7 +191,7 @@
       </div>
       <div class="facts">
         <div><b id="nGames">6</b>games to play</div>
-        <div><b>2</b>daily challenges</div>
+        <div><b id="nDaily">3</b>daily challenges</div>
         <div><b>$0</b>free, always</div>
       </div>
     </div>
@@ -219,6 +219,7 @@
     </div>
     <div class="dailies">
       <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico">⚡</span><span><b>Swap Runner · Daily Run</b><small id="d-sr">One try at today's arena</small></span><span class="go">Play ›</span></a>
+      <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico">👻</span><span><b>Ghost Lap · Daily Track</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press · Daily Puzzle</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go">Play ›</span></a>
     </div>
   </section>
@@ -235,6 +236,22 @@
     </div>
 
     <div class="grid">
+      <article class="card gl" data-tags="phone quick">
+        <canvas class="art" id="art-gl" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Arcade racer</div>
+          <h3>Ghost Lap</h3>
+          <p class="tag">Loop the track. Every lap you finish comes back as a solid wall, so the next lap has to go round it.</p>
+          <div class="stats" id="stats-gl"></div>
+          <div class="xp"><i id="xp-gl" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/ghost-lap/">PLAY</a>
+            <a class="btn" href="games/ghost-lap/?daily">DAILY TRACK</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card cb" data-tags="phone story">
         <canvas class="art" id="art-cb" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">STORY</span>
@@ -249,7 +266,7 @@
 
       <article class="card pp" data-tags="story">
         <canvas class="art" id="art-pp" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
+        <span class="ribbon">COZY</span>
         <div class="body">
           <div class="genre">Cozy 3D</div>
           <h3>Peel the Planet</h3>
@@ -392,6 +409,7 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
 }
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
+fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
 (function () {
@@ -410,6 +428,7 @@ setPills("tue", [pill("🖥 Best on a computer"), pill("Keyboard · headphones")
 setPills("pp", [pill("🖥 Best on a computer"), pill("Mouse + keyboard or gamepad")]);
 document.getElementById("today").textContent = `${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} · the same challenge for everyone, new every day.`;
 document.getElementById("nGames").textContent = String(document.querySelectorAll(".card").length);
+document.getElementById("nDaily").textContent = String(document.querySelectorAll(".daily").length);
 
 // ---------- filters ----------
 const chips = document.querySelectorAll(".chip");
@@ -536,6 +555,26 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
   x.fillStyle = "#d8d6cc"; x.beginPath(); x.arc(400, 62, 8, 0, Math.PI * 2); x.fill();
   x.strokeStyle = "#111"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(400, 62); x.lineTo(400 + Math.cos(t * 0.6) * 6, 62 + Math.sin(t * 0.6) * 6); x.stroke();
 });
+(function () { // Ghost Lap: a dot loops an oval; last lap's path glows pink as a wall
+  const cx = 320, cy = 100, A = 140, B = 66;   // fits the middle of the card art (it is cropped to the card width)
+  const at = (t, lane) => ({ x: cx + (A + lane) * Math.cos(t), y: cy + (B + lane * 0.4) * Math.sin(t) });
+  runWhenVisible(document.getElementById("art-gl"), (x, t) => {
+    x.fillStyle = "#07060f"; x.fillRect(0, 0, W, H);
+    x.lineWidth = 34; x.strokeStyle = "#151129"; x.beginPath(); x.ellipse(cx, cy, A, B, 0, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 1.5; x.strokeStyle = "#7d5bff"; for (const d of [-17, 17]) { x.beginPath(); x.ellipse(cx, cy, A + d, B + d * 0.4, 0, 0, Math.PI * 2); x.stroke(); }
+    const lap = Math.floor(t / 4), ph = (t % 4) / 4 * Math.PI * 2, lane = lap % 2 ? 8 : -8;
+    x.strokeStyle = "#ff4d8d"; x.lineWidth = 4; x.lineCap = "round"; x.beginPath();
+    for (let i = 0; i <= 60; i++) { const p = at(Math.PI / 2 + (i / 60) * Math.PI * 2 * 0.94 + 0.2, -lane); i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y); }
+    x.stroke();
+    x.setLineDash([2, 6]); x.strokeStyle = "#4df3ff88"; x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i <= 30; i++) { const p = at(Math.PI / 2 + (i / 30) * ph, lane); i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y); }
+    x.stroke(); x.setLineDash([]);
+    const p = at(Math.PI / 2 + ph, lane);
+    x.fillStyle = "#4df3ff44"; x.beginPath(); x.arc(p.x, p.y, 11, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#4df3ff"; x.beginPath(); x.arc(p.x, p.y, 6, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
+  });
+})();
 runWhenVisible(document.getElementById("art-pp"), (x, t) => { // Peel the Planet: a tiny world spinning, a strip of crust curling away
   x.fillStyle = "#0b1016"; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 40; i++) { x.fillStyle = "#ffffff" + ((i * 37) % 60 + 20).toString(16); x.fillRect((i * 97) % W, (i * 53) % H, 1.5, 1.5); }
