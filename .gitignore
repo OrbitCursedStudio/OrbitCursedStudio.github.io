@@ -104,6 +104,10 @@
 /games/borrowed-thunder/*
 !/games/borrowed-thunder/index.html
 !/games/borrowed-thunder/game.js
+!/games/foldlight/
+/games/foldlight/*
+!/games/foldlight/index.html
+!/games/foldlight/game.js
 
 # never
 *.env
