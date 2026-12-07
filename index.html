@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,8 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/borrowed-thunder/?daily" style="--c: var(--bt)"><span class="ico">⚡</span><span><b>Borrowed Thunder</b><small id="d-bt">Today's canyons, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/last-train/?daily" style="--c: var(--lt)"><span class="ico">🚂</span><span><b>Last Train Loop</b><small id="d-lt">Today's line, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/return-job/?daily" style="--c: var(--rj)"><span class="ico">🧦</span><span><b>Return Job</b><small id="d-rj">Today's houses, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/echo-sculptor/?daily" style="--c: var(--es)"><span class="ico">🦇</span><span><b>Echo Sculptor</b><small id="d-es">Today's cave, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/parcel-panic/?daily" style="--c: var(--pz)"><span class="ico">📦</span><span><b>Parcel Panic: Zero-G</b><small id="d-pz">Today's routes, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -255,6 +257,38 @@
     </div>
 
     <div class="grid">
+      <article class="card bt" data-tags="phone quick">
+        <canvas class="art" id="art-bt" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Physics flock</div>
+          <h3>Borrowed Thunder</h3>
+          <p class="tag">A shepherd borrowed a jar of thunder. Tap behind the sheep and the clap throws them over the canyon. Too close and they tumble; just right and the whole flock flies.</p>
+          <div class="stats" id="stats-bt"></div>
+          <div class="xp"><i id="xp-bt" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/borrowed-thunder/">PLAY</a>
+            <a class="btn" href="games/borrowed-thunder/?daily">DAILY CANYONS</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card lt" data-tags="phone quick">
+        <canvas class="art" id="art-lt" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Track builder</div>
+          <h3>Last Train Loop</h3>
+          <p class="tag">The last train of the night, and the track isn't built yet. Lay it just ahead of the engine, take every passenger to their stop, and never let the rails run out.</p>
+          <div class="stats" id="stats-lt"></div>
+          <div class="xp"><i id="xp-lt" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/last-train/">PLAY</a>
+            <a class="btn" href="games/last-train/?daily">DAILY LINE</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card rj" data-tags="phone quick">
         <canvas class="art" id="art-rj" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -289,7 +323,6 @@
 
       <article class="card pz" data-tags="phone quick">
         <canvas class="art" id="art-pz" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Gravity slingshot</div>
           <h3>Parcel Panic: Zero-G</h3>
@@ -305,7 +338,6 @@
 
       <article class="card bi" data-tags="phone quick">
         <canvas class="art" id="art-bi" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Packing puzzle</div>
           <h3>Bag It</h3>
@@ -720,6 +752,8 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("bt", "thunder", "thunder.best", "thunder.daily", "Today's canyons are");
+fill("lt", "lasttrain", "lasttrain.best", "lasttrain.daily", "Today's line is");
 fill("rj", "returnjob", "returnjob.best", "returnjob.daily", "Today's job is");
 fill("es", "echo", "echo.best", "echo.daily", "Today's cave is");
 fill("pz", "parcel", "parcel.best", "parcel.daily", "Today's post is");
@@ -901,6 +935,31 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-bt"), (x, t) => { // Borrowed Thunder: a clap flings a sheep over a canyon
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#221632"); g.addColorStop(1, "#9e5d76"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#3a2440"; for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse((i * 150 + t * 12) % (W + 120) - 60, 30 + (i % 2) * 18, 90, 16, 0, 0, Math.PI * 2); x.fill(); }
+  const cliff = (x0, x1) => { x.fillStyle = "#a65c52"; x.fillRect(x0, 140, x1 - x0, 60); x.fillStyle = "#e2a16c"; x.fillRect(x0, 136, x1 - x0, 6); x.fillStyle = "#7a3e3e"; x.fillRect(x0, 170, x1 - x0, 30); };
+  cliff(0, 270); cliff(380, W);
+  const k = (t * 0.4) % 1, fly = Math.min(1, Math.max(0, (k - 0.25) / 0.45));
+  if (k > 0.2 && k < 0.32) { x.strokeStyle = "#fff6c0"; x.lineWidth = 3; x.beginPath(); x.moveTo(236, 0); x.lineTo(246, 50); x.lineTo(232, 70); x.lineTo(244, 132); x.stroke(); x.strokeStyle = "#ffd23f"; x.lineWidth = 2; x.beginPath(); x.arc(244, 140, (k - 0.2) * 300, 0, Math.PI * 2); x.stroke(); }
+  const sx = k < 0.25 ? 232 + k * 112 : 260 + fly * 190, sy = k < 0.25 ? 128 : 128 - Math.sin(fly * Math.PI) * 70;
+  const sheep = (px, py, wide) => { x.fillStyle = "#f4f0ea"; for (const [dx, dy] of [[-8, 0], [0, -4], [8, 0], [0, 3]]) { x.beginPath(); x.arc(px + dx, py + dy, 9, 0, Math.PI * 2); x.fill(); } x.fillStyle = "#2a2230"; x.beginPath(); x.ellipse(px + 15, py - 1, 6, 5, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.arc(px + 16, py - 2, wide ? 2.4 : 1.4, 0, Math.PI * 2); x.fill(); };
+  sheep(206, 128, false); sheep(sx, sy, fly > 0 && fly < 1);
+});
+runWhenVisible(document.getElementById("art-lt"), (x, t) => { // Last Train Loop: track appears just ahead of a night train
+  x.fillStyle = "#060a16"; x.fillRect(0, 0, W, H);
+  for (let c = 0; c < 12; c++) for (let r = 0; r < 4; r++) { x.fillStyle = (c + r) % 2 ? "#1d2a24" : "#22302a"; x.fillRect(110 + c * 36, 28 + r * 36, 36, 36); }
+  const pts = [[128, 136], [200, 136], [272, 136], [308, 100], [344, 64], [416, 64], [488, 64], [524, 100]];
+  const k = (t * 0.22) % 1, laid = 3 + Math.floor(k * 5) + 1, head = 1 + k * 5;
+  x.lineCap = "round"; x.lineJoin = "round";
+  x.strokeStyle = "#b8c0cc"; x.lineWidth = 12; x.beginPath(); pts.slice(0, laid).forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.stroke();
+  x.strokeStyle = "#1d2a24"; x.lineWidth = 7; x.stroke();
+  const at = (f) => { const i = Math.min(pts.length - 2, Math.floor(f)), u = f - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u]; };
+  x.fillStyle = "#ffd36b"; x.beginPath(); x.arc(416, 64, 14, 0, Math.PI * 2); x.fill(); x.strokeStyle = "#ffd36b"; x.lineWidth = 3; x.strokeRect(402, 50, 28, 28);
+  x.fillStyle = "#6bd0ff"; x.fillRect(178, 152, 14, 14);
+  for (let c = 2; c >= 0; c--) { const [px, py] = at(Math.max(0, head - c * 0.7)); x.fillStyle = c ? "#3a5a8a" : "#c8443a"; x.fillRect(px - 12, py - 9, 24, 18); if (c) { x.fillStyle = "#ffe8a8"; x.fillRect(px - 8, py - 5, 5, 10); x.fillRect(px + 2, py - 5, 5, 10); } else { x.fillStyle = "#ffe08a"; x.beginPath(); x.arc(px + 8, py, 4, 0, Math.PI * 2); x.fill(); } }
+  const [ex, ey] = pts[laid - 1]; x.fillStyle = "#ffb35c"; x.beginPath(); x.arc(ex, ey, 5 + Math.sin(t * 6) * 1.5, 0, Math.PI * 2); x.fill();
+});
 runWhenVisible(document.getElementById("art-rj"), (x, t) => { // Return Job: a burglar tiptoes past a sleeper to put a vase back
   x.fillStyle = "#0c1028"; x.fillRect(0, 0, W, H);
   for (let c = 0; c < 9; c++) for (let r = 0; r < 4; r++) { x.fillStyle = (c + r) % 2 ? "#3a3040" : "#463a4e"; x.fillRect(160 + c * 36, 28 + r * 36, 36, 36); }

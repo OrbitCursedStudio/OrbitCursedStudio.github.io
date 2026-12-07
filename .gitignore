@@ -96,6 +96,14 @@
 /games/return-job/*
 !/games/return-job/index.html
 !/games/return-job/game.js
+!/games/last-train/
+/games/last-train/*
+!/games/last-train/index.html
+!/games/last-train/game.js
+!/games/borrowed-thunder/
+/games/borrowed-thunder/*
+!/games/borrowed-thunder/index.html
+!/games/borrowed-thunder/game.js
 
 # never
 *.env
