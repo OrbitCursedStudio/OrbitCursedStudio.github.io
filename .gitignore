@@ -36,6 +36,10 @@
 /games/rivet-rust/*
 !/games/rivet-rust/index.html
 !/games/rivet-rust/game.js
+!/games/hourglass-keep/
+/games/hourglass-keep/*
+!/games/hourglass-keep/index.html
+!/games/hourglass-keep/game.js
 
 # never
 *.env

@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/hourglass-keep/?daily" style="--c: var(--hk)"><span class="ico">⏳</span><span><b>Hourglass Keep</b><small id="d-hk">Today's waves, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/rivet-rust/?daily" style="--c: var(--rr)"><span class="ico">🔩</span><span><b>Rivet &amp; Rust</b><small id="d-rr">Today's sculptures, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
     </div>
@@ -240,6 +241,22 @@
     </div>
 
     <div class="grid">
+      <article class="card hk" data-tags="phone">
+        <canvas class="art" id="art-hk" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Tower defence</div>
+          <h3>Hourglass Keep</h3>
+          <p class="tag">Golems slide down the sand toward your keep at the neck. Build towers on the glass, then FLIP the hourglass: the attackers fall away and their gold pours in.</p>
+          <div class="stats" id="stats-hk"></div>
+          <div class="xp"><i id="xp-hk" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/hourglass-keep/">PLAY</a>
+            <a class="btn" href="games/hourglass-keep/?daily">DAILY KEEP</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card rr" data-tags="phone quick">
         <canvas class="art" id="art-rr" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -481,6 +498,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("hk", "hourglass", "hourglass.best", "hourglass.daily", "Today's keep is");
 fill("rr", "rivet", "rivet.best", "rivet.daily", "Today's yard is");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
@@ -647,6 +665,22 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-hk"), (x, t) => { // Hourglass Keep: golems slide toward the keep at the neck, then the glass flips
+  x.fillStyle = "#171230"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { x.fillStyle = "#ffffff" + ((i * 37) % 50 + 30).toString(16); x.fillRect((i * 113) % W, (i * 29) % H, 1.5, 1.5); }
+  const cyc = t % 5, flip = cyc > 4 ? (cyc - 4) : 0, ease = flip * flip * (3 - 2 * flip), up = Math.floor(t / 5) % 2;
+  x.save(); x.translate(320, 100); x.rotate((up + ease) * Math.PI); // drawn sideways: bulbs left and right of the neck
+  const glass = (sgn) => { x.beginPath(); x.moveTo(0, -5); x.bezierCurveTo(sgn * 40, -10, sgn * 70, -80, sgn * 150, -78); x.lineTo(sgn * 150, 78); x.bezierCurveTo(sgn * 70, 80, sgn * 40, 10, 0, 5); x.closePath(); };
+  for (const sgn of [-1, 1]) { glass(sgn); x.fillStyle = "#2a2150"; x.fill(); x.strokeStyle = "#b9c3e0"; x.lineWidth = 3; x.stroke(); }
+  x.fillStyle = "#e9b84a"; x.beginPath(); x.ellipse(150, 0, 16, 70, 0, Math.PI / 2, Math.PI * 1.5, true); x.fill();
+  for (const [tx, ty, c] of [[-70, -40, "#7dd3ff"], [-70, 40, "#ffb84d"], [70, -40, "#7dd3ff"], [70, 40, "#b8f1ff"]]) { x.fillStyle = "#0b0918"; x.beginPath(); x.arc(tx, ty, 10, 0, Math.PI * 2); x.fill(); x.strokeStyle = c; x.lineWidth = 2.5; x.stroke(); }
+  const k = cyc < 4 ? cyc / 4 : 1;
+  for (let i = 0; i < 4; i++) { const d = 140 - ((k * 110 + i * 30) % 120), gy = Math.sin(i * 2.1) * d * 0.25; if (d < 14) continue; x.fillStyle = i === 2 ? "#c98a4a" : "#e0b07a"; x.beginPath(); x.arc(-d, gy, i === 2 ? 11 : 7, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2b1838"; x.fillRect(-d - 3, gy - 2, 2, 2); x.fillRect(-d + 1, gy - 2, 2, 2); }
+  x.restore();
+  x.fillStyle = "#7c6cf0"; x.fillRect(308, 88, 24, 20); for (let i = 0; i < 3; i++) x.fillRect(308 + i * 9, 82, 6, 6);
+  x.fillStyle = "#171230"; x.beginPath(); x.arc(320, 104, 4, Math.PI, 0); x.fill(); x.fillRect(316, 104, 8, 4);
+  x.fillStyle = "#5fd17a"; x.fillRect(308, 112, 24, 3);
+});
 runWhenVisible(document.getElementById("art-rr"), (x, t) => { // Rivet & Rust: a beam swings from one bolt, drops, and lands on a passing truck
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2b1838"); g.addColorStop(1, "#c2603e"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#1d1226"; x.beginPath(); x.moveTo(0, 170); for (let i = 0; i <= 32; i++) x.lineTo(i * 20, 140 + Math.sin(i * 0.9) * 10); x.lineTo(W, 170); x.fill();
