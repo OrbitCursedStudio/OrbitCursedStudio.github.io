@@ -80,6 +80,10 @@
 /games/hexsmith/*
 !/games/hexsmith/index.html
 !/games/hexsmith/game.js
+!/games/bag-it/
+/games/bag-it/*
+!/games/bag-it/index.html
+!/games/bag-it/game.js
 
 # never
 *.env
