@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free original browser games: Swap Runner and Riffle Press. No install, play on phone or computer.">
+  <title>Mini Arcade · Free original browser games</title>
+  <style>
+    :root { --bg: #0b0a12; --card: #15132a; --line: #2a2748; --text: #f1edff; --dim: #8d87b0;
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --rp2: #ff6a3d; --hot: #ffb84d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -200px, #1d1840, var(--bg));
+           color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+    header { text-align: center; margin-bottom: 34px; }
+    h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); font-weight: 900; letter-spacing: 1px;
+         background: linear-gradient(90deg, var(--sr), var(--rp)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header p { margin: 6px 0 0; color: var(--dim); }
+    .today { margin: 18px auto 0; display: inline-block; padding: 8px 16px; border: 1px solid var(--line);
+             border-radius: 999px; color: var(--hot); font-weight: 700; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden;
+            display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
+    .card:hover { transform: translateY(-4px); }
+    .card.sr:hover { border-color: var(--sr); } .card.rp:hover { border-color: var(--rp); }
+    .art { height: 190px; display: block; width: 100%; background: #08070f; }
+    .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    h2 { margin: 0; font-size: 26px; font-weight: 900; }
+    .sr h2 { color: var(--sr); } .rp h2 { color: var(--rp); }
+    .tag { margin: 0; color: var(--text); }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #0d0c1c; border: 1px solid var(--line); color: var(--dim); }
+    .pill.on { color: var(--hot); border-color: #5a4320; }
+    .pill.done { color: var(--sr2); border-color: #23502f; }
+    .xp { height: 8px; border-radius: 99px; background: #0d0c1c; overflow: hidden; }
+    .xp > i { display: block; height: 100%; border-radius: 99px; }
+    .sr .xp > i { background: var(--sr2); } .rp .xp > i { background: var(--rp); }
+    .buttons { display: flex; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; font-weight: 800; padding: 13px 10px; border-radius: 14px;
+           border: 2px solid var(--line); color: var(--text); background: #0f0e20; }
+    .btn.main { color: #0b0a12; border: none; }
+    .sr .btn.main { background: var(--sr); } .rp .btn.main { background: var(--rp); }
+    .btn:hover { filter: brightness(1.1); }
+    footer { margin-top: 40px; text-align: center; color: var(--dim); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MINI ARCADE</h1>
+    <p>Original games you can play right now. No install, phone or computer.</p>
+    <div class="today" id="today">New daily challenges every day</div>
+  </header>
+
+  <section class="grid">
+    <article class="card sr">
+      <canvas class="art" id="art-sr" width="600" height="190" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Swap Runner</h2>
+        <p class="tag">You have no weapon. Click two moving things and they swap their motion: fling enemies into walls and each other.</p>
+        <div class="stats" id="stats-sr"></div>
+        <div class="xp"><i id="xp-sr" style="width:0"></i></div>
+        <div class="buttons">
+          <a class="btn main" href="swap-runner/">PLAY</a>
+          <a class="btn" href="swap-runner/?daily" id="daily-sr">DAILY RUN</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card rp">
+      <canvas class="art" id="art-rp" width="600" height="190" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Riffle Press</h2>
+        <p class="tag">A one-thumb puzzle. Two belts, one track: choose which belt goes next, merge, beat and chain. Don't jam.</p>
+        <div class="stats" id="stats-rp"></div>
+        <div class="xp"><i id="xp-rp" style="width:0"></i></div>
+        <div class="buttons">
+          <a class="btn main" href="riffle-press/">PLAY</a>
+          <a class="btn" href="riffle-press/?daily" id="daily-rp">DAILY PUZZLE</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>Progress is saved in this browser only. © 2026 All rights reserved.</footer>
+</main>
+
+<script>
+"use strict";
+// Read each game's progress from this browser (same site, so the games' saved data is visible here).
+const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const day = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+const gap = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
+const xpNeeded = (level) => Math.round(150 * Math.pow(level, 1.3)); // same curve as the games
+
+// Saved data is never trusted: every value is checked to be a whole number or a date, and pills
+// are built with textContent (never innerHTML), so nothing stored can run as code on this page.
+const int = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : 0);
+const isDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+function profile(prefix) {
+  let raw;
+  try { raw = JSON.parse(get(prefix + ".profile") || "null"); } catch { return null; }
+  if (!raw || typeof raw !== "object") return null;
+  return {
+    level: Math.max(1, int(raw.level)), xp: int(raw.xp), runs: int(raw.runs), streak: int(raw.streak),
+    lastDay: isDay(raw.lastDay) ? raw.lastDay : null, day: isDay(raw.day) ? raw.day : null,
+    missionsDone: Array.isArray(raw.daily) ? raw.daily.filter((m) => m && m.done === true).length : 0,
+  };
+}
+
+function pill(text, cls) {
+  const s = document.createElement("span");
+  s.className = "pill" + (cls ? " " + cls : "");
+  s.textContent = text;
+  return s;
+}
+
+function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
+  const p = profile(prefix), best = int(get(bestKey)), daily = int(get(`${dailyPrefix}.${day}`));
+  const pills = [];
+  if (p && p.runs) {
+    pills.push(pill(`Level ${p.level}`));
+    if (best) pills.push(pill(`Best ${best.toLocaleString()}`));
+    const alive = p.lastDay && (p.lastDay === day || gap(p.lastDay, day) === 1);
+    if (p.streak && alive) pills.push(pill(`${p.streak}-day streak${p.lastDay === day ? "" : " · keep it alive!"}`, "on"));
+    const missions = p.day === day ? Math.min(3, p.missionsDone) : 0;
+    pills.push(pill(`Missions ${missions}/3 today`, missions === 3 ? "done" : ""));
+    document.getElementById("xp-" + id).style.width = Math.min(100, (p.xp / xpNeeded(p.level)) * 100) + "%";
+  } else {
+    pills.push(pill("New! Start playing", "on"));
+  }
+  pills.push(daily ? pill(`${dailyLabel} done · ${daily.toLocaleString()}`, "done") : pill(`${dailyLabel} waiting`, "on"));
+  document.getElementById("stats-" + id).replaceChildren(...pills);
+}
+fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Daily Run");
+fill("rp", "riffle", "riffle.best", "riffle.daily", "Daily Puzzle");
+document.getElementById("today").textContent = `Today's daily challenges: ${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`;
+
+// Little animated previews (pure drawing, no images to download).
+function animSR(c) {
+  const x = c.getContext("2d"), bodies = [];
+  for (let i = 0; i < 9; i++) bodies.push({ x: Math.random() * 600, y: 20 + Math.random() * 150, vx: (Math.random() - 0.5) * 160, vy: (Math.random() - 0.5) * 160, t: i % 3 });
+  let last = performance.now();
+  (function f(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    x.fillStyle = "rgba(8,7,15,0.35)"; x.fillRect(0, 0, 600, 190);
+    for (const b of bodies) {
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x < 10 || b.x > 590) b.vx *= -1; if (b.y < 10 || b.y > 180) b.vy *= -1;
+      x.fillStyle = ["#ff4d6d", "#ffb84d", "#4df3ff"][b.t]; x.shadowColor = x.fillStyle; x.shadowBlur = 12;
+      x.beginPath(); x.arc(b.x, b.y, b.t === 2 ? 9 : 7, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+    }
+    if (Math.random() < 0.01) { const a = bodies[0], b = bodies[1 + Math.floor(Math.random() * 8)]; [a.vx, b.vx] = [b.vx, a.vx]; [a.vy, b.vy] = [b.vy, a.vy];
+      x.strokeStyle = "#7dff9b"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    requestAnimationFrame(f);
+  })(last);
+}
+function animRP(c) {
+  const x = c.getContext("2d"), cols = ["#4aa8ff", "#ff6a3d", "#5fd068"];
+  let t = 0, last = performance.now();
+  (function f(now) {
+    t += Math.min(0.05, (now - last) / 1000); last = now;
+    x.fillStyle = "#08070f"; x.fillRect(0, 0, 600, 190);
+    for (let i = 0; i < 8; i++) {
+      x.fillStyle = "#17142a"; x.fillRect(60 + i * 62, 30, 54, 54);
+      const show = (Math.floor(t * 1.5) + i) % 11 < 6 - (i % 3);
+      if (show) { x.fillStyle = cols[(i * 7) % 3]; x.shadowColor = x.fillStyle; x.shadowBlur = 10; x.beginPath(); x.arc(87 + i * 62, 57, 18, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+        x.fillStyle = "#0b0a12"; x.font = "900 18px system-ui"; x.textAlign = "center"; x.fillText(String(1 + (i % 3)), 87 + i * 62, 64); }
+    }
+    for (const s of [0, 1]) {
+      const bx = 180 + s * 240;
+      x.fillStyle = "#17142a"; x.fillRect(bx - 50, 105, 100, 80);
+      const y = 145 - ((t * 40) % 40);
+      x.fillStyle = cols[(s + Math.floor(t)) % 3]; x.beginPath(); x.arc(bx, y + 20, 16, 0, Math.PI * 2); x.fill();
+    }
+    requestAnimationFrame(f);
+  })(last);
+}
+animSR(document.getElementById("art-sr"));
+animRP(document.getElementById("art-rp"));
+</script>
+</body>
+</html>

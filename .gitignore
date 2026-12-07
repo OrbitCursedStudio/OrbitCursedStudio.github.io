@@ -1,0 +1,14 @@
+# ALLOWLIST: everything is private by default. Only the files un-ignored below can ever be
+# committed and pushed to the public GitHub repo.
+/*
+!/.gitignore
+!/index.html
+!/README.md
+!/LICENSE
+
+# never
+*.env
+*.key
+*.pem
+*secret*
+*token*
