@@ -40,6 +40,10 @@
 /games/hourglass-keep/*
 !/games/hourglass-keep/index.html
 !/games/hourglass-keep/game.js
+!/games/firefly-shepherd/
+/games/firefly-shepherd/*
+!/games/firefly-shepherd/index.html
+!/games/firefly-shepherd/game.js
 
 # never
 *.env
