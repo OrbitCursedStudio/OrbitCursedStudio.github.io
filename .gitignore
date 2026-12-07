@@ -32,6 +32,10 @@
 /games/tether-toast/*
 !/games/tether-toast/index.html
 !/games/tether-toast/game.js
+!/games/rivet-rust/
+/games/rivet-rust/*
+!/games/rivet-rust/index.html
+!/games/rivet-rust/game.js
 
 # never
 *.env
