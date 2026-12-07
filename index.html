@@ -161,6 +161,23 @@
                  background: color-mix(in srgb, var(--c) 18%, transparent); }
     .tile b { display: block; font-size: 15px; } .tile small { display: block; color: var(--dim); font-size: 12.5px; }
     .tile .go { margin-left: auto; color: var(--c); font-weight: 900; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+    /* studio pass */
+    .pass { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; }
+    .pstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .pstats div { padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    .pstats b { display: block; font-size: 24px; line-height: 1.1; } .pstats small { color: var(--dim); font-size: 12.5px; font-weight: 700; }
+    .pweek { padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 8px; }
+    .ptitle { display: flex; justify-content: space-between; gap: 10px; } .ptitle span { color: var(--dim); font-weight: 800; }
+    .chain { display: flex; gap: 6px; }
+    .chain span { flex: 1; text-align: center; font-size: 11px; font-weight: 800; color: var(--dim); padding: 6px 0; border-radius: 9px; background: #0b0a18; border: 1px solid var(--line); }
+    .chain span.on { color: var(--bg); background: var(--hot); border-color: var(--hot); }
+    .chain span.today { outline: 2px solid var(--acc2); outline-offset: 1px; }
+    .badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 800;
+             background: #0f2a1a; border: 1px solid #23502f; color: var(--sr2); }
+    .badge.locked { background: #0b0a18; border-color: var(--line); color: var(--dim); }
+    @media (max-width: 860px) { .pass { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .pstats { grid-template-columns: 1fr 1fr; } .pstats b { font-size: 20px; } }
     /* daily: progress, picks, collapsible full list */
     .dprog { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px 16px; margin-bottom: 18px;
              border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
@@ -331,6 +348,19 @@
   <section id="continue" class="wrap" hidden>
     <div class="head"><div><h2 class="sec">Continue playing</h2><p class="sub">Your latest games on this device.</p></div></div>
     <div class="cont" id="cont"></div>
+  </section>
+
+  <section id="pass" class="wrap" hidden>
+    <div class="head"><div><h2 class="sec">Your studio pass</h2><p class="sub">Progress across every game, saved in this browser.</p></div></div>
+    <div class="pass">
+      <div class="pstats" id="pstats"></div>
+      <div class="pweek">
+        <div class="ptitle"><b id="wTitle">This week's goal</b><span id="wCount"></span></div>
+        <div class="dbar" aria-hidden="true"><i id="wBar"></i></div>
+        <div class="chain" id="chain" aria-label="Days you finished a daily, last 7 days"></div>
+      </div>
+      <div class="badges" id="badges" aria-label="Studio badges"></div>
+    </div>
   </section>
 
   <section id="daily" class="wrap">
@@ -1034,6 +1064,8 @@ function profile(prefix) {
     level: Math.max(1, int(raw.level)), xp: int(raw.xp), runs: int(raw.runs), streak: int(raw.streak),
     lastDay: isDay(raw.lastDay) ? raw.lastDay : null, day: isDay(raw.day) ? raw.day : null,
     missionsDone: Array.isArray(raw.daily) ? raw.daily.filter((m) => m && m.done === true).length : 0,
+    freeze: Math.min(2, int(raw.freeze)),
+    ach: raw.ach && typeof raw.ach === "object" ? Object.values(raw.ach).filter(isDay).length : 0,
   };
 }
 function pill(text, cls) {
@@ -1043,20 +1075,24 @@ function pill(text, cls) {
   return s;
 }
 const S = {};   // what this browser knows about each game: played, level, today's daily, streak
+const DAILY_PREFIXES = [];   // every game's daily key prefix, for the studio pass
 const setPills = (id, pills) => document.getElementById("stats-" + id).replaceChildren(...pills);
 
 function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   const p = profile(prefix), best = int(get(bestKey)), daily = int(get(`${dailyPrefix}.${day}`));
   const pills = [];
-  const live = !!(p && p.lastDay && (p.lastDay === day || gap(p.lastDay, day) === 1));
+  DAILY_PREFIXES.push(dailyPrefix);
+  // a streak is alive if you played today or yesterday, or the day before with a streak freeze in hand
+  const g = p && p.lastDay ? gap(p.lastDay, day) : null;
+  const live = !!(p && p.streak && (g === 0 || g === 1 || (g === 2 && p.freeze > 0)));
+  const risk = live && g > 0;
   S[id] = { played: !!(p && p.runs), level: p ? p.level : 0, runs: p ? p.runs : 0, last: (p && p.lastDay) || "",
-            done: daily > 0, risk: !!(p && p.streak && p.lastDay && gap(p.lastDay, day) === 1), streak: live && p ? p.streak : 0 };
+            done: daily > 0, risk, streak: live ? p.streak : 0, ach: p ? p.ach : 0 };
   if (daily) pills.push(pill(`Daily done ✓ ${daily.toLocaleString()}`, "done"));
   if (p && p.runs) {
     pills.push(pill(`Level ${p.level}`));
     if (best) pills.push(pill(`Best ${best.toLocaleString()}`));
-    const alive = p.lastDay && (p.lastDay === day || gap(p.lastDay, day) === 1);
-    if (p.streak && alive) pills.push(pill(`${p.streak}-day streak${p.lastDay === day ? "" : " · keep it alive!"}`, "on"));
+    if (live) pills.push(pill(`🔥 ${p.streak}-day streak${g === 0 ? "" : ` · play today for day ${p.streak + 1}`}${p.freeze ? " " + "❄".repeat(p.freeze) : ""}`, "on"));
     const missions = p.day === day ? Math.min(3, p.missionsDone) : 0;
     pills.push(pill(`Missions ${missions}/3 today`, missions === 3 ? "done" : ""));
     document.getElementById("xp-" + id).style.width = Math.min(100, (p.xp / xpNeeded(p.level)) * 100) + "%";
@@ -1065,7 +1101,7 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   }
   setPills(id, pills);
   // the daily strip at the top
-  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : (p && p.streak && p.lastDay && gap(p.lastDay, day) === 1 ? `${p.streak}-day streak on the line` : "Not played yet today");
+  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : (risk ? `🔥 ${p.streak}-day streak: play for day ${p.streak + 1}` : "Not played yet today");
 }
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
@@ -1190,6 +1226,57 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
     reset.textContent = today !== day ? "New dailies are out: reload the page" : `New dailies in ${h ? h + " h " : ""}${m % 60} min`;
   };
   tick(); setInterval(tick, 30000);
+})();
+
+// ---------- studio pass: totals, a weekly goal, a 7-day chain and badges (all from this browser's saves) ----------
+(function pass() {
+  const ids = Object.keys(S), played = ids.filter((k) => S[k].played);
+  const studioLevel = played.reduce((n, k) => n + (S[k].level || 0), 0);
+  const ach = ids.reduce((n, k) => n + (S[k].ach || 0), 0);
+  const dk = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const dailiesOn = (key) => DAILY_PREFIXES.reduce((n, pre) => n + (int(get(`${pre}.${key}`)) > 0 ? 1 : 0), 0);
+  const now = new Date(), back = (i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+  // studio streak: days in a row with at least one daily finished (today counts once you play it)
+  let streak = 0;
+  for (let i = dailiesOn(day) ? 0 : 1; i < 400 && dailiesOn(dk(back(i))); i++) streak++;
+  // this week (Monday to Sunday): finish 10 dailies, in any games
+  const mon = back((now.getDay() + 6) % 7);
+  let week = 0;
+  for (let i = 0; i < 7; i++) { const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i); if (d <= now) week += dailiesOn(dk(d)); }
+  const GOAL = 10;
+  const tile = (big, small) => { const d = el("div"); d.append(el("b", "", big), el("small", "", small)); return d; };
+  document.getElementById("pstats").replaceChildren(
+    tile(String(studioLevel), "studio level"), tile(`${played.length}/${ids.length}`, "games tried"),
+    tile(String(ach), "achievements"), tile(streak ? `🔥 ${streak}` : "0", "daily streak"));
+  document.getElementById("wTitle").textContent = week >= GOAL ? "🏆 Weekly goal done!" : `This week: finish ${GOAL} dailies`;
+  document.getElementById("wCount").textContent = `${Math.min(week, GOAL)}/${GOAL}`;
+  document.getElementById("wBar").style.width = Math.min(100, week / GOAL * 100) + "%";
+  const chain = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = back(i), sp = el("span", dailiesOn(dk(d)) ? "on" : "", d.toLocaleDateString(undefined, { weekday: "narrow" }));
+    if (i === 0) sp.classList.add("today");
+    sp.title = d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+    chain.push(sp);
+  }
+  document.getElementById("chain").replaceChildren(...chain);
+  // badges: earned ones glow, the rest say exactly what they need
+  const B = [
+    ["👣", "First steps", "play any game", played.length >= 1],
+    ["🧭", "Explorer", "try 5 games", played.length >= 5],
+    ["🌍", "Globetrotter", "try 15 games", played.length >= 15],
+    ["👑", "Completionist", `try all ${ids.length} games`, played.length >= ids.length],
+    ["⭐", "Rising star", "studio level 25", studioLevel >= 25],
+    ["🌟", "Studio legend", "studio level 100", studioLevel >= 100],
+    ["🏅", "Collector", "25 achievements", ach >= 25],
+    ["🔥", "Regular", "7-day daily streak", streak >= 7],
+    ["🏆", "Weekly hero", `${GOAL} dailies this week`, week >= GOAL],
+  ];
+  // earned ones, then only the next three to aim for (the rest wait their turn)
+  const got = B.filter((b) => b[3]), next = B.filter((b) => !b[3]).slice(0, 3);
+  document.getElementById("badges").replaceChildren(
+    ...got.map(([ico, name]) => el("span", "badge", `${ico} ${name}`)),
+    ...next.map(([, name, need]) => el("span", "badge locked", `🔒 ${name}: ${need}`)));
+  document.getElementById("pass").hidden = false;
 })();
 
 // ---------- games: search, filters, sorting, groups, card size ----------
