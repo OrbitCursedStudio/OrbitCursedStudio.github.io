@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -220,6 +220,7 @@
     <div class="dailies">
       <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico">⚡</span><span><b>Swap Runner · Daily Run</b><small id="d-sr">One try at today's arena</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico">👻</span><span><b>Ghost Lap · Daily Track</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go">Play ›</span></a>
+      <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk · Daily Shift</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press · Daily Puzzle</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go">Play ›</span></a>
     </div>
   </section>
@@ -248,6 +249,22 @@
           <div class="buttons">
             <a class="btn main" href="games/ghost-lap/">PLAY</a>
             <a class="btn" href="games/ghost-lap/?daily">DAILY TRACK</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sd" data-tags="phone quick">
+        <canvas class="art" id="art-sd" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Two-button frenzy</div>
+          <h3>Stampede Desk</h3>
+          <p class="tag">Paperwork pours down the desk. Stamp each form into the left or right tray, let the scrap fall, and don't make the boss angry.</p>
+          <div class="stats" id="stats-sd"></div>
+          <div class="xp"><i id="xp-sd" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/stampede-desk/">PLAY</a>
+            <a class="btn" href="games/stampede-desk/?daily">DAILY SHIFT</a>
           </div>
         </div>
       </article>
@@ -410,6 +427,7 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
 fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
+fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
 (function () {
@@ -575,6 +593,23 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-sd"), (x, t) => { // Stampede Desk: pages slide down a desk, a stamp slams, they fly to the trays
+  x.fillStyle = "#120f22"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#3a2c22"; x.fillRect(276, 0, 88, H);
+  x.fillStyle = "#ffd16618"; x.fillRect(270, 120, 100, 52); x.strokeStyle = "#ffd16677"; x.setLineDash([6, 5]); x.strokeRect(270, 120, 100, 52); x.setLineDash([]);
+  const trays = [[212, "#4d8dff"], [428, "#ff9f43"]];
+  for (const [tx, c] of trays) { x.strokeStyle = c; x.lineWidth = 3; x.strokeRect(tx - 30, 122, 60, 50); x.fillStyle = "#efe8d6"; for (let i = 0; i < 4; i++) x.fillRect(tx - 22, 160 - i * 5, 44, 3); }
+  const page = (px, py, k, a) => { x.save(); x.translate(px, py); x.rotate(a); x.fillStyle = "#f3ecdb"; x.fillRect(-32, -21, 64, 42);
+    x.fillStyle = "#00000022"; for (let i = 0; i < 3; i++) x.fillRect(-24, -12 + i * 9, 34, 3);
+    x.fillStyle = k ? "#ff9f43" : "#4d8dff"; x.beginPath(); if (k) { x.moveTo(14, -10); x.lineTo(28, 0); x.lineTo(14, 10); } else { x.moveTo(-14, -10); x.lineTo(-28, 0); x.lineTo(-14, 10); } x.fill(); x.restore(); };
+  for (let i = 0; i < 4; i++) {
+    const ph = (t * 0.55 + i / 4) % 1, k = (Math.floor(t * 0.55 + i / 4) + i) % 2;
+    if (ph < 0.7) page(320, -30 + ph / 0.7 * 176, k, 0);
+    else { const f = (ph - 0.7) / 0.3, tx = trays[k][0]; page(320 + (tx - 320) * f, 146 - Math.sin(f * Math.PI) * 40, k, (k ? 1 : -1) * f * 0.6); }
+  }
+  const slam = (t * 0.55 * 4) % 1;
+  x.fillStyle = "#c23b3b"; x.fillRect(306, 92 + (slam < 0.15 ? slam * 120 : 0), 28, 14); x.fillStyle = "#6b4a2b"; x.fillRect(314, 70 + (slam < 0.15 ? slam * 120 : 0), 12, 24);
+});
 runWhenVisible(document.getElementById("art-pp"), (x, t) => { // Peel the Planet: a tiny world spinning, a strip of crust curling away
   x.fillStyle = "#0b1016"; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 40; i++) { x.fillStyle = "#ffffff" + ((i * 37) % 60 + 20).toString(16); x.fillRect((i * 97) % W, (i * 53) % H, 1.5, 1.5); }

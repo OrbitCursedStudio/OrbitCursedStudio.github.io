@@ -20,6 +20,10 @@
 /games/ghost-lap/*
 !/games/ghost-lap/index.html
 !/games/ghost-lap/game.js
+!/games/stampede-desk/
+/games/stampede-desk/*
+!/games/stampede-desk/index.html
+!/games/stampede-desk/game.js
 
 # never
 *.env
