@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; --sf: #7ee0ff; --pa: #ffd36b; --ph: #b8a0ff; --dg: #9fe870; --cw: #f0c060; --rf: #7fe0d0; --gg: #ffcf5c; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; --sf: #7ee0ff; --pa: #ffd36b; --ph: #b8a0ff; --dg: #9fe870; --cw: #f0c060; --rf: #7fe0d0; --gg: #ffcf5c; --hm: #b48cff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); } .card.ph { --c: var(--ph); } .card.dg { --c: var(--dg); } .card.cw { --c: var(--cw); } .card.rf { --c: var(--rf); } .card.gg { --c: var(--gg); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); } .card.ph { --c: var(--ph); } .card.dg { --c: var(--dg); } .card.cw { --c: var(--cw); } .card.rf { --c: var(--rf); } .card.gg { --c: var(--gg); } .card.hm { --c: var(--hm); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/hex-me/?daily" style="--c: var(--hm)"><span class="ico">🔮</span><span><b>HEX ME!</b><small id="d-hm">Today's tournament, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/giants-game/?daily" style="--c: var(--gg)"><span class="ico">🎩</span><span><b>The Giant's Game</b><small id="d-gg">Today's match, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/receipt-reef/?daily" style="--c: var(--rf)"><span class="ico">🐟</span><span><b>Receipt Reef</b><small id="d-rf">Today's reefs, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/clockwork-choir/?daily" style="--c: var(--cw)"><span class="ico">🎶</span><span><b>Clockwork Choir</b><small id="d-cw">Today's concert, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -266,6 +267,22 @@
     </div>
 
     <div class="grid">
+      <article class="card hm" data-tags="phone">
+        <canvas class="art" id="art-hm" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Party tournament</div>
+          <h3>HEX ME!</h3>
+          <p class="tag">Six Hexkin, three meddling Giants, four minigames. Grab crystals, hex your rivals, dodge the slams and win the most points.</p>
+          <div class="stats" id="stats-hm"></div>
+          <div class="xp"><i id="xp-hm" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/hex-me/">PLAY</a>
+            <a class="btn" href="games/hex-me/?daily">DAILY TOURNAMENT</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card gg" data-tags="phone">
         <canvas class="art" id="art-gg" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -316,7 +333,6 @@
 
       <article class="card dg" data-tags="phone">
         <canvas class="art" id="art-dg" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Board-game trading</div>
           <h3>Debt Goblin</h3>
@@ -896,6 +912,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("hm", "hexme", "hexme.best", "hexme.daily", "Today's tournament is");
 fill("gg", "giant", "giant.best", "giant.daily", "Today's match is");
 fill("rf", "reef", "reef.best", "reef.daily", "Today's reef is");
 fill("cw", "choir", "choir.best", "choir.daily", "Today's concert is");
@@ -1088,6 +1105,33 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-hm"), (x, t) => { // HEX ME!
+x.save(); x.scale(2, 2);   // drawn at half size, scaled up: chunky pixels, and the action sits in the middle that narrow cards show
+  x.fillStyle = "#1c1430"; x.fillRect(0, 0, 320, 100);
+  for (let i = 0; i < 20; i++) for (let j = 0; j < 7; j++) { x.fillStyle = (i + j) % 2 ? "#5a4a8a" : "#4e4080"; x.fillRect(i * 16, j * 16, 16, 16); x.fillStyle = "#6a5a9a"; x.fillRect(i * 16, j * 16, 16, 1); }
+  for (const [a, b] of [[12, 1], [13, 1], [13, 2], [4, 4], [17, 3]]) { x.fillStyle = "#0e0a1a"; x.fillRect(a * 16, b * 16, 16, 16); }
+  x.fillStyle = Math.sin(t * 5) > 0 ? "#e89090" : "#c87070"; x.fillRect(11 * 16, 16, 16, 16); x.fillRect(12 * 16, 32, 16, 16);
+  const hk = (hx, hy, col, hat) => { hx = Math.round(hx); hy = Math.round(hy);
+    x.fillStyle = "#00000050"; x.fillRect(hx - 4, hy + 6, 9, 2); x.fillStyle = col; x.fillRect(hx - 4, hy - 1, 9, 8);
+    x.fillStyle = hat; x.fillRect(hx - 5, hy - 2, 11, 2); x.fillRect(hx - 3, hy - 5, 7, 3); x.fillRect(hx - 1, hy - 8, 4, 3); x.fillRect(hx + 1, hy - 10, 2, 2);
+    x.fillStyle = "#fff"; x.fillRect(hx - 2, hy + 1, 2, 2); x.fillRect(hx + 1, hy + 1, 2, 2); x.fillStyle = "#1a1024"; x.fillRect(hx - 1, hy + 2, 1, 1); x.fillRect(hx + 2, hy + 2, 1, 1); };
+  const pos = [[110 + Math.sin(t) * 16, 62], [150, 30 + Math.cos(t * 0.9) * 8], [196 + Math.cos(t * 0.7) * 10, 74], [84, 34 + Math.sin(t * 1.2) * 8], [166 + Math.sin(t * 1.1) * 12, 56], [230, 40 + Math.sin(t * 0.8) * 10]];
+  const cols = ["#ffd84a", "#4ac8e8", "#e8643a", "#7ae05a", "#e85ac8", "#f0f0f0"];
+  for (let i = 0; i < 4; i++) { const sx = 70 + ((i * 53) % 170), sy = 18 + ((i * 29) % 66), b = Math.round(Math.sin(t * 3 + i)); x.fillStyle = "#c060ff"; x.fillRect(sx, sy - 6 + b, 3, 7); x.fillStyle = "#f0c0ff"; x.fillRect(sx + 1, sy - 5 + b, 1, 2); }
+  pos.forEach(([a, b], i) => hk(a, b, cols[i], i ? "#6a3ab0" : "#ffd700"));
+  const p = (t * 0.7) % 1, s0 = pos[0], s1 = pos[4]; x.fillStyle = "#8affc0"; x.fillRect(Math.round(s0[0] + (s1[0] - s0[0]) * p) - 2, Math.round(s0[1] + (s1[1] - s0[1]) * p) - 3, 4, 4);
+  const sw = (t * 0.5) % 1, down = Math.min(1, sw * 2.2), fx = 205, sy0 = 36;
+  const fy = sy0 - 60 + down * 56, shr = 6 + down * 12;
+  x.fillStyle = "#00000070"; x.fillRect(fx - shr, sy0 + 2, shr * 2, 5);
+  if (sw > 0.46 && sw < 0.6) { x.fillStyle = "#ffffffa0"; for (let k = 0; k < 6; k++) x.fillRect(fx - 20 + k * 8, sy0 - 2 - (k % 2) * 3, 3, 2); }
+  x.fillStyle = "#c8865a"; x.fillRect(fx - 13, fy - 20, 26, 22); x.fillStyle = "#a86a42"; for (let i = 0; i < 4; i++) x.fillRect(fx - 12 + i * 6, fy - 4, 5, 6);
+  x.fillStyle = "#3a2a6a"; x.fillRect(fx - 15, fy - 40, 30, 20);
+  x.fillStyle = "#7a3ad0"; x.fillRect(266, 8, 34, 5); x.fillRect(272, -2, 22, 11); x.fillStyle = "#ffd700"; x.fillRect(272, 6, 22, 2);
+  x.fillStyle = "#f0c8a0"; x.fillRect(268, 13, 30, 24); x.fillStyle = "#1a1024"; x.fillRect(275, 20, 3, 3); x.fillRect(287, 20, 3, 3);
+  x.fillStyle = "#ffd700"; x.fillRect(285, 18, 7, 1); x.fillRect(285, 24, 7, 1); x.fillRect(285, 18, 1, 7); x.fillRect(291, 18, 1, 7);
+  x.fillStyle = "#c83a3a"; x.fillRect(278, 30, 10, 3);
+  x.restore();
+});
 runWhenVisible(document.getElementById("art-gg"), (x, t) => { // The Giant's Game
 x.fillStyle = "#3f8a3a"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#4a9a44"; for (let i = 0; i < 40; i++) for (let j = 0; j < 13; j++) if ((i + j) % 2) x.fillRect(i * 16, j * 16, 16, 16);

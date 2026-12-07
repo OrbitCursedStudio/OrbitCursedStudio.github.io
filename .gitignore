@@ -136,6 +136,10 @@
 /games/giants-game/*
 !/games/giants-game/index.html
 !/games/giants-game/game.js
+!/games/hex-me/
+/games/hex-me/*
+!/games/hex-me/index.html
+!/games/hex-me/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
