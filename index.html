@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/lost-found/?daily" style="--c: var(--lf)"><span class="ico">🧳</span><span><b>Lost &amp; Found</b><small id="d-lf">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/foldlight/?daily" style="--c: var(--fl)"><span class="ico">🦋</span><span><b>Foldlight</b><small id="d-fl">Today's sheets, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/borrowed-thunder/?daily" style="--c: var(--bt)"><span class="ico">⚡</span><span><b>Borrowed Thunder</b><small id="d-bt">Today's canyons, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/last-train/?daily" style="--c: var(--lt)"><span class="ico">🚂</span><span><b>Last Train Loop</b><small id="d-lt">Today's line, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -258,6 +259,22 @@
     </div>
 
     <div class="grid">
+      <article class="card lf" data-tags="phone quick">
+        <canvas class="art" id="art-lf" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Cosy deduction</div>
+          <h3>Lost &amp; Found Night Shift</h3>
+          <p class="tag">Strangers at the station counter describe what they lost: "blue like the sea", "smells of coffee". Read the tags, find the right thing, and keep the queue moving.</p>
+          <div class="stats" id="stats-lf"></div>
+          <div class="xp"><i id="xp-lf" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/lost-found/">PLAY</a>
+            <a class="btn" href="games/lost-found/?daily">DAILY SHIFT</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card fl" data-tags="phone quick">
         <canvas class="art" id="art-fl" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -308,7 +325,6 @@
 
       <article class="card rj" data-tags="phone quick">
         <canvas class="art" id="art-rj" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Sneaky puzzle</div>
           <h3>Return Job</h3>
@@ -768,6 +784,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("lf", "lostfound", "lostfound.best", "lostfound.daily", "Today's shift is");
 fill("fl", "foldlight", "foldlight.best", "foldlight.daily", "Today's sheets are");
 fill("bt", "thunder", "thunder.best", "thunder.daily", "Today's canyons are");
 fill("lt", "lasttrain", "lasttrain.best", "lasttrain.daily", "Today's line is");
@@ -952,6 +969,18 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-lf"), (x, t) => { // Lost & Found: a stranger asks, the right umbrella glows on the shelf
+  x.fillStyle = "#140f1c"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#2a2034"; x.fillRect(170, 16, 300, 168); x.fillStyle = "#7a5232"; x.fillRect(170, 150, 300, 14);
+  x.fillStyle = "#5a3e2e"; x.fillRect(338, 26, 132, 120);
+  const items = [["#e0463c", 0], ["#3c7ce0", 1], ["#3cae5a", 0], ["#f0c832", 1], ["#3c7ce0", 0], ["#9a5ad0", 1]], k = (t * 0.5) % 2;
+  items.forEach(([c, kind], i) => { const cx = 362 + (i % 3) * 42, cy = 52 + Math.floor(i / 3) * 56; x.fillStyle = "#3a2820"; x.fillRect(cx - 19, cy - 22, 38, 46);
+    if (i === 4 && k > 1) { x.strokeStyle = "#ff9fc0"; x.lineWidth = 3; x.strokeRect(cx - 19, cy - 22, 38, 46); }
+    x.fillStyle = c; if (kind) { x.fillRect(cx - 12, cy - 12, 24, 22); } else { x.beginPath(); x.moveTo(cx - 14, cy + 2); x.quadraticCurveTo(cx, cy - 18, cx + 14, cy + 2); x.fill(); x.fillStyle = "#5a4a3a"; x.fillRect(cx - 1, cy + 2, 2, 14); } });
+  x.fillStyle = "#3c6a9a"; x.fillRect(196, 96, 50, 56); x.fillStyle = "#e8b890"; x.beginPath(); x.arc(221, 82, 16, 0, Math.PI * 2); x.fill(); x.fillStyle = "#5a3a2a"; x.beginPath(); x.arc(221, 77, 16, Math.PI, 0); x.fill();
+  x.fillStyle = "#fbf6ea"; x.beginPath(); x.roundRect ? x.roundRect(238, 26, 96, 46, 10) : x.rect(238, 26, 96, 46); x.fill(); x.beginPath(); x.moveTo(246, 64); x.lineTo(232, 76); x.lineTo(256, 70); x.fill();
+  x.fillStyle = "#2a2030"; x.font = "700 10px system-ui, sans-serif"; x.fillText("A blue umbrella.", 244, 44, 86); x.fillText("Smells of coffee.", 244, 60, 86);
+});
 runWhenVisible(document.getElementById("art-fl"), (x, t) => { // Foldlight: a paper flap folds over and its shadow covers a moth
   x.fillStyle = "#0d0a16"; x.fillRect(0, 0, W, H);
   const g = x.createRadialGradient(180, 0, 10, 180, 0, 420); g.addColorStop(0, "#f0dfbc"); g.addColorStop(1, "#b89c74"); x.fillStyle = g; x.fillRect(150, 10, 340, 180);

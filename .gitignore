@@ -108,6 +108,10 @@
 /games/foldlight/*
 !/games/foldlight/index.html
 !/games/foldlight/game.js
+!/games/lost-found/
+/games/lost-found/*
+!/games/lost-found/index.html
+!/games/lost-found/game.js
 
 # never
 *.env
