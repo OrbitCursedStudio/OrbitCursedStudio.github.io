@@ -76,6 +76,10 @@
 /games/curse-counter/*
 !/games/curse-counter/index.html
 !/games/curse-counter/game.js
+!/games/hexsmith/
+/games/hexsmith/*
+!/games/hexsmith/index.html
+!/games/hexsmith/game.js
 
 # never
 *.env
