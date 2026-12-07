@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; --sf: #7ee0ff; --pa: #ffd36b; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,8 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/pocket-parade/?daily" style="--c: var(--pa)"><span class="ico">🥁</span><span><b>Pocket Parade</b><small id="d-pa">Today's parade, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/shadow-ferry/?daily" style="--c: var(--sf)"><span class="ico">🗼</span><span><b>Shadow Ferry</b><small id="d-sf">Today's sea, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/lost-found/?daily" style="--c: var(--lf)"><span class="ico">🧳</span><span><b>Lost &amp; Found</b><small id="d-lf">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/foldlight/?daily" style="--c: var(--fl)"><span class="ico">🦋</span><span><b>Foldlight</b><small id="d-fl">Today's sheets, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/borrowed-thunder/?daily" style="--c: var(--bt)"><span class="ico">⚡</span><span><b>Borrowed Thunder</b><small id="d-bt">Today's canyons, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -259,6 +261,38 @@
     </div>
 
     <div class="grid">
+      <article class="card pa" data-tags="phone quick">
+        <canvas class="art" id="art-pa" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Rhythm steering</div>
+          <h3>Pocket Parade</h3>
+          <p class="tag">Lead a marching band up the street. Squeeze to single file for the narrow gates, spread out to fill the plazas, and call it early: changes land on the drum beat.</p>
+          <div class="stats" id="stats-pa"></div>
+          <div class="xp"><i id="xp-pa" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/pocket-parade/">PLAY</a>
+            <a class="btn" href="games/pocket-parade/?daily">DAILY PARADE</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sf" data-tags="phone">
+        <canvas class="art" id="art-sf" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Light puzzle</div>
+          <h3>Shadow Ferry</h3>
+          <p class="tag">Swing the lighthouse beam so the stone pillars cast shadows across the sea. Hold a bridge steady while night travellers walk it home.</p>
+          <div class="stats" id="stats-sf"></div>
+          <div class="xp"><i id="xp-sf" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/shadow-ferry/">PLAY</a>
+            <a class="btn" href="games/shadow-ferry/?daily">DAILY SEA</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card lf" data-tags="phone quick">
         <canvas class="art" id="art-lf" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -293,7 +327,6 @@
 
       <article class="card bt" data-tags="phone quick">
         <canvas class="art" id="art-bt" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Physics flock</div>
           <h3>Borrowed Thunder</h3>
@@ -309,7 +342,6 @@
 
       <article class="card lt" data-tags="phone quick">
         <canvas class="art" id="art-lt" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Track builder</div>
           <h3>Last Train Loop</h3>
@@ -784,6 +816,8 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("pa", "parade", "parade.best", "parade.daily", "Today's parade is");
+fill("sf", "ferry", "ferry.best", "ferry.daily", "Today's sea is");
 fill("lf", "lostfound", "lostfound.best", "lostfound.daily", "Today's shift is");
 fill("fl", "foldlight", "foldlight.best", "foldlight.daily", "Today's sheets are");
 fill("bt", "thunder", "thunder.best", "thunder.daily", "Today's canyons are");
@@ -969,6 +1003,32 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-pa"), (x, t) => { // Pocket Parade: a band marching through a gate gap, on the beat
+  x.fillStyle = "#3a3440"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#443d4c"; for (let yy = 0; yy < H; yy += 16) for (let xx = (yy / 16) % 2 ? 0 : 8; xx < W; xx += 16) x.fillRect(xx + 1, yy + 1, 13, 13);
+  x.fillStyle = "#5a5262"; x.fillRect(0, 0, 170, H); x.fillRect(470, 0, 170, H);
+  x.fillStyle = "#8a4a3a"; x.fillRect(170, 60, 92, 10); x.fillRect(378, 60, 92, 10); x.fillStyle = "#c8805a"; x.fillRect(258, 54, 8, 22); x.fillRect(374, 54, 8, 22);
+  x.strokeStyle = "#ffd36b"; x.setLineDash([6, 5]); x.lineWidth = 2; x.strokeRect(200, 130, 240, 50); x.setLineDash([]);
+  const off = (t * 22) % 30, step = Math.sin(t * 6) * 2;
+  for (let row = 0; row < 3; row++) for (let c = 0; c < 4; c++) { const px = 275 + c * 30, py = 200 - row * 30 - off + 30; if (py < -10 || py > H + 10) continue;
+    x.fillStyle = "#00000044"; x.beginPath(); x.ellipse(px + 2, py + 2, 11, 8, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = `hsl(${(row * 4 + c) * 47 % 360},60%,45%)`; x.beginPath(); x.ellipse(px, py + (c % 2 ? step : -step), 10, 7, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#f4f0ea"; x.beginPath(); x.arc(px, py + (c % 2 ? step : -step), 5, 0, Math.PI * 2); x.fill(); x.fillStyle = "#c8a040"; x.beginPath(); x.arc(px, py + (c % 2 ? step : -step), 2.4, 0, Math.PI * 2); x.fill(); }
+  const k = 1 - ((t * 112 / 60) % 1); x.fillStyle = `rgba(255,211,107,${0.3 + 0.6 * k * k})`; x.beginPath(); x.arc(440, 30, 14 + 4 * k * k, 0, Math.PI * 2); x.fill();
+});
+runWhenVisible(document.getElementById("art-sf"), (x, t) => { // Shadow Ferry: the beam swings, a pillar's shadow bridges two islands
+  x.fillStyle = "#091b36"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#306283"; x.lineWidth = 2; for (let i = 0; i < 6; i++) { const yy = 20 + i * 30 + Math.sin(t + i) * 3; x.beginPath(); x.moveTo(170 + (i % 2) * 20, yy); x.lineTo(210 + (i % 2) * 20, yy); x.stroke(); }
+  const lamp = { x: 320, y: 196 }, a = -Math.PI / 2 + Math.sin(t * 0.7) * 0.35;
+  x.fillStyle = "rgba(255,230,150,0.16)"; x.beginPath(); x.moveTo(lamp.x, lamp.y); x.arc(lamp.x, lamp.y, 230, a - 0.3, a + 0.3); x.closePath(); x.fill();
+  const pil = { x: 320, y: 118 }, sx = pil.x + Math.cos(a) * 92, sy = pil.y + Math.sin(a) * 92;
+  x.strokeStyle = "#0f4a52"; x.lineWidth = 14; x.lineCap = "round"; x.beginPath(); x.moveTo(pil.x, pil.y); x.lineTo(sx, sy); x.stroke();
+  x.strokeStyle = "#7ee0ff"; x.lineWidth = 2; x.beginPath(); x.moveTo(pil.x, pil.y); x.lineTo(sx, sy); x.stroke();
+  for (const [ix, iy, f] of [[205, 84, "#ffd17a"], [320, 24, "#89edc8"], [438, 96, "#c9adff"]]) { x.fillStyle = "#c8b890"; x.beginPath(); x.arc(ix, iy, 26, 0, Math.PI * 2); x.fill(); x.fillStyle = "#315b57"; x.beginPath(); x.arc(ix, iy, 19, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#5a4a3a"; x.fillRect(ix - 1, iy - 26, 2, 18); x.fillStyle = f; x.fillRect(ix + 1, iy - 26, 10, 7); }
+  x.fillStyle = "#6a7a8a"; x.beginPath(); x.arc(pil.x, pil.y, 9, 0, Math.PI * 2); x.fill(); x.fillStyle = "#aab4c0"; x.beginPath(); x.arc(pil.x, pil.y, 5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#f4f7e7"; x.fillRect(312, 172, 16, 28); x.fillStyle = "#ffe8a0"; x.beginPath(); x.arc(320, 172, 7, 0, Math.PI * 2); x.fill();
+});
 runWhenVisible(document.getElementById("art-lf"), (x, t) => { // Lost & Found: a stranger asks, the right umbrella glows on the shelf
   x.fillStyle = "#140f1c"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#2a2034"; x.fillRect(170, 16, 300, 168); x.fillStyle = "#7a5232"; x.fillRect(170, 150, 300, 14);

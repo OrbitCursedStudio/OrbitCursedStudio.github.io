@@ -112,6 +112,14 @@
 /games/lost-found/*
 !/games/lost-found/index.html
 !/games/lost-found/game.js
+!/games/pocket-parade/
+/games/pocket-parade/*
+!/games/pocket-parade/index.html
+!/games/pocket-parade/game.js
+!/games/shadow-ferry/
+/games/shadow-ferry/*
+!/games/shadow-ferry/index.html
+!/games/shadow-ferry/game.js
 
 # never
 *.env
