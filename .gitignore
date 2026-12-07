@@ -56,6 +56,10 @@
 /games/last-call/*
 !/games/last-call/index.html
 !/games/last-call/game.js
+!/games/puddle-jockey/
+/games/puddle-jockey/*
+!/games/puddle-jockey/index.html
+!/games/puddle-jockey/game.js
 
 # never
 *.env
