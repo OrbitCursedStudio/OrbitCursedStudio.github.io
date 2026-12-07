@@ -84,6 +84,10 @@
 /games/bag-it/*
 !/games/bag-it/index.html
 !/games/bag-it/game.js
+!/games/parcel-panic/
+/games/parcel-panic/*
+!/games/parcel-panic/index.html
+!/games/parcel-panic/game.js
 
 # never
 *.env
