@@ -60,6 +60,10 @@
 /games/puddle-jockey/*
 !/games/puddle-jockey/index.html
 !/games/puddle-jockey/game.js
+!/games/stampede-valet/
+/games/stampede-valet/*
+!/games/stampede-valet/index.html
+!/games/stampede-valet/game.js
 
 # never
 *.env
