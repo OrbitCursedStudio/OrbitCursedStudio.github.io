@@ -48,6 +48,10 @@
 /games/mirror-pair/*
 !/games/mirror-pair/index.html
 !/games/mirror-pair/game.js
+!/games/bellhop-blackout/
+/games/bellhop-blackout/*
+!/games/bellhop-blackout/index.html
+!/games/bellhop-blackout/game.js
 
 # never
 *.env

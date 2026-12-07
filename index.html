@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/bellhop-blackout/?daily" style="--c: var(--bb)"><span class="ico">🛎️</span><span><b>Bellhop Blackout</b><small id="d-bb">Today's storm, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/mirror-pair/?daily" style="--c: var(--mp)"><span class="ico">🪞</span><span><b>Mirror Pair</b><small id="d-mp">Today's puzzles, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/firefly-shepherd/?daily" style="--c: var(--fy)"><span class="ico">✨</span><span><b>Firefly Shepherd</b><small id="d-fy">Today's night, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/hourglass-keep/?daily" style="--c: var(--hk)"><span class="ico">⏳</span><span><b>Hourglass Keep</b><small id="d-hk">Today's waves, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -243,6 +244,22 @@
     </div>
 
     <div class="grid">
+      <article class="card bb" data-tags="phone quick">
+        <canvas class="art" id="art-bb" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Storm-night juggling</div>
+          <h3>Bellhop Blackout</h3>
+          <p class="tag">Guests keep leaving their lights on. Send the bellhop up to switch off empty rooms before each lightning strike, or the old hotel's wiring gives out.</p>
+          <div class="stats" id="stats-bb"></div>
+          <div class="xp"><i id="xp-bb" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/bellhop-blackout/">PLAY</a>
+            <a class="btn" href="games/bellhop-blackout/?daily">DAILY STORM</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card mp" data-tags="phone quick">
         <canvas class="art" id="art-mp" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -293,8 +310,7 @@
 
       <article class="card rr" data-tags="phone quick">
         <canvas class="art" id="art-rr" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
-        <div class="body">
+                <div class="body">
           <div class="genre">Timing &amp; physics</div>
           <h3>Rivet &amp; Rust</h3>
           <p class="tag">A scrap sculpture hangs over the road. Knock out its bolts so the pieces swing, drop, and land in the trucks rolling past.</p>
@@ -309,8 +325,7 @@
 
       <article class="card tt" data-tags="phone quick">
         <canvas class="art" id="art-tt" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
-        <div class="body">
+                <div class="body">
           <div class="genre">Swing &amp; toast</div>
           <h3>Tether &amp; Toast</h3>
           <p class="tag">A marshmallow on a string. Hold it over the campfire until it's golden, dodge the flare-ups, and swing hard if it catches fire.</p>
@@ -325,8 +340,7 @@
 
       <article class="card ow" data-tags="phone quick">
         <canvas class="art" id="art-ow" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
-        <div class="body">
+                <div class="body">
           <div class="genre">Haunted route puzzle</div>
           <h3>One-Way Ghost</h3>
           <p class="tag">Drift room to room and blow out every candle before dawn. Each thin wall lets a ghost through once, then seals forever.</p>
@@ -341,8 +355,7 @@
 
       <article class="card gl" data-tags="phone quick">
         <canvas class="art" id="art-gl" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
-        <div class="body">
+                <div class="body">
           <div class="genre">Arcade racer</div>
           <h3>Ghost Lap</h3>
           <p class="tag">Loop the track. Every lap you finish comes back as a solid wall, so the next lap has to go round it.</p>
@@ -357,8 +370,7 @@
 
       <article class="card sd" data-tags="phone quick">
         <canvas class="art" id="art-sd" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
-        <div class="body">
+                <div class="body">
           <div class="genre">Two-button frenzy</div>
           <h3>Stampede Desk</h3>
           <p class="tag">Paperwork pours down the desk. Stamp each form into the left or right tray, let the scrap fall, and don't make the boss angry.</p>
@@ -532,6 +544,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("bb", "bellhop", "bellhop.best", "bellhop.daily", "Today's storm is");
 fill("mp", "mirror", "mirror.best", "mirror.daily", "Today's mirror is");
 fill("fy", "firefly", "firefly.best", "firefly.daily", "Today's night is");
 fill("hk", "hourglass", "hourglass.best", "hourglass.daily", "Today's keep is");
@@ -701,6 +714,27 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-bb"), (x, t) => { // Bellhop Blackout: a hotel in the rain, windows flicking on and off, now and then a flash
+  const flash = (t % 5) < 0.12 ? 1 : 0;
+  x.fillStyle = flash ? "#3a3a66" : "#12122a"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#8fa8ff40"; x.lineWidth = 1.5; x.beginPath();
+  for (let i = 0; i < 40; i++) { const rx = (i * 53 + t * 60) % W, ry = (i * 37 + t * 260) % H; x.moveTo(rx, ry); x.lineTo(rx - 3, ry + 10); } x.stroke();
+  if (flash) { x.strokeStyle = "#fff6c8"; x.lineWidth = 3; x.beginPath(); x.moveTo(430, 0); x.lineTo(410, 30); x.lineTo(425, 34); x.lineTo(400, 70); x.stroke(); }
+  const cw = 28, cols = 7, rows = 4, bx = 320 - (cols * cw) / 2, gy = 186;
+  x.fillStyle = "#4a2a26"; x.fillRect(bx - 6, gy - rows * cw - 8, cols * cw + 12, rows * cw + 8);
+  x.fillStyle = "#2a1816"; x.fillRect(bx - 10, gy - rows * cw - 14, cols * cw + 20, 7);
+  x.fillStyle = "#ffcf5c"; x.font = "bold 12px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("H O T E L", 320, gy - rows * cw - 20);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const wx = bx + c * cw + 4, wy = gy - (r + 1) * cw + 4;
+    if (c === 3) { x.fillStyle = "#1c1424"; x.fillRect(wx - 2, wy - 4, cw - 4, cw); continue; }
+    const on = Math.sin(r * 2.1 + c * 3.7 + Math.floor(t * 0.7 + r * 0.3 + c * 0.5) * 1.9) > -0.1 && !flash;
+    x.fillStyle = on ? "#ffd27a" : "#1d2340"; x.fillRect(wx, wy, cw - 8, cw - 8);
+  }
+  x.fillStyle = "#0c0c18"; x.fillRect(0, gy, W, H - gy);
+  const hx = bx + 10 + ((Math.sin(t * 0.8) + 1) / 2) * 60;
+  x.fillStyle = "#d8463c"; x.fillRect(hx - 4, gy - 14, 8, 10); x.fillStyle = "#f2c9a0"; x.beginPath(); x.arc(hx, gy - 17, 3.5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#222"; x.fillRect(hx - 4, gy - 4, 3, 4); x.fillRect(hx + 1, gy - 4, 3, 4);
+});
 runWhenVisible(document.getElementById("art-mp"), (x, t) => { // Mirror Pair: two twins step toward each other across a mirror line, then back
   x.fillStyle = "#0d0b1f"; x.fillRect(0, 0, W, H);
   const cs = 40, rows = 4, cols = 3, oy = 100 - rows * cs / 2, left = 320 - cs / 2 - cols * cs, right = 320 + cs / 2;
