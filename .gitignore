@@ -24,6 +24,10 @@
 /games/stampede-desk/*
 !/games/stampede-desk/index.html
 !/games/stampede-desk/game.js
+!/games/one-way-ghost/
+/games/one-way-ghost/*
+!/games/one-way-ghost/index.html
+!/games/one-way-ghost/game.js
 
 # never
 *.env

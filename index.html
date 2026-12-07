@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -221,6 +221,7 @@
       <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico">⚡</span><span><b>Swap Runner · Daily Run</b><small id="d-sr">One try at today's arena</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico">👻</span><span><b>Ghost Lap · Daily Track</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk · Daily Shift</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go">Play ›</span></a>
+      <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost · Daily House</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go">Play ›</span></a>
       <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press · Daily Puzzle</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go">Play ›</span></a>
     </div>
   </section>
@@ -237,6 +238,22 @@
     </div>
 
     <div class="grid">
+      <article class="card ow" data-tags="phone quick">
+        <canvas class="art" id="art-ow" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Haunted route puzzle</div>
+          <h3>One-Way Ghost</h3>
+          <p class="tag">Drift room to room and blow out every candle before dawn. Each thin wall lets a ghost through once, then seals forever.</p>
+          <div class="stats" id="stats-ow"></div>
+          <div class="xp"><i id="xp-ow" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/one-way-ghost/">PLAY</a>
+            <a class="btn" href="games/one-way-ghost/?daily">DAILY HOUSE</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card gl" data-tags="phone quick">
         <canvas class="art" id="art-gl" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -428,6 +445,7 @@ fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena i
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
 fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
+fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
 (function () {
@@ -591,6 +609,33 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#4df3ff44"; x.beginPath(); x.arc(p.x, p.y, 11, 0, Math.PI * 2); x.fill();
     x.fillStyle = "#4df3ff"; x.beginPath(); x.arc(p.x, p.y, 6, 0, Math.PI * 2); x.fill();
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
+  });
+})();
+(function () { // One-Way Ghost: a ghost drifts a fixed route through a 6x3 house; every dashed wall it crosses seals solid
+  const C = 6, R = 3, s = 48, bx = 320 - C * s / 2, by = 100 - R * s / 2;
+  const route = [[1, 0], [0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [1, 2], [0, 2], [0, 3], [1, 3], [1, 4], [0, 4], [0, 5], [1, 5], [2, 5]];
+  const candles = [[0, 1], [2, 2], [0, 3], [0, 5]];
+  const cx = (c) => bx + (c + 0.5) * s, cy = (r) => by + (r + 0.5) * s;
+  runWhenVisible(document.getElementById("art-ow"), (x, t) => {
+    x.fillStyle = "#1d1733"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#271f43"; x.fillRect(bx, by, C * s, R * s);
+    const k = (t * 2.2) % (route.length + 4), i = Math.min(route.length - 1, Math.floor(k)), f = Math.min(1, k - i);
+    const passed = (a, b) => { for (let j = 1; j <= i; j++) { const p = route[j - 1], q = route[j]; if ((p[0] === a[0] && p[1] === a[1] && q[0] === b[0] && q[1] === b[1]) || (p[0] === b[0] && p[1] === b[1] && q[0] === a[0] && q[1] === a[1])) return true; } return false; };
+    for (const [r, c] of candles) { if (route.slice(0, i + 1).some((p) => p[0] === r && p[1] === c)) continue;
+      x.fillStyle = "#ffb84d33"; x.beginPath(); x.arc(cx(c), cy(r), 22, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#efe6d0"; x.fillRect(cx(c) - 3, cy(r) - 4, 6, 14); x.fillStyle = "#ffb84d"; x.beginPath(); x.ellipse(cx(c), cy(r) - 8, 3, 5 + Math.sin(t * 12 + c) * 0.8, 0, 0, Math.PI * 2); x.fill(); }
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) for (const [dr, dc] of [[0, 1], [1, 0]]) {
+      const nr = r + dr, nc = c + dc; if (nr >= R || nc >= C) continue;
+      const vert = dr === 0, mx = (cx(c) + cx(nc)) / 2, my = (cy(r) + cy(nr)) / 2;
+      const solid = (r * 7 + c * 3 + dr) % 5 === 0 && !route.some((p, j) => j && ((route[j - 1][0] === r && route[j - 1][1] === c && p[0] === nr && p[1] === nc) || (p[0] === r && p[1] === c && route[j - 1][0] === nr && route[j - 1][1] === nc)));
+      if (solid || passed([r, c], [nr, nc])) { x.fillStyle = "#6b5fa3"; vert ? x.fillRect(mx - 3, my - s / 2, 6, s) : x.fillRect(mx - s / 2, my - 3, s, 6); }
+      else { x.strokeStyle = "#9fe8ff99"; x.lineWidth = 2; x.setLineDash([5, 4]); x.beginPath(); vert ? (x.moveTo(mx, my - s / 2), x.lineTo(mx, my + s / 2)) : (x.moveTo(mx - s / 2, my), x.lineTo(mx + s / 2, my)); x.stroke(); x.setLineDash([]); }
+    }
+    x.strokeStyle = "#4a3f78"; x.lineWidth = 6; x.strokeRect(bx - 3, by - 3, C * s + 6, R * s + 6);
+    const a = route[i], b = route[Math.min(route.length - 1, i + 1)], gx = cx(a[1]) + (cx(b[1]) - cx(a[1])) * f, gy = cy(a[0]) + (cy(b[0]) - cy(a[0])) * f + Math.sin(t * 4) * 2;
+    x.fillStyle = "#f4f2ff"; x.beginPath(); x.arc(gx, gy - 3, 13, Math.PI, 0); x.lineTo(gx + 13, gy + 12);
+    for (let j = 0; j < 4; j++) x.quadraticCurveTo(gx + 13 - (j + 0.5) * 6.5, gy + 7, gx + 13 - (j + 1) * 6.5, gy + 12);
+    x.closePath(); x.fill(); x.fillStyle = "#1b1530"; x.fillRect(gx - 6, gy - 6, 3, 5); x.fillRect(gx + 3, gy - 6, 3, 5);
   });
 })();
 runWhenVisible(document.getElementById("art-sd"), (x, t) => { // Stampede Desk: pages slide down a desk, a stamp slams, they fly to the trays
