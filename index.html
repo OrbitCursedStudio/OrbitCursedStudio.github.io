@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/last-call/?daily" style="--c: var(--lc)"><span class="ico">☕</span><span><b>Last Call for Gravity</b><small id="d-lc">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/bellhop-blackout/?daily" style="--c: var(--bb)"><span class="ico">🛎️</span><span><b>Bellhop Blackout</b><small id="d-bb">Today's storm, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/mirror-pair/?daily" style="--c: var(--mp)"><span class="ico">🪞</span><span><b>Mirror Pair</b><small id="d-mp">Today's puzzles, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/firefly-shepherd/?daily" style="--c: var(--fy)"><span class="ico">✨</span><span><b>Firefly Shepherd</b><small id="d-fy">Today's night, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -244,6 +245,22 @@
     </div>
 
     <div class="grid">
+      <article class="card lc" data-tags="phone quick">
+        <canvas class="art" id="art-lc" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Gravity-flip pouring</div>
+          <h3>Last Call for Gravity</h3>
+          <p class="tag">The diner's gravity flips at the push of a button. Pour coffee into the floor cups, then flip the room so it falls up into the ones hanging from the ceiling. Stop at the line.</p>
+          <div class="stats" id="stats-lc"></div>
+          <div class="xp"><i id="xp-lc" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/last-call/">PLAY</a>
+            <a class="btn" href="games/last-call/?daily">DAILY SHIFT</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card bb" data-tags="phone quick">
         <canvas class="art" id="art-bb" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -294,7 +311,6 @@
 
       <article class="card hk" data-tags="phone">
         <canvas class="art" id="art-hk" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Tower defence</div>
           <h3>Hourglass Keep</h3>
@@ -544,6 +560,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("lc", "lastcall", "lastcall.best", "lastcall.daily", "Today's shift is");
 fill("bb", "bellhop", "bellhop.best", "bellhop.daily", "Today's storm is");
 fill("mp", "mirror", "mirror.best", "mirror.daily", "Today's mirror is");
 fill("fy", "firefly", "firefly.best", "firefly.daily", "Today's night is");
@@ -714,6 +731,28 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-lc"), (x, t) => { // Last Call: a pot on a rail pours down, flips, and pours up into a hanging cup
+  x.fillStyle = "#24141f"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? "#a04448" : "#ac7f75"; x.fillRect(i * 40, 186, 40, 14); }
+  x.fillStyle = "#683845"; x.fillRect(0, 0, W, 12);
+  x.fillStyle = "#895962"; x.fillRect(140, 99, 360, 3);
+  const up = Math.floor(t / 2.5) % 2 === 1, k = (t % 2.5) / 2.5, px = 300;
+  const cup = (cx, cy, dir, fill) => {
+    x.save(); x.translate(cx, cy); x.scale(1, dir);
+    x.fillStyle = "#5c3c48"; x.beginPath(); x.moveTo(-22, 0); x.lineTo(-16, 30); x.lineTo(16, 30); x.lineTo(22, 0); x.closePath(); x.fill();
+    x.save(); x.clip(); x.fillStyle = "#9c552e"; x.fillRect(-22, 30 - 30 * fill, 44, 30); x.restore();
+    x.strokeStyle = "#ffd9bb"; x.lineWidth = 2; x.stroke(); x.restore();
+  };
+  cup(px + 6, 156, 1, up ? 0.85 : k * 0.85);
+  cup(px + 6, 44, -1, up ? k * 0.85 : 0);
+  if (k > 0.1 && k < 0.85) { x.fillStyle = "#a7623b"; for (let i = 0; i < 6; i++) { const d = ((t * 3 + i / 6) % 1) * 46; x.beginPath(); x.arc(px + 6, up ? 92 - d : 108 + d, 3, 0, Math.PI * 2); x.fill(); } }
+  x.save(); x.translate(px, 100); x.scale(1, up ? -1 : 1);
+  x.fillStyle = "#e2805f"; x.beginPath(); x.ellipse(0, 0, 13, 12, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#ffcaa7"; x.beginPath(); x.moveTo(7, -4); x.lineTo(18, 7); x.lineTo(13, 9); x.lineTo(5, 4); x.fill(); x.restore();
+  x.strokeStyle = "#ff8a5c"; x.lineWidth = 3; x.shadowColor = "#ff8a5c"; x.shadowBlur = 10; x.strokeRect(400, 70, 70, 28); x.shadowBlur = 0;
+  x.fillStyle = "#ffc4a3"; x.font = "900 15px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("OPEN", 435, 90);
+  x.fillStyle = "#ff8a5c"; x.font = "900 22px system-ui, sans-serif"; x.fillText(up ? "↑" : "↓", 200, 108);
+});
 runWhenVisible(document.getElementById("art-bb"), (x, t) => { // Bellhop Blackout: a hotel in the rain, windows flicking on and off, now and then a flash
   const flash = (t % 5) < 0.12 ? 1 : 0;
   x.fillStyle = flash ? "#3a3a66" : "#12122a"; x.fillRect(0, 0, W, H);

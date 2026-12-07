@@ -52,6 +52,10 @@
 /games/bellhop-blackout/*
 !/games/bellhop-blackout/index.html
 !/games/bellhop-blackout/game.js
+!/games/last-call/
+/games/last-call/*
+!/games/last-call/index.html
+!/games/last-call/game.js
 
 # never
 *.env
