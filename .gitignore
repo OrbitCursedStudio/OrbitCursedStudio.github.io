@@ -124,6 +124,14 @@
 /games/panic-hem/*
 !/games/panic-hem/index.html
 !/games/panic-hem/game.js
+!/games/clockwork-choir/
+/games/clockwork-choir/*
+!/games/clockwork-choir/index.html
+!/games/clockwork-choir/game.js
+!/games/receipt-reef/
+/games/receipt-reef/*
+!/games/receipt-reef/index.html
+!/games/receipt-reef/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
