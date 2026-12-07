@@ -72,6 +72,10 @@
 /games/bonsai-barber/*
 !/games/bonsai-barber/index.html
 !/games/bonsai-barber/game.js
+!/games/curse-counter/
+/games/curse-counter/*
+!/games/curse-counter/index.html
+!/games/curse-counter/game.js
 
 # never
 *.env

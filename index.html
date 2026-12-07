@@ -24,7 +24,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
     .card[hidden] { display: none; }
     .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -223,6 +223,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/curse-counter/?daily" style="--c: var(--ck)"><span class="ico">🐸</span><span><b>Curse Counter</b><small id="d-ck">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/bonsai-barber/?daily" style="--c: var(--bz)"><span class="ico">✂️</span><span><b>Bonsai Barber</b><small id="d-bz">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/cactus-choir/?daily" style="--c: var(--cc)"><span class="ico">🌵</span><span><b>Cactus Choir</b><small id="d-cc">Today's rain, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/stampede-valet/?daily" style="--c: var(--sv)"><span class="ico">👾</span><span><b>Stampede Valet</b><small id="d-sv">Today's rush hour, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -249,6 +250,22 @@
     </div>
 
     <div class="grid">
+      <article class="card ck" data-tags="phone quick">
+        <canvas class="art" id="art-ck" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Quick-tap shopkeeping</div>
+          <h3>Curse Counter</h3>
+          <p class="tag">You run the returns desk at a witch's shop. Tap the right jar to lift each silly curse (frog face, hair on fire, a personal rain cloud) before your customers run out of patience.</p>
+          <div class="stats" id="stats-ck"></div>
+          <div class="xp"><i id="xp-ck" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/curse-counter/">PLAY</a>
+            <a class="btn" href="games/curse-counter/?daily">DAILY SHIFT</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card bz" data-tags="phone quick">
         <canvas class="art" id="art-bz" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -299,7 +316,6 @@
 
       <article class="card pj" data-tags="phone quick">
         <canvas class="art" id="art-pj" width="640" height="200" aria-hidden="true"></canvas>
-        <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Rainy-day racer</div>
           <h3>Puddle Jockey</h3>
@@ -624,6 +640,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
 fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
 fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
 fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
+fill("ck", "curse", "curse.best", "curse.daily", "Today's shift is");
 fill("bz", "bonsai", "bonsai.best", "bonsai.daily", "Today's trim is");
 fill("cc", "cactus", "cactus.best", "cactus.daily", "Today's rain is");
 fill("sv", "valet", "valet.best", "valet.daily", "Today's rush is");
@@ -799,6 +816,23 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
+runWhenVisible(document.getElementById("art-ck"), (x, t) => { // Curse Counter: a frog-faced customer, a potion flies in, poof: cured
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a1d3a"); g.addColorStop(1, "#3d2a52"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#ffffff08"; for (let i = 0; i < 40; i++) x.fillRect(i * 16, 0, 8, 150);
+  x.fillStyle = "#6b4630"; x.fillRect(0, 150, W, 50); x.fillStyle = "#8a5c3c"; x.fillRect(0, 146, W, 7);
+  const k = (t * 0.4) % 1, cured = k > 0.62, cx = 320, hy = 86 + Math.abs(Math.sin(t * 6)) * (cured ? 0 : -3);
+  x.fillStyle = "#5a7bd8"; x.beginPath(); x.moveTo(cx - 34, 150); x.lineTo(cx - 22, 112); x.lineTo(cx + 22, 112); x.lineTo(cx + 34, 150); x.fill();
+  x.fillStyle = cured ? "#f2c9a0" : "#6fd36b"; x.beginPath(); x.arc(cx, hy, 24, 0, Math.PI * 2); x.fill();
+  if (!cured) { for (const s of [-1, 1]) { x.fillStyle = "#6fd36b"; x.beginPath(); x.arc(cx + s * 12, hy - 19, 9, 0, Math.PI * 2); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.arc(cx + s * 12, hy - 20, 6, 0, Math.PI * 2); x.fill(); x.fillStyle = "#111"; x.beginPath(); x.arc(cx + s * 12, hy - 19, 3, 0, Math.PI * 2); x.fill(); }
+    x.strokeStyle = "#2a5a2a"; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, hy + 2, 14, 0.25, Math.PI - 0.25); x.stroke();
+    x.fillStyle = "#4a5068"; for (const [dx, dy, r] of [[-12, -52, 10], [0, -57, 13], [13, -52, 10]]) { x.beginPath(); x.arc(cx + dx, hy + dy, r, 0, Math.PI * 2); x.fill(); }
+    x.strokeStyle = "#7fb0ff"; x.lineWidth = 2; for (let i = 0; i < 4; i++) { const ry = hy - 42 + ((t * 40 + i * 7) % 18); x.beginPath(); x.moveTo(cx - 14 + i * 9, ry); x.lineTo(cx - 15 + i * 9, ry + 5); x.stroke(); } }
+  else { x.fillStyle = "#1a1020"; x.beginPath(); x.arc(cx - 8, hy - 3, 2.6, 0, Math.PI * 2); x.arc(cx + 8, hy - 3, 2.6, 0, Math.PI * 2); x.fill(); x.strokeStyle = "#1a1020"; x.lineWidth = 2; x.beginPath(); x.arc(cx, hy + 5, 8, 0.2, Math.PI - 0.2); x.stroke();
+    x.fillStyle = "#ffe08a"; for (let i = 0; i < 10; i++) { const a = i * 0.63, d = 30 + (k - 0.62) * 140; x.fillRect(cx + Math.cos(a) * d - 2, hy + Math.sin(a) * d - 2, 4, 4); } }
+  const jar = (jx, col) => { x.fillStyle = "#ffffff22"; x.fillRect(jx - 5, 156, 10, 8); x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(jx - 14, 164, 28, 30, 8) : x.rect(jx - 14, 164, 28, 30); x.fill(); x.fillStyle = "#8a5c3c"; x.fillRect(jx - 4, 151, 8, 6); };
+  jar(210, "#6fd36b"); jar(250, "#7fb0ff"); jar(390, "#ff8a3d"); jar(430, "#ff8fd0");
+  if (k > 0.3 && k <= 0.62) { const e = (k - 0.3) / 0.32, px = 210 + (cx - 210) * e, py = 170 + (hy - 170) * e - Math.sin(e * Math.PI) * 60; x.fillStyle = "#6fd36b"; x.beginPath(); x.arc(px, py, 10, 0, Math.PI * 2); x.fill(); x.fillStyle = "#ffffff88"; x.beginPath(); x.arc(px - 3, py - 3, 3, 0, Math.PI * 2); x.fill(); }
+});
 runWhenVisible(document.getElementById("art-bz"), (x, t) => { // Bonsai Barber: a stray shoot grows past the dotted shape and gets snipped
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5a3040"); g.addColorStop(1, "#3a2230"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#6b4030"; x.fillRect(0, 176, W, 24);
