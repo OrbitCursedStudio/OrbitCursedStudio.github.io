@@ -11,7 +11,6 @@ The home of 38 free, original browser games, with a daily challenge for most of 
 | Game | Type | Plays on |
 |---|---|---|
 | **[HEX ME!](https://orbitcursedstudio.github.io/games/hex-me/)** | Party tournament | 📱 Phone + 🖥 computer |
-| **[The Giant's Game](https://orbitcursedstudio.github.io/games/giants-game/)** | Party battle | 📱 Phone + 🖥 computer |
 
 ### 🧩 Puzzle & strategy
 

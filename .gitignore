@@ -136,7 +136,6 @@
 !/games/giants-game/
 /games/giants-game/*
 !/games/giants-game/index.html
-!/games/giants-game/game.js
 !/games/hex-me/
 /games/hex-me/*
 !/games/hex-me/index.html
