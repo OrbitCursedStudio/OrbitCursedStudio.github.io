@@ -396,9 +396,9 @@
       <div class="pweek">
         <div class="ptitle"><b id="wTitle">This week's goal</b><span id="wCount"></span></div>
         <div class="dbar" aria-hidden="true"><i id="wBar"></i></div>
-        <div class="chain" id="chain" aria-label="Days you finished a daily, last 7 days"></div>
+        <div class="chain" id="chain" role="group" aria-label="Days you finished a daily, last 7 days"></div>
       </div>
-      <div class="badges" id="badges" aria-label="Studio badges"></div>
+      <div class="badges" id="badges" role="group" aria-label="Studio badges"></div>
     </div>
   </section>
 
@@ -419,46 +419,46 @@
       <summary><span>Show all <span id="nDaily2">34</span> daily challenges</span><span class="chev" aria-hidden="true">▾</span></summary>
       <label class="hidedone"><input type="checkbox" id="hideDone"> Hide the ones I finished today</label>
     <div class="dailies" id="dailyList">
-      <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico">⚡</span><span><b>Swap Runner</b><small id="d-sr">One try at today's arena</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico">👻</span><span><b>Ghost Lap</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/pantomime-derby/?daily" style="--c: var(--pd)"><span class="ico">🏇</span><span><b>Pantomime Derby</b><small id="d-pd">Today's derby, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/fluffhold/?daily" style="--c: var(--fh)"><span class="ico">🐇</span><span><b>Fluffhold</b><small id="d-fh">Today's crumb rush, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/weather-clerk/?daily" style="--c: var(--wc)"><span class="ico">🌦️</span><span><b>Weather Clerk</b><small id="d-wc">Today's week, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/the-214/?daily" style="--c: var(--nb)"><span class="ico">🚌</span><span><b>The 2:14</b><small id="d-nb">Today's route, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/seven-locks/?daily" style="--c: var(--sl)"><span class="ico">🔐</span><span><b>Seven Locks</b><small id="d-sl">Today's lock, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/moth-motel/?daily" style="--c: var(--mm)"><span class="ico">🦋</span><span><b>Moth Motel</b><small id="d-mm">Today's motel, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/ceiling-service/?daily" style="--c: var(--cs)"><span class="ico">🍸</span><span><b>Ceiling Service</b><small id="d-cs">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/hex-me/?daily" style="--c: var(--hm)"><span class="ico">🔮</span><span><b>HEX ME!</b><small id="d-hm">Today's tournament, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/receipt-reef/?daily" style="--c: var(--rf)"><span class="ico">🐟</span><span><b>Receipt Reef</b><small id="d-rf">Today's reefs, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/clockwork-choir/?daily" style="--c: var(--cw)"><span class="ico">🎶</span><span><b>Clockwork Choir</b><small id="d-cw">Today's concert, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/debt-goblin/?daily" style="--c: var(--dg)"><span class="ico">🐉</span><span><b>Debt Goblin</b><small id="d-dg">Today's street, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/panic-hem/?daily" style="--c: var(--ph)"><span class="ico">🪁</span><span><b>Panic Hem</b><small id="d-ph">Today's sky, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/pocket-parade/?daily" style="--c: var(--pa)"><span class="ico">🥁</span><span><b>Tiny Parade</b><small id="d-pa">Today's parade, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/shadow-ferry/?daily" style="--c: var(--sf)"><span class="ico">🗼</span><span><b>Shadow Ferry</b><small id="d-sf">Today's sea, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/lost-found/?daily" style="--c: var(--lf)"><span class="ico">🧳</span><span><b>Lost &amp; Found</b><small id="d-lf">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/foldlight/?daily" style="--c: var(--fl)"><span class="ico">🦋</span><span><b>Foldlight</b><small id="d-fl">Today's sheets, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/borrowed-thunder/?daily" style="--c: var(--bt)"><span class="ico">⚡</span><span><b>Borrowed Thunder</b><small id="d-bt">Today's canyons, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/last-train/?daily" style="--c: var(--lt)"><span class="ico">🚂</span><span><b>Last Train Loop</b><small id="d-lt">Today's line, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/return-job/?daily" style="--c: var(--rj)"><span class="ico">🧦</span><span><b>Return Job</b><small id="d-rj">Today's houses, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/echo-sculptor/?daily" style="--c: var(--es)"><span class="ico">🦇</span><span><b>Echo Sculptor</b><small id="d-es">Today's cave, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/parcel-panic/?daily" style="--c: var(--pz)"><span class="ico">📦</span><span><b>Orbit Mail</b><small id="d-pz">Today's routes, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/bag-it/?daily" style="--c: var(--bi)"><span class="ico">🛍️</span><span><b>Sack Stack</b><small id="d-bi">Today's belt, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/hexsmith/?daily" style="--c: var(--hx)"><span class="ico">⚒️</span><span><b>Hexsmith</b><small id="d-hx">Today's anvil, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/curse-counter/?daily" style="--c: var(--ck)"><span class="ico">🐸</span><span><b>Curse Counter</b><small id="d-ck">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/bonsai-barber/?daily" style="--c: var(--bz)"><span class="ico">✂️</span><span><b>Snip Grove</b><small id="d-bz">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/cactus-choir/?daily" style="--c: var(--cc)"><span class="ico">🌵</span><span><b>Cactus Choir</b><small id="d-cc">Today's rain, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/stampede-valet/?daily" style="--c: var(--sv)"><span class="ico">👾</span><span><b>Stampede Valet</b><small id="d-sv">Today's rush hour, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/puddle-jockey/?daily" style="--c: var(--pj)"><span class="ico">🍃</span><span><b>Puddle Jockey</b><small id="d-pj">Today's gutter, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/last-call/?daily" style="--c: var(--lc)"><span class="ico">☕</span><span><b>Last Call for Gravity</b><small id="d-lc">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/bellhop-blackout/?daily" style="--c: var(--bb)"><span class="ico">🛎️</span><span><b>Bellhop Blackout</b><small id="d-bb">Today's storm, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/mirror-pair/?daily" style="--c: var(--mp)"><span class="ico">🪞</span><span><b>Mirror Pair</b><small id="d-mp">Today's puzzles, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/firefly-shepherd/?daily" style="--c: var(--fy)"><span class="ico">✨</span><span><b>Firefly Shepherd</b><small id="d-fy">Today's night, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/hourglass-keep/?daily" style="--c: var(--hk)"><span class="ico">⏳</span><span><b>Hourglass Keep</b><small id="d-hk">Today's waves, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="games/rivet-rust/?daily" style="--c: var(--rr)"><span class="ico">🔩</span><span><b>Rivet &amp; Rust</b><small id="d-rr">Today's sculptures, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
-      <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico">🧩</span><span><b>Riffle Press</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="swap-runner/?daily" style="--c: var(--sr)"><span class="ico" aria-hidden="true">⚡</span><span><b>Swap Runner</b><small id="d-sr">One try at today's arena</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/ghost-lap/?daily" style="--c: var(--gl)"><span class="ico" aria-hidden="true">👻</span><span><b>Ghost Lap</b><small id="d-gl">Today's track, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico" aria-hidden="true">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico" aria-hidden="true">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico" aria-hidden="true">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/pantomime-derby/?daily" style="--c: var(--pd)"><span class="ico" aria-hidden="true">🏇</span><span><b>Pantomime Derby</b><small id="d-pd">Today's derby, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/fluffhold/?daily" style="--c: var(--fh)"><span class="ico" aria-hidden="true">🐇</span><span><b>Fluffhold</b><small id="d-fh">Today's crumb rush, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/weather-clerk/?daily" style="--c: var(--wc)"><span class="ico" aria-hidden="true">🌦️</span><span><b>Weather Clerk</b><small id="d-wc">Today's week, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/the-214/?daily" style="--c: var(--nb)"><span class="ico" aria-hidden="true">🚌</span><span><b>The 2:14</b><small id="d-nb">Today's route, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/seven-locks/?daily" style="--c: var(--sl)"><span class="ico" aria-hidden="true">🔐</span><span><b>Seven Locks</b><small id="d-sl">Today's lock, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/moth-motel/?daily" style="--c: var(--mm)"><span class="ico" aria-hidden="true">🦋</span><span><b>Moth Motel</b><small id="d-mm">Today's motel, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/ceiling-service/?daily" style="--c: var(--cs)"><span class="ico" aria-hidden="true">🍸</span><span><b>Ceiling Service</b><small id="d-cs">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/hex-me/?daily" style="--c: var(--hm)"><span class="ico" aria-hidden="true">🔮</span><span><b>HEX ME!</b><small id="d-hm">Today's tournament, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/receipt-reef/?daily" style="--c: var(--rf)"><span class="ico" aria-hidden="true">🐟</span><span><b>Receipt Reef</b><small id="d-rf">Today's reefs, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/clockwork-choir/?daily" style="--c: var(--cw)"><span class="ico" aria-hidden="true">🎶</span><span><b>Clockwork Choir</b><small id="d-cw">Today's concert, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/debt-goblin/?daily" style="--c: var(--dg)"><span class="ico" aria-hidden="true">🐉</span><span><b>Debt Goblin</b><small id="d-dg">Today's street, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/panic-hem/?daily" style="--c: var(--ph)"><span class="ico" aria-hidden="true">🪁</span><span><b>Panic Hem</b><small id="d-ph">Today's sky, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/pocket-parade/?daily" style="--c: var(--pa)"><span class="ico" aria-hidden="true">🥁</span><span><b>Tiny Parade</b><small id="d-pa">Today's parade, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/shadow-ferry/?daily" style="--c: var(--sf)"><span class="ico" aria-hidden="true">🗼</span><span><b>Shadow Ferry</b><small id="d-sf">Today's sea, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/lost-found/?daily" style="--c: var(--lf)"><span class="ico" aria-hidden="true">🧳</span><span><b>Lost &amp; Found</b><small id="d-lf">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/foldlight/?daily" style="--c: var(--fl)"><span class="ico" aria-hidden="true">🦋</span><span><b>Foldlight</b><small id="d-fl">Today's sheets, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/borrowed-thunder/?daily" style="--c: var(--bt)"><span class="ico" aria-hidden="true">⚡</span><span><b>Borrowed Thunder</b><small id="d-bt">Today's canyons, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/last-train/?daily" style="--c: var(--lt)"><span class="ico" aria-hidden="true">🚂</span><span><b>Last Train Loop</b><small id="d-lt">Today's line, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/return-job/?daily" style="--c: var(--rj)"><span class="ico" aria-hidden="true">🧦</span><span><b>Return Job</b><small id="d-rj">Today's houses, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/echo-sculptor/?daily" style="--c: var(--es)"><span class="ico" aria-hidden="true">🦇</span><span><b>Echo Sculptor</b><small id="d-es">Today's cave, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/parcel-panic/?daily" style="--c: var(--pz)"><span class="ico" aria-hidden="true">📦</span><span><b>Orbit Mail</b><small id="d-pz">Today's routes, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/bag-it/?daily" style="--c: var(--bi)"><span class="ico" aria-hidden="true">🛍️</span><span><b>Sack Stack</b><small id="d-bi">Today's belt, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/hexsmith/?daily" style="--c: var(--hx)"><span class="ico" aria-hidden="true">⚒️</span><span><b>Hexsmith</b><small id="d-hx">Today's anvil, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/curse-counter/?daily" style="--c: var(--ck)"><span class="ico" aria-hidden="true">🐸</span><span><b>Curse Counter</b><small id="d-ck">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/bonsai-barber/?daily" style="--c: var(--bz)"><span class="ico" aria-hidden="true">✂️</span><span><b>Snip Grove</b><small id="d-bz">Today's customers, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/cactus-choir/?daily" style="--c: var(--cc)"><span class="ico" aria-hidden="true">🌵</span><span><b>Cactus Choir</b><small id="d-cc">Today's rain, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/stampede-valet/?daily" style="--c: var(--sv)"><span class="ico" aria-hidden="true">👾</span><span><b>Stampede Valet</b><small id="d-sv">Today's rush hour, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/puddle-jockey/?daily" style="--c: var(--pj)"><span class="ico" aria-hidden="true">🍃</span><span><b>Puddle Jockey</b><small id="d-pj">Today's gutter, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/last-call/?daily" style="--c: var(--lc)"><span class="ico" aria-hidden="true">☕</span><span><b>Last Call for Gravity</b><small id="d-lc">Today's shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/bellhop-blackout/?daily" style="--c: var(--bb)"><span class="ico" aria-hidden="true">🛎️</span><span><b>Bellhop Blackout</b><small id="d-bb">Today's storm, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/mirror-pair/?daily" style="--c: var(--mp)"><span class="ico" aria-hidden="true">🪞</span><span><b>Mirror Pair</b><small id="d-mp">Today's puzzles, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/firefly-shepherd/?daily" style="--c: var(--fy)"><span class="ico" aria-hidden="true">✨</span><span><b>Firefly Shepherd</b><small id="d-fy">Today's night, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/hourglass-keep/?daily" style="--c: var(--hk)"><span class="ico" aria-hidden="true">⏳</span><span><b>Hourglass Keep</b><small id="d-hk">Today's waves, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/rivet-rust/?daily" style="--c: var(--rr)"><span class="ico" aria-hidden="true">🔩</span><span><b>Rivet &amp; Rust</b><small id="d-rr">Today's sculptures, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="riffle-press/?daily" style="--c: var(--rp)"><span class="ico" aria-hidden="true">🧩</span><span><b>Riffle Press</b><small id="d-rp">Today's belts, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
     </div>
     </details>
   </section>
@@ -1664,6 +1664,7 @@ const prefs = (() => {
 })();
 const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch { /* private mode: fine */ } };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const deco = (e) => { e.setAttribute("aria-hidden", "true"); return e; };   // decorative emoji/arrows: screen readers read the game name instead
 const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
 // ---------- daily challenges: progress, three picks, the rest folded away ----------
@@ -1891,7 +1892,7 @@ render();
       const s = st(c), d = dailyOf(c), t = el("div", "pz-tile"), top = el("div", "top"), nm = el("div");
       t.style.setProperty("--c", `var(--${c.id})`);
       nm.append(el("b", "", c.name), el("div", "g", c.node.querySelector(".genre").textContent));
-      top.append(el("span", "ico", ICONS[c.id] || "🧩"), nm);
+      top.append(deco(el("span", "ico", ICONS[c.id] || "🧩")), nm);
       const row = el("div", "row"), play = el("a", "main", "PLAY"); play.href = c.play; row.append(play);
       if (d) { const a = el("a", "", "TODAY'S"); a.href = d.href; a.title = d.text; row.append(a); }
       t.append(top, el("div", "st" + (s.done ? " done" : ""), s.done ? "Today's done ✓" : s.played ? `Level ${s.level}` : "Not played yet"), row);
@@ -1921,7 +1922,7 @@ render();
   const tiles = mine.slice(0, 4).map((c) => {
     const s = st(c), a = el("a", "tile"); a.href = c.play; a.style.setProperty("--c", `var(--${c.id})`);
     const info = el("span"); info.append(el("b", "", c.name), el("small", "", (s.level ? `Level ${s.level}` : "Saved game") + (s.done ? " · daily done ✓" : s.risk ? " · 🔥 streak" : "")));
-    a.append(el("span", "ico", ICONS[c.id] || "🎮"), info, el("span", "go", "PLAY ›"));
+    a.append(deco(el("span", "ico", ICONS[c.id] || "🎮")), info, deco(el("span", "go", "PLAY ›")));
     return a;
   });
   document.getElementById("cont").replaceChildren(...tiles);
@@ -1947,7 +1948,8 @@ function calmScroll() { return window.matchMedia && matchMedia("(prefers-reduced
 })();
 
 // ---------- starfield behind the hero ----------
-const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion) document.querySelectorAll("svg").forEach((s) => s.pauseAnimations && s.pauseAnimations());   // SMIL (the hero moon) ignores the CSS motion setting
 (function sky() {
   const c = document.getElementById("sky"), x = c.getContext("2d");
   let stars = [], w = 0, h = 0;
@@ -1963,12 +1965,12 @@ const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)")
     x.clearRect(0, 0, w, h);
     for (const s of stars) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s)); x.fillStyle = "#fff"; x.fillRect(s.x, s.y, s.r, s.r); }
     x.globalAlpha = 1;
-    running = !calm && seen;
+    running = !reduceMotion && seen;
     if (running) requestAnimationFrame(f);
   }
   f(0);
   // only twinkle while the hero is on screen
-  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !running && !calm) { running = true; requestAnimationFrame(f); } }).observe(c);
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !running && !reduceMotion) { running = true; requestAnimationFrame(f); } }).observe(c);
 })();
 </script>
 </body>
