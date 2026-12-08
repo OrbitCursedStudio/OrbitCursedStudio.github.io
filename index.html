@@ -109,6 +109,10 @@
     .tue h3 { color: #e8e4d8; letter-spacing: 3px; }
     .genre { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
     .tag { margin: 0; color: #ddd8f3; }
+    .how { margin: 8px 0 2px; font-size: 14px; }
+    .how summary { cursor: pointer; color: var(--acc2); font-weight: 800; }
+    .how p { margin: 6px 0 0; color: #cfc9ea; line-height: 1.45; }
+    .how b { color: var(--text); }
     .cnote { margin: 8px 0 0; font-size: 13px; color: #ffcf8a; }
     .privacy { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
     .privacy summary { cursor: pointer; font-weight: 700; }
@@ -464,6 +468,13 @@
           <div class="genre">Party tournament</div>
           <h3>HEX ME!</h3>
           <p class="tag">Six Hexkin, three meddling Giants, four of 13 minigames. Grab crystals, hex your rivals, dodge the slams and win the most points.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A pixel party game: you are one of six tiny Hexkin against five computer players, in minigames run by three giants. Each game is about collecting, racing or surviving, and crystals let you throw hexes at your rivals while the giant slams the floor.</p>
+            <p><b>Goal:</b> Each minigame gives points by finishing place (120, 90, 60, 40, 25, 10). Most points after four games wins; a tie for first plays a sudden-death Hot Hex.</p>
+            <p><b>Computer:</b> WASD or arrow keys to move · Space or J to throw your hex · Space/Enter to carry on · Esc or P to pause · M to mute</p>
+            <p><b>Phone:</b> Drag anywhere to move (a joystick appears under your finger) · tap HEX to throw · pause button at the top</p>
+            <p><b>Tip:</b> You carry one hex at a time, so throw it before you grab the next crystal. Shield Charm blocks the next hit.</p>
+          </details>
           <div class="stats" id="stats-hm"></div>
           <div class="xp"><i id="xp-hm" style="width:0"></i></div>
           <div class="buttons">
@@ -480,6 +491,13 @@
           <div class="genre">Party battle</div>
           <h3>The Giant's Game</h3>
           <p class="tag">A bored Giant drops four witches into his arena. Grab coins, hex your rivals and race for the Golden Medallion when the cage opens. Three rounds, one winner.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You and three computer witches are dropped into a giant's arena in the sky for three rounds, each in a new arena. Collect coins, grab spell orbs to hex the others, and race to the Golden Medallion once its cage opens.</p>
+            <p><b>Goal:</b> Most coins after three rounds wins. A round ends after 2 minutes or when someone claims the Medallion (+25 coins). A tie for first ends in a 30-second coin scramble.</p>
+            <p><b>Computer:</b> WASD or arrow keys to move · Space or J to cast · 1, 2, 3 to pick a spell from an orb · Esc or P to pause · M to mute</p>
+            <p><b>Phone:</b> Drag to move (a joystick appears) · tap CAST · tap one of the three spell cards when you touch an orb</p>
+            <p><b>Tip:</b> Gold coins are worth 5. Keep out of the moat: falling in drops 3 coins.</p>
+          </details>
           <div class="stats" id="stats-gg"></div>
           <div class="xp"><i id="xp-gg" style="width:0"></i></div>
           <div class="buttons">
@@ -496,6 +514,13 @@
           <div class="genre">Fold puzzle</div>
           <h3>Receipt Reef</h3>
           <p class="tag">Tear strips off a giant shop receipt, fold them into shelters and tuck every school of fish in, but leave them a way out, before the tide comes in.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A paper puzzle against the clock: tear strips off a long receipt, fold them, and lay them on the sea floor around schools of fish. Every fish needs two paper walls beside it, but the school still needs an open path out to sea.</p>
+            <p><b>Goal:</b> Each sheltered school scores 100, plus bonuses for using less paper and beating the tide. If the tide comes in first you lose one of 3 shells; no shells left ends the game.</p>
+            <p><b>Computer:</b> Drag with the mouse, or: 2-9 to tear a strip that long · C to change the next fold · R to rotate · N for a new strip · arrows to move · Space to place or pick up · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag along the receipt to tear a strip · tap a fold dot to fold it · drag the strip onto the reef · tap a placed strip to pick it up · Rotate and New strip buttons</p>
+            <p><b>Tip:</b> Don't box a school in completely: with no way out to open water, it isn't sheltered.</p>
+          </details>
           <div class="stats" id="stats-rf"></div>
           <div class="xp"><i id="xp-rf" style="width:0"></i></div>
           <div class="buttons">
@@ -512,6 +537,13 @@
           <div class="genre">Path puzzle</div>
           <h3>Clockwork Choir</h3>
           <p class="tag">Lay brass track from the mainspring so every little automaton gets the pulse exactly on its beat. Get the whole choir right and the music box plays their tune.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A music-box puzzle: lay brass track from the wound spring so the pulse reaches every little singer on exactly the beat it wears, one square per beat. Split the track to reach several singers.</p>
+            <p><b>Goal:</b> A concert is 8 songs, from one singer up to five. Faster solves score more, with bonuses for short track. You can't lose: the concert ends after song 8.</p>
+            <p><b>Computer:</b> Drag from the spring to lay track, drag back to take it up, click a piece to remove it and what follows · or arrows/WASD to lay step by step (Shift moves without laying), Backspace to undo · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag from the spring to lay track · start a drag on your track to branch · drag back to take it up · CLEAR THE PLATE button · SKIP SONG after 45 seconds</p>
+            <p><b>Tip:</b> Singer reached too early? Add a loop so the pulse takes the long way round.</p>
+          </details>
           <div class="stats" id="stats-cw"></div>
           <div class="xp"><i id="xp-cw" style="width:0"></i></div>
           <div class="buttons">
@@ -527,6 +559,13 @@
           <div class="genre">Board-game trading</div>
           <h3>Debt Goblin</h3>
           <p class="tag">Hop round a tiny board-game street, buy cursed trinkets cheap and sell them dear, and pay the loan-shark dragon every five hops before the interest catches you.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A board-game trading game: your goblin hops around a 16-square street, buying cursed trinkets cheap at one stall and selling them where another pays more. Trinkets lose value every turn and the dragon's debt grows with every hop.</p>
+            <p><b>Goal:</b> Every 5 hops the dragon takes its share. Can't pay? It sells your bag at half price, and if you're still short you lose a heart. Lose all 3 and you're eaten. Pay off the whole debt to go free.</p>
+            <p><b>Computer:</b> 1, 2 or 3 to hop (one die, the other, or both) · B to buy · S to sell · X to pay extra or buy a bigger bag · or click tiles and buttons · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a glowing tile to hop · tap BUY at a stall · tap a trinket in your bag to sell · PAY EXTRA at the Lair, BIGGER BAG at the guild</p>
+            <p><b>Tip:</b> Each stall shows what it buys and for how much: plan the sale before you buy, and sell fast.</p>
+          </details>
           <div class="stats" id="stats-dg"></div>
           <div class="xp"><i id="xp-dg" style="width:0"></i></div>
           <div class="buttons">
@@ -542,6 +581,13 @@
           <div class="genre">Swipe action</div>
           <h3>Panic Hem</h3>
           <p class="tag">Your kite is tearing mid-flight. Swipe across the rips to stitch them, and every stitch tugs the kite toward that side: sew your way through the wind rings.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You fly a kite up a windy sky while its sail keeps ripping. Swiping across a tear sews it up, but every stitch also pulls the kite that way, so mending is how you steer through wind rings and around storm clouds.</p>
+            <p><b>Goal:</b> Rings in a row score more and refill thread, closed tears add points, and height gives a bonus. A tear that reaches the edge uses one of 3 patches; the flight ends when they're gone.</p>
+            <p><b>Computer:</b> Drag across the sail with the mouse to stitch or steer · A/D or Left/Right to steer · Space to mend the worst tear · Esc or P to pause</p>
+            <p><b>Phone:</b> Swipe across a tear to stitch it · swipe across the sail away from tears to tug the kite that way</p>
+            <p><b>Tip:</b> Stitches use thread, so catch rings to refill. Bumping the sides or a cloud rips the sail.</p>
+          </details>
           <div class="stats" id="stats-ph"></div>
           <div class="xp"><i id="xp-ph" style="width:0"></i></div>
           <div class="buttons">
@@ -557,6 +603,13 @@
           <div class="genre">Rhythm steering</div>
           <h3>Tiny Parade</h3>
           <p class="tag">Lead a marching band up the street. Squeeze to single file for the narrow gates, spread out to fill the plazas, and call it early: changes land on the drum beat.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You lead a marching band up the street. Steer it and change how many players march side by side, from single file up to 6 wide, to fit through gaps in gates and fill painted plazas.</p>
+            <p><b>Goal:</b> Gates and plazas score, and a plaza filled at exactly its width adds a player. Players who don't fit through a gate drop out; the parade ends when the last one is gone.</p>
+            <p><b>Computer:</b> Z or Q to squeeze, X or E to spread · drag the mouse to steer · W/S or Up/Down also steer, Left/A squeezes, Right/D spreads · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag sideways to steer · tap SQUEEZE or SPREAD</p>
+            <p><b>Tip:</b> Changes happen on the next drum beat, so squeeze before a gate, not at it.</p>
+          </details>
           <div class="stats" id="stats-pa"></div>
           <div class="xp"><i id="xp-pa" style="width:0"></i></div>
           <div class="buttons">
@@ -572,6 +625,13 @@
           <div class="genre">Light puzzle</div>
           <h3>Shadow Ferry</h3>
           <p class="tag">Swing the lighthouse beam so the stone pillars cast shadows across the sea. Hold a bridge steady while night travellers walk it home.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You run a lighthouse. Swing its beam so the shadows of stone pillars fall across the water as bridges, and hold them still while night travellers cross between the docks.</p>
+            <p><b>Goal:</b> Each traveller across scores 150, and a night with no misses adds 200. A traveller who runs out of patience is a strike; 3 strikes ends the game.</p>
+            <p><b>Computer:</b> Left/Right or A/D to swing the beam · or click and drag to point it · Esc or P to pause</p>
+            <p><b>Phone:</b> Touch and drag to point the beam</p>
+            <p><b>Tip:</b> Don't swing the beam while someone is crossing: the bridge moves and they fall in.</p>
+          </details>
           <div class="stats" id="stats-sf"></div>
           <div class="xp"><i id="xp-sf" style="width:0"></i></div>
           <div class="buttons">
@@ -587,6 +647,13 @@
           <div class="genre">Cosy deduction</div>
           <h3>Lost &amp; Found Night Shift</h3>
           <p class="tag">Strangers at the station counter describe what they lost: "blue like the sea", "smells of coffee". Read the tags, find the right thing, and keep the queue moving.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You work the lost property counter at a train station all night. Strangers give vague clues, and you match them to the right thing on the shelf, checking tags for hidden details like smell, place found or a name.</p>
+            <p><b>Goal:</b> Correct hand-overs score more the faster you are, with a bonus for streaks. Sometimes the thing isn't there: say so. A wrong hand-over, a wrong NOT HERE, or a long wait is a strike; 3 strikes ends the shift.</p>
+            <p><b>Computer:</b> Arrow keys or WASD to choose · Enter or Space to hand over · N for NOT HERE · or click · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a thing to read its tag · tap HAND OVER or drag it to the stranger · tap NOT HERE</p>
+            <p><b>Tip:</b> Two things can look alike; the tag often decides it.</p>
+          </details>
           <div class="stats" id="stats-lf"></div>
           <div class="xp"><i id="xp-lf" style="width:0"></i></div>
           <div class="buttons">
@@ -602,6 +669,13 @@
           <div class="genre">Folding puzzle</div>
           <h3>Foldlight</h3>
           <p class="tag">A paper sheet hangs in front of the lamp. Fold it so its shadow tucks every sleepy moth into bed, but keep the spiders in the light. Fewest folds wins three stars.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A folding puzzle: a paper sheet hangs in front of a lamp, and each fold changes its shadow on the wall. Shade every sleepy moth, keep every spider in the light, and give ringed moths two layers of paper.</p>
+            <p><b>Goal:</b> Each sheet earns up to 3 stars for matching the fewest folds, plus a speed bonus. A night is 8 sheets; 3 stars on all of them adds 500. You can skip a sheet for no points.</p>
+            <p><b>Computer:</b> Drag across the paper to fold · or arrows/WASD to pick a fold, Space or Enter to fold · Z, U or Backspace to undo · R to reset · N to skip · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag across the paper to fold (the crease lands halfway along your drag) · Undo, Reset and Skip buttons</p>
+            <p><b>Tip:</b> Undo is free, so try a fold and take it back.</p>
+          </details>
           <div class="stats" id="stats-fl"></div>
           <div class="xp"><i id="xp-fl" style="width:0"></i></div>
           <div class="buttons">
@@ -617,6 +691,13 @@
           <div class="genre">Physics flock</div>
           <h3>Borrowed Thunder</h3>
           <p class="tag">A shepherd borrowed a jar of thunder. Tap behind the sheep and the clap throws them over the canyon. Too close and they tumble; just right and the whole flock flies.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Your flock of sheep trots toward a chain of canyons on its own. Clap thunder from a jar and the blast throws the sheep away from it, so clap behind and below them to launch them over each gap.</p>
+            <p><b>Goal:</b> Each canyon crossed scores 100 per sheep, plus 150 if none were lost. Collect strays, and a new sheep joins every 3 canyons. The run ends when the whole flock has fallen.</p>
+            <p><b>Computer:</b> Click behind the sheep to clap · or arrows/WASD to aim and Space or E to clap · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap behind and below the sheep to clap</p>
+            <p><b>Tip:</b> The jar holds 3 claps and refills one every 2.4 seconds. Sheep pause at the edge: that's your moment.</p>
+          </details>
           <div class="stats" id="stats-bt"></div>
           <div class="xp"><i id="xp-bt" style="width:0"></i></div>
           <div class="buttons">
@@ -632,6 +713,13 @@
           <div class="genre">Track builder</div>
           <h3>Last Train Loop</h3>
           <p class="tag">The last train of the night, and the track isn't built yet. Lay it just ahead of the engine, take every passenger to their stop, and never let the rails run out.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Build the track just ahead of a moving train, steering it through stations. Passengers ride to the station that matches their colour and shape, and the train grows longer and faster as you deliver.</p>
+            <p><b>Goal:</b> Each passenger delivered scores 50, or 75 if they get home within 15 seconds. Running out of track or an overcrowded station is a strike; 3 strikes, or a boxed-in train, ends the night.</p>
+            <p><b>Computer:</b> Click a square ahead of the train to lay track to it, or click and slide · arrows or WASD to lay one piece · Backspace to pull up the last piece · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a square ahead of the train · press and slide to lay square by square · tap track ahead to pull it back up</p>
+            <p><b>Tip:</b> You can lay only 7 pieces ahead, so plan a loop that leaves you a way out.</p>
+          </details>
           <div class="stats" id="stats-lt"></div>
           <div class="xp"><i id="xp-lt" style="width:0"></i></div>
           <div class="buttons">
@@ -647,6 +735,13 @@
           <div class="genre">Sneaky puzzle</div>
           <h3>Return Job</h3>
           <p class="tag">A reformed burglar breaks in at night to put the stolen things back. Tiptoe round creaky boards, mind the cat, and get out the window before anyone wakes.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A sneaking game: guide a former burglar through houses at night to put stolen things back. Every step makes noise, creaky boards and the cat make a lot more, and too much noise wakes the sleepers.</p>
+            <p><b>Goal:</b> Each item returned scores 100, and leaving by the window adds bonuses for time left, no creaks and a calm noise meter. Waking someone or getting caught by sunrise is a strike; 3 strikes ends the game.</p>
+            <p><b>Computer:</b> Click a spot to tiptoe there · arrows or WASD to step one square · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a spot to tiptoe there · tap stops along the way to go round red creaky boards</p>
+            <p><b>Tip:</b> Red dots on the path mark creaky boards before you step on them. Waiting lets the noise meter calm down.</p>
+          </details>
           <div class="stats" id="stats-rj"></div>
           <div class="xp"><i id="xp-rj" style="width:0"></i></div>
           <div class="buttons">
@@ -662,6 +757,13 @@
           <div class="genre">Echo flyer</div>
           <h3>Echo Sculptor</h3>
           <p class="tag">A blind bat in a pitch-dark cave. Tap to sing and the echo lights the walls for a moment, then fly from memory. Moths give your voice back.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Guide a bat through a cave too dark to see. Sing out and the echo shows the rock, spikes and moths for a moment, then fly on from memory.</p>
+            <p><b>Goal:</b> 1 point per metre and 25 per moth eaten. Hitting rock or spikes costs one of 3 hearts; the flight ends when they're gone. The cave gets faster and twistier.</p>
+            <p><b>Computer:</b> Up/Down or W/S to steer · E or Shift to sing · or drag the mouse to steer and click quickly to sing · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag to steer · quick tap to sing (sideways screens also have a PING button)</p>
+            <p><b>Tip:</b> You hold up to 3 echoes; each comes back after about 2 seconds, and a moth gives one back at once.</p>
+          </details>
           <div class="stats" id="stats-es"></div>
           <div class="xp"><i id="xp-es" style="width:0"></i></div>
           <div class="buttons">
@@ -677,6 +779,13 @@
           <div class="genre">Gravity slingshot</div>
           <h3>Orbit Mail</h3>
           <p class="tag">You work the launch tube at a tiny space post office. Pull back and sling each parcel through planet gravity to the right mailbox. Swinging close past planets earns bonus postage.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Fire parcels from a launcher in space and let the planets' pull bend their path so each lands on the planet's green mailbox. Each route has 3 parcels.</p>
+            <p><b>Goal:</b> Each delivery scores 100, plus 50 for every close swing past a planet, and deliveries in a row multiply it up to x4. A lost parcel uses one of 5 slack; the shift ends when slack runs out.</p>
+            <p><b>Computer:</b> Click the parcel, pull back and let go · or Left/Right to aim, Up/Down for power, Space to launch · Esc or P to pause</p>
+            <p><b>Phone:</b> Touch the parcel, pull back like a slingshot and let go</p>
+            <p><b>Tip:</b> A parcel survives one bounce off a planet; a second smashes it.</p>
+          </details>
           <div class="stats" id="stats-pz"></div>
           <div class="xp"><i id="xp-pz" style="width:0"></i></div>
           <div class="buttons">
@@ -692,6 +801,13 @@
           <div class="genre">Packing puzzle</div>
           <h3>Sack Stack</h3>
           <p class="tag">The checkout never stops. Drop each item into the bag, heavy things low, because weight presses down and eggs crack. Send the bag when it's full; 90% is a perfect bag.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Pack groceries into a paper bag at a busy checkout, one item at a time, like a falling-block puzzle. Weight presses on whatever is underneath, so heavy things go low and soft things on top.</p>
+            <p><b>Goal:</b> Each item placed scores 10, and sending a bag scores more the fuller it is (+300 at 90% full, +100 if nothing broke). Each squashed item is a complaint; 3 complaints end the shift.</p>
+            <p><b>Computer:</b> Left/Right or A/D to move · Up, W or R to turn · Down, S or Space to drop · B or Enter to send the bag · or drag and click with the mouse · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag to aim and let go, or tap a column · tap the waiting item to turn it · tap BAG IT to send the bag</p>
+            <p><b>Tip:</b> Eggs, chips, bread, tomatoes and bananas break under weight; watch for the TOO HEAVY! warning.</p>
+          </details>
           <div class="stats" id="stats-bi"></div>
           <div class="xp"><i id="xp-bi" style="width:0"></i></div>
           <div class="buttons">
@@ -707,6 +823,13 @@
           <div class="genre">Rune-chain forging</div>
           <h3>Hexsmith</h3>
           <p class="tag">Adventurers want ridiculous weapons. Drag a chain across the hex anvil that spells their rune recipe and forge it. Extra runes make sillier, pricier weapons.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You're the blacksmith. Adventurers ask for weapons made from runes in a set order, and you forge them by drawing a path across neighbouring rune stones on a hexagon anvil.</p>
+            <p><b>Goal:</b> 50 per rune in the order plus 30 per extra rune in your chain, and forging again within 4 seconds raises a multiplier up to x5. When 3 customers walk out, the forge closes.</p>
+            <p><b>Computer:</b> Click and drag across neighbouring stones, let go to forge (drag back to remove the last stone) · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag across neighbouring stones and lift to forge · slide back to remove the last stone</p>
+            <p><b>Tip:</b> Your chain just needs the order's runes in sequence; longer chains earn more. A chain that fits no order shortens every wait.</p>
+          </details>
           <div class="stats" id="stats-hx"></div>
           <div class="xp"><i id="xp-hx" style="width:0"></i></div>
           <div class="buttons">
@@ -722,6 +845,13 @@
           <div class="genre">Quick-tap shopkeeping</div>
           <h3>Curse Counter</h3>
           <p class="tag">You run the returns desk at a witch's shop. Tap the right jar to lift each silly curse (frog face, hair on fire, a personal rain cloud) before your customers run out of patience.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You work the counter of a witch's shop where cursed customers sit down with goofy symptoms. Each jar on the shelf cures one kind of curse and flies to whoever has waited longest.</p>
+            <p><b>Goal:</b> Each curse lifted scores 10 and a cured customer pays 50 plus a tip, with a multiplier up to x5 for cures in a row. 3 customers storming off close the shop.</p>
+            <p><b>Computer:</b> Click a jar, or press 1-6 for the jars in shelf order · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a jar to send it to the customer who needs it</p>
+            <p><b>Tip:</b> Knotted curses must be lifted in order. A jar nobody needs costs everyone patience.</p>
+          </details>
           <div class="stats" id="stats-ck"></div>
           <div class="xp"><i id="xp-ck" style="width:0"></i></div>
           <div class="buttons">
@@ -737,6 +867,13 @@
           <div class="genre">Swipe-to-trim</div>
           <h3>Snip Grove</h3>
           <p class="tag">A barber shop for trees. Swipe to snip stray shoots so the canopy fills the customer's dotted shape, but every cut makes the tree push growth somewhere else. 45 seconds a customer.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Trim a little tree that keeps growing on its own: cut away shoots outside the dotted shape the customer wants, so the leaves fill that shape and nothing else.</p>
+            <p><b>Goal:</b> Each customer gets 45 seconds, then the trim is scored by how well it matches (about 70% to pass, rising later; 85% is a perfect trim worth 150). 3 unhappy customers close the shop.</p>
+            <p><b>Computer:</b> Click and drag across branches to cut · click FINISH to hand the tree over early · Esc or P to pause</p>
+            <p><b>Phone:</b> Swipe across branches to snip · tap FINISH when it looks good</p>
+            <p><b>Tip:</b> Every cut makes other shoots grow faster for a moment. Finishing early gives 2 points per second left.</p>
+          </details>
           <div class="stats" id="stats-bz"></div>
           <div class="xp"><i id="xp-bz" style="width:0"></i></div>
           <div class="buttons">
@@ -752,6 +889,13 @@
           <div class="genre">Raindrop cascade</div>
           <h3>Cactus Choir</h3>
           <p class="tag">Rain at last. Grow cactus arms so each drop rolls down them, singing a note on every arm, and drips onto a thirsty flower. The lowest arm decides where it lands.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Rain drips beside a tall cactus. Grow its arms so the water runs along them and drips onto thirsty flowers; each arm plays a note as a drop rolls over it.</p>
+            <p><b>Goal:</b> Each watered flower scores 100, with a multiplier up to x5 for flowers in a row, and notes add a few points. 3 wilted flowers end the run.</p>
+            <p><b>Computer:</b> Click beside a bud to grow that arm · or 1-5 for the left buds and 6-0 for the right · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap beside a bud, level with it, to grow that arm (sideways screens show GROW buttons)</p>
+            <p><b>Tip:</b> A drop drips off the tip of the lowest grown arm it touches. Arms dry up after about 11 seconds.</p>
+          </details>
           <div class="stats" id="stats-cc"></div>
           <div class="xp"><i id="xp-cc" style="width:0"></i></div>
           <div class="buttons">
@@ -767,6 +911,13 @@
           <div class="genre">Draw-a-lane traffic</div>
           <h3>Stampede Valet</h3>
           <p class="tag">Rush hour at the dungeon. Drag chalk lanes to walk each monster to the door of its colour. Close calls build your multiplier; three crashes close the yard.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Monsters pour into a dungeon courtyard and each must leave by the door of its own colour. Draw chalk paths for them and keep them from bumping into each other.</p>
+            <p><b>Goal:</b> Each monster out scores 100 times your multiplier, and every 3 near misses add 1 (up to x5). 3 crashes end the shift.</p>
+            <p><b>Computer:</b> Click a monster and drag a chalk line to its door · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag from a monster to its matching door</p>
+            <p><b>Tip:</b> Later, two doors swap colours every 40 seconds; they glow just before they change.</p>
+          </details>
           <div class="stats" id="stats-sv"></div>
           <div class="xp"><i id="xp-sv" style="width:0"></i></div>
           <div class="buttons">
@@ -782,6 +933,13 @@
           <div class="genre">Rainy-day racer</div>
           <h3>Puddle Jockey</h3>
           <p class="tag">Race a leaf boat down a flooded gutter. Dodge cans, steer clear of hungry storm drains, and be on the road side when a car hits a puddle to surf the splash.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Steer a tiny leaf boat down a rainy gutter: grab bottle caps, dodge cans and storm drains, and ride the splash waves cars kick up from puddles.</p>
+            <p><b>Goal:</b> 1 point per metre, 10 per bottle cap, and extra while riding a wave. A can or drain costs one of 3 leaves; the water speeds up as you go.</p>
+            <p><b>Computer:</b> Arrow keys or WASD to steer · or hold the mouse and the boat steers toward it · Esc or P to pause</p>
+            <p><b>Phone:</b> Hold anywhere and the boat steers toward your finger</p>
+            <p><b>Tip:</b> Drains pull you in, so steer wide. When a car hits a puddle, move to the road side to catch the wave.</p>
+          </details>
           <div class="stats" id="stats-pj"></div>
           <div class="xp"><i id="xp-pj" style="width:0"></i></div>
           <div class="buttons">
@@ -797,6 +955,13 @@
           <div class="genre">Gravity-flip pouring</div>
           <h3>Last Call for Gravity</h3>
           <p class="tag">The diner's gravity flips at the push of a button. Pour coffee into the floor cups, then flip the room so it falls up into the ones hanging from the ceiling. Stop at the line.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Pour coffee from a pot sliding along a rail in a late-night diner. Some cups sit on the floor and some hang from the ceiling, so flip gravity to fill the ceiling ones.</p>
+            <p><b>Goal:</b> Fill each cup to its line before the ticket runs out: 100 times a streak multiplier (up to x4), plus 50 for a nearly full cup. 3 expired tickets or a full mess meter closes the diner.</p>
+            <p><b>Computer:</b> Move the mouse to slide the pot, hold the button to pour · or Left/Right to move, hold Down or Enter to pour · Space to flip gravity · Esc or P to pause</p>
+            <p><b>Phone:</b> Hold to pour and drag to slide the pot · tap FLIP to turn gravity upside down</p>
+            <p><b>Tip:</b> Drops in the air still land after you stop, so stop a little before the line.</p>
+          </details>
           <div class="stats" id="stats-lc"></div>
           <div class="xp"><i id="xp-lc" style="width:0"></i></div>
           <div class="buttons">
@@ -812,6 +977,13 @@
           <div class="genre">Storm-night juggling</div>
           <h3>Bellhop Blackout</h3>
           <p class="tag">Guests keep leaving their lights on. Send the bellhop up to switch off empty rooms before each lightning strike, or the old hotel's wiring gives out.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A storm hits an old hotel and guests leave their lights on. Pick empty rooms with lights on and the bellhop rides the lift up to switch them off.</p>
+            <p><b>Goal:</b> Each room switched off scores 10, with a multiplier up to x5. When lightning strikes, the LOAD meter must be under the line or there's a blackout; 3 blackouts end the shift.</p>
+            <p><b>Computer:</b> Click a lit window with nobody inside (up to 4 can wait in line; click again to cancel) · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a lit, empty window · tap again to cancel it</p>
+            <p><b>Tip:</b> Rooms with a guest must stay lit. Spare rooms under the line at a strike add bonus points.</p>
+          </details>
           <div class="stats" id="stats-bb"></div>
           <div class="xp"><i id="xp-bb" style="width:0"></i></div>
           <div class="buttons">
@@ -827,6 +999,13 @@
           <div class="genre">Puzzle against the clock</div>
           <h3>Mirror Pair</h3>
           <p class="tag">One swipe moves two twins, the second one mirrored. Use the walls to line them up and bring both home at the same moment, before the clock runs out.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Two twins on two small boards, one on each side of a mirror. Every move moves both at once, but the second goes the mirrored way.</p>
+            <p><b>Goal:</b> Get both twins onto their rings at once to solve a puzzle and add time to the clock, with extra for the fewest moves. The run ends when the clock (60 seconds to start) runs out.</p>
+            <p><b>Computer:</b> Arrow keys or WASD to move · Z or Backspace to undo · R to restart · Skip costs 10 seconds · Esc or P to pause</p>
+            <p><b>Phone:</b> Swipe to move both twins · Undo, Reset and Skip buttons</p>
+            <p><b>Tip:</b> When a wall blocks one twin the other still moves: use walls to line them up.</p>
+          </details>
           <div class="stats" id="stats-mp"></div>
           <div class="xp"><i id="xp-mp" style="width:0"></i></div>
           <div class="buttons">
@@ -842,6 +1021,13 @@
           <div class="genre">Herding &amp; calm</div>
           <h3>Firefly Shepherd</h3>
           <p class="tag">Drift your glow over a dark meadow. Fireflies follow a calm light, so lead them gently into the lanterns before dawn, past hungry frogs and swooping bats.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>You're a small glow over a field at night. Drift slowly near loose fireflies so they follow you, then lead them into the rings around dark lanterns until each one lights.</p>
+            <p><b>Goal:</b> Each lantern lit scores, and clearing a night adds a bonus for time left and no fireflies lost. The run ends when dawn breaks with lanterns still dark.</p>
+            <p><b>Computer:</b> Move the mouse to steer, or arrows/WASD (hold Shift to hurry) · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag anywhere to move your glow (it follows your finger's movement, so your thumb never covers it)</p>
+            <p><b>Tip:</b> Rush and the fireflies lose you. A lit lantern puts nearby frogs to sleep.</p>
+          </details>
           <div class="stats" id="stats-fy"></div>
           <div class="xp"><i id="xp-fy" style="width:0"></i></div>
           <div class="buttons">
@@ -857,6 +1043,13 @@
           <div class="genre">Tower defence</div>
           <h3>Hourglass Keep</h3>
           <p class="tag">Golems slide down the sand toward your keep at the neck. Build towers on the glass, then FLIP the hourglass: the attackers fall away and their gold pours in.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Tower defence inside a giant hourglass: sand monsters slide toward your little castle in the narrow middle, and you build and upgrade Bolt, Frost and Mortar towers on the glass.</p>
+            <p><b>Goal:</b> Score for every monster beaten and wave survived. The game ends when the castle's 20 health runs out.</p>
+            <p><b>Computer:</b> Click an empty spot to build, or a tower to upgrade or sell it · Space or F to flip · N to call the next wave early · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a glowing spot to build, or a tower to upgrade or sell · tap FLIP · tap the next-wave button</p>
+            <p><b>Tip:</b> Gold only reaches your purse after a flip. Flipped monsters come back faster, so build on both halves.</p>
+          </details>
           <div class="stats" id="stats-hk"></div>
           <div class="xp"><i id="xp-hk" style="width:0"></i></div>
           <div class="buttons">
@@ -872,6 +1065,13 @@
           <div class="genre">Timing &amp; physics</div>
           <h3>Rivet &amp; Rust</h3>
           <p class="tag">A scrap sculpture hangs over the road. Knock out its bolts so the pieces swing, drop, and land in the trucks rolling past.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Work a scrap-yard crane: metal sculptures hang over the road, and you take them apart bolt by bolt so each piece drops into a passing truck.</p>
+            <p><b>Goal:</b> Every piece that lands in a truck scores, and streaks raise a multiplier. A piece on the road or a truck that leaves empty is a strike; 3 strikes end the shift.</p>
+            <p><b>Computer:</b> Click a bolt to knock it out (rusty bolts need two clicks) · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap a bolt to knock it out (rusty ones need two taps)</p>
+            <p><b>Tip:</b> A piece on its last bolt swings: wait until a truck is under the dotted line.</p>
+          </details>
           <div class="stats" id="stats-rr"></div>
           <div class="xp"><i id="xp-rr" style="width:0"></i></div>
           <div class="buttons">
@@ -887,6 +1087,13 @@
           <div class="genre">Swing &amp; toast</div>
           <h3>Tether &amp; Toast</h3>
           <p class="tag">A marshmallow on a string. Hold it over the campfire until it's golden, dodge the flare-ups, and swing hard if it catches fire.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Toast marshmallows for a hungry camper. The marshmallow swings on a string from your stick; hold it in the heat until it's just right, then lift it up to serve.</p>
+            <p><b>Goal:</b> Golden marshmallows score most and build a perfect streak, and fast serves earn a tip. A burnt one or a camper who gives up is a strike; 3 strikes put the fire out.</p>
+            <p><b>Computer:</b> Arrow keys or WASD to move the stick (or click and drag) · raise it past the top line to serve · Esc or P to pause</p>
+            <p><b>Phone:</b> Drag to move the stick · raise it past the top line to serve</p>
+            <p><b>Tip:</b> On fire? Swing or shake hard to blow it out. A shimmer over the fire warns of a flare-up.</p>
+          </details>
           <div class="stats" id="stats-tt"></div>
           <div class="xp"><i id="xp-tt" style="width:0"></i></div>
           <div class="buttons">
@@ -902,6 +1109,13 @@
           <div class="genre">Haunted route puzzle</div>
           <h3>One-Way Ghost</h3>
           <p class="tag">Drift room to room and blow out every candle before dawn. Each thin wall lets a ghost through once, then seals forever.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A route puzzle in a haunted house: float one room at a time, put out every candle, then take the stairs down. Dashed walls let you pass once, then seal behind you.</p>
+            <p><b>Goal:</b> Candles and cleared floors score, with extra for a quick clear. Each floor adds time to the night; the run ends at sunrise.</p>
+            <p><b>Computer:</b> Arrow keys or WASD to move a room (or click beside the ghost) · R to restart the floor (costs 5 seconds) · Esc or P to pause</p>
+            <p><b>Phone:</b> Swipe, or tap beside the ghost · RETRY restarts the floor (costs 5 seconds)</p>
+            <p><b>Tip:</b> Plan the whole path before moving: every floor has a route that works.</p>
+          </details>
           <div class="stats" id="stats-ow"></div>
           <div class="xp"><i id="xp-ow" style="width:0"></i></div>
           <div class="buttons">
@@ -917,6 +1131,13 @@
           <div class="genre">Arcade racer</div>
           <h3>Ghost Lap</h3>
           <p class="tag">Loop the track. Every lap you finish comes back as a solid wall, so the next lap has to go round it.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A racing game where your own driving gets in the way: your dot never stops, and the line you drove last lap becomes a wall. From lap 6, your last two laps both stay.</p>
+            <p><b>Goal:</b> Each lap is worth more than the last, plus points for green sparks and close calls. Hitting the edge, a post or a wall ends the run, and so does any lap over 40 seconds.</p>
+            <p><b>Computer:</b> Left/Right or A/D to steer, or hold the mouse to steer toward the cursor · Esc or P to pause</p>
+            <p><b>Phone:</b> Hold and drag: your dot steers toward your finger</p>
+            <p><b>Tip:</b> There are no walls near the chequered gate: use that gap to cross last lap's line.</p>
+          </details>
           <div class="stats" id="stats-gl"></div>
           <div class="xp"><i id="xp-gl" style="width:0"></i></div>
           <div class="buttons">
@@ -932,6 +1153,13 @@
           <div class="genre">Two-button frenzy</div>
           <h3>Stampede Desk</h3>
           <p class="tag">Paperwork pours down the desk. Stamp each form into the left or right tray, let the scrap fall, and don't make the boss angry.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A fast sorting game at an office desk: pages slide into the stamp zone, you stamp each form toward the tray its arrow points to, and let junk drop into the shredder.</p>
+            <p><b>Goal:</b> Correct stamps score with a growing streak multiplier, plus extra for gold, urgent and two-stamp pages. Mistakes and missed forms drain the boss's patience; when it's empty you're fired.</p>
+            <p><b>Computer:</b> Left, A or F to stamp left · Right, D or J to stamp right (or click that side) · Esc or P to pause</p>
+            <p><b>Phone:</b> Tap the left or right STAMP button (or that half of the screen)</p>
+            <p><b>Tip:</b> Every 25 pages in a row earns a 5-second coffee break that slows everything down.</p>
+          </details>
           <div class="stats" id="stats-sd"></div>
           <div class="xp"><i id="xp-sd" style="width:0"></i></div>
           <div class="buttons">
@@ -948,6 +1176,13 @@
           <div class="genre">Comedy stealth</div>
           <h3>Curfew Buck</h3>
           <p class="tag">Bowhunt the deer eating the subdivision's hostas, sell the meat, save Grandpa's woods. Don't let your ex see you.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A top-down sneaking comedy at night in a suburb: hunt deer with a bow, drag them to your shed, pack the meat into coolers and sell it at a shady van while the neighbours watch.</p>
+            <p><b>Goal:</b> Each night, fill your deer quota and the buyer's order, then end the night at your shed before sunrise. Caught or short, and the night fails. Over the season you're saving $1,500 to save the woods.</p>
+            <p><b>Computer:</b> WASD or arrows to move · mouse to aim · hold left click or Space to draw, let go to shoot · Shift or C to sneak · X to sprint · E to use · right-click or F to throw a pinecone · G for a grunt call · Q to end the night · Tab for the map · P or Esc to pause</p>
+            <p><b>Phone:</b> Left thumb: drag to move (a light push sneaks) · right thumb: touch to aim, hold to draw, lift to shoot · buttons for use, pinecone, call, leave, map and pause</p>
+            <p><b>Tip:</b> Only a full draw is deadly. A thrown pinecone draws watchers away without raising suspicion.</p>
+          </details>
           <p class="cnote">Content: cartoon bow hunting and mild crude humour.</p>
           <div class="stats" id="stats-cb"></div>
           <div class="buttons"><a class="btn main" href="curfew-buck/">PLAY</a></div>
@@ -961,6 +1196,13 @@
           <div class="genre">Cozy 3D</div>
           <h3>Peel the Planet</h3>
           <p class="tag">Peel tiny planets layer by layer from a cozy reclamation ship. Sell what comes off, upgrade your blade, and find out what the company buried inside them.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A calm 3D game aboard a salvage ship: walk the ship, step up to a station and scrape a tiny world strip by strip while the huge planet outside loses the same strips.</p>
+            <p><b>Goal:</b> No timer and no way to fail. Peel each world until it's reclaimed, haul, refine and sell what comes off, and buy upgrades to reach harder worlds and the secret inside them.</p>
+            <p><b>Computer:</b> WASD to walk, mouse to look, E to use · at the station: hold left mouse and drag to peel, right mouse for the world's special move, T to keep the blade down, G to direct drones · Tab for the ship's log · Esc to pause</p>
+            <p><b>Phone:</b> Left stick to move, right stick to look and aim · SCRAPE, PRY, BLADE, USE and DRONE buttons · BACK and PAUSE at the top</p>
+            <p><b>Tip:</b> Every kind of world peels differently: scrap plates need prying, frozen worlds shatter, some grow back.</p>
+          </details>
           <div class="stats" id="stats-pp"></div>
           <div class="buttons"><a class="btn main" href="games/peel-the-planet/">PLAY</a></div>
         </div>
@@ -973,6 +1215,13 @@
           <div class="genre">Psychological horror</div>
           <h3>TUESDAY</h3>
           <p class="tag">It is your first week at Heldwell, and your first week is your last. Finish your tasks, keep your head down, and don't get caught.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A side-view stealth horror game in a creepy office during a five-day training week. Do the day's tasks and small puzzles while a man stalks the halls, listening for you.</p>
+            <p><b>Goal:</b> Finish every required task and clock out at your desk before 5:00 PM. Get caught or run out of time and the day starts over. Friday ends in one of three endings.</p>
+            <p><b>Computer:</b> A/D or Left/Right to walk · Shift to run · Ctrl to crouch (hold while hiding to hold your breath) · E to interact · Tab for items · 1-4 quick items · M for the map · J for the journal · Esc to pause</p>
+            <p><b>Phone:</b> On-screen pad: arrows · RUN and DUCK (tap to switch) · E to interact · OK · Esc, Items, Map and Notes buttons</p>
+            <p><b>Tip:</b> He can hear your footsteps: crouch to move quietly, and hold your breath when he checks your hiding spot.</p>
+          </details>
           <p class="cnote">Content: psychological horror, jump scares and dark themes. For teens and up.</p>
           <div class="stats" id="stats-tue"></div>
           <div class="buttons"><a class="btn main" href="tuesday-game/">PLAY</a></div>
@@ -986,6 +1235,13 @@
           <div class="genre">Pixel-art roguelike</div>
           <h3>Infinity</h3>
           <p class="tag">A hardcore climb up a tower that swallowed dying worlds. Light the seals on each floor, read the boss's warnings, take the Stair up. Die and the save is gone.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A pixel-art action roguelike demo covering the first three floors of a huge tower: explore, fight monsters, and get by on bread, potions and torches.</p>
+            <p><b>Goal:</b> Light 3 seals on a floor to open the boss room, beat the guardian, then take the stairs up. If your climber dies, the save is lost.</p>
+            <p><b>Computer:</b> WASD or arrows to move · mouse to aim · left click, J or Space to attack · right click or Shift to roll · K or middle click for a heavy attack · E to use · Ctrl or C to walk quietly · 1-0 for items · Esc to pause (every key can be changed)</p>
+            <p><b>Phone:</b> Drag on the left side to move · ATK, ROLL and USE buttons on the right · item buttons bottom left · MENU to pause</p>
+            <p><b>Tip:</b> Roll through the red warning marks before a boss's attack lands.</p>
+          </details>
           <div class="stats" id="stats-inf"></div>
           <div class="buttons"><a class="btn main" href="infinity-demo/">PLAY</a></div>
         </div>
@@ -998,6 +1254,13 @@
           <div class="genre">Arcade</div>
           <h3>Swap Runner</h3>
           <p class="tag">You have no weapon. Tap two moving things and they swap their motion: fling enemies into walls and each other.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>An arena action game with no weapon: pick any two moving things (enemies, bullets or yourself) and they trade speed and direction. Time slows while you aim.</p>
+            <p><b>Goal:</b> Enemies break when they hit a wall fast, crash into each other, get shot, or get rammed at speed. Quick chains build a combo, you pick an upgrade after each wave, and the run ends when you lose all 3 lives.</p>
+            <p><b>Computer:</b> WASD or arrow keys to move · left-click one thing, then another, to swap them · right-click or Esc to cancel · P to pause</p>
+            <p><b>Phone:</b> Drag on empty space to move (a stick appears) · tap one thing, then another, to swap them</p>
+            <p><b>Tip:</b> Swaps use charges that refill. Steal a fast bullet's speed for yourself and ram enemies.</p>
+          </details>
           <div class="stats" id="stats-sr"></div>
           <div class="xp"><i id="xp-sr" style="width:0"></i></div>
           <div class="buttons">
@@ -1014,6 +1277,13 @@
           <div class="genre">One-thumb puzzle</div>
           <h3>Riffle Press</h3>
           <p class="tag">Two belts, one track: choose which belt goes next, merge, beat and chain. Don't jam.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>A turn-based puzzle where two conveyor belts feed one track: each turn, choose which belt sends its water, fire or leaf tile onto the track, where it reacts with its neighbour.</p>
+            <p><b>Goal:</b> Same type and number merge into a bigger tile; water beats fire, fire beats leaf, leaf beats water. Chain reactions multiply points. The game ends when more than 10 tiles are on the track.</p>
+            <p><b>Computer:</b> Left or A sends the left belt · Right or D sends the right belt (or click that side) · Space, Down or S uses a PRESS</p>
+            <p><b>Phone:</b> Tap the left or right side of the lower screen to send that belt · tap PRESS to crush the last tile</p>
+            <p><b>Tip:</b> Two stones side by side crumble. You earn a PRESS every 800 points (hold up to 3).</p>
+          </details>
           <div class="stats" id="stats-rp"></div>
           <div class="xp"><i id="xp-rp" style="width:0"></i></div>
           <div class="buttons">
