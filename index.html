@@ -97,8 +97,7 @@
     .card { --c: var(--acc); position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
             display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s; }
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
-    .card[hidden] { display: none; }
-    .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
+        .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
     .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); } .card.ph { --c: var(--ph); } .card.dg { --c: var(--dg); } .card.cw { --c: var(--cw); } .card.rf { --c: var(--rf); } .card.hm { --c: var(--hm); } .card.cs { --c: var(--cs); } .card.mm { --c: var(--mm); } .card.sl { --c: var(--sl); } .card.nb { --c: var(--nb); } .card.wc { --c: var(--wc); } .card.fh { --c: var(--fh); } .card.pd { --c: var(--pd); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
@@ -262,8 +261,7 @@
     .chip .n { margin-left: 6px; font-size: 12px; opacity: .7; }
     .shown { margin: 0 0 14px; color: var(--dim); font-size: 14px; font-weight: 700; }
     .empty { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 22px; border-radius: 18px; border: 1px dashed var(--line); color: var(--dim); }
-    .empty[hidden] { display: none; }
-    .empty b { color: var(--text); }
+        .empty b { color: var(--text); }
     .ghead { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
     .ghead:first-child { margin-top: 0; }
     .ghead h3 { margin: 0; font-size: 22px; font-weight: 900; }
@@ -1526,8 +1524,8 @@
 </footer>
 
 <script>
-document.getElementById("privacyLink").addEventListener("click", () => { document.getElementById("privacy").open = true; });
 "use strict";
+document.getElementById("privacyLink").addEventListener("click", () => { document.getElementById("privacy").open = true; });
 // ---------- progress from this browser (same site, so the games' saved data is visible here) ----------
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const day = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
@@ -1543,7 +1541,7 @@ function profile(prefix) {
   try { raw = JSON.parse(get(prefix + ".profile") || "null"); } catch { return null; }
   if (!raw || typeof raw !== "object") return null;
   return {
-    level: Math.max(1, int(raw.level)), xp: int(raw.xp), runs: int(raw.runs), streak: int(raw.streak),
+    level: Math.min(999, Math.max(1, int(raw.level))), xp: Math.min(1e7, int(raw.xp)), runs: int(raw.runs),   // capped like the games' own loader streak: int(raw.streak),
     lastDay: isDay(raw.lastDay) ? raw.lastDay : null, day: isDay(raw.day) ? raw.day : null,
     missionsDone: Array.isArray(raw.daily) ? raw.daily.filter((m) => m && m.done === true).length : 0,
     freeze: Math.min(2, int(raw.freeze)),
@@ -1560,9 +1558,12 @@ function pill(text, cls) {
 const CALM = get("ocs.calm") === "1";
 const S = {};   // what this browser knows about each game: played, level, today's daily, streak
 const DAILY_PREFIXES = [];   // every game's daily key prefix, for the studio pass
+// Seven Locks' daily is one attempt: a lost lock scores 0 but is still done (all 7 tries used)
+const lockDone = (key) => { try { const d = JSON.parse(get(`locks.day.${key}`) || "null"); return !!(d && Array.isArray(d.guesses) && d.guesses.length >= 7); } catch { return false; } };
+const dailyDone = (pre, key) => int(get(`${pre}.${key}`)) > 0 || (pre === "locks.daily" && lockDone(key));
 const setPills = (id, pills) => document.getElementById("stats-" + id).replaceChildren(...pills);
 
-function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
+function fill(id, prefix, bestKey, dailyPrefix) {
   const p = profile(prefix), best = int(get(bestKey)), daily = int(get(`${dailyPrefix}.${day}`));
   const pills = [];
   DAILY_PREFIXES.push(dailyPrefix);
@@ -1571,8 +1572,8 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   const live = !!(p && p.streak && (g === 0 || g === 1 || (g === 2 && p.freeze > 0)));
   const risk = live && g > 0 && !CALM;
   S[id] = { played: !!(p && p.runs), level: p ? p.level : 0, runs: p ? p.runs : 0, last: (p && p.lastDay) || "",
-            done: daily > 0, risk, streak: live && !CALM ? p.streak : 0, ach: p ? p.ach : 0 };
-  if (daily) pills.push(pill(`Daily done ✓ ${daily.toLocaleString()}`, "done"));
+            done: dailyDone(dailyPrefix, day), risk, streak: live && !CALM ? p.streak : 0, ach: p ? p.ach : 0 };
+  if (daily || S[id].done) pills.push(pill(daily ? `Daily done ✓ ${daily.toLocaleString()}` : "Daily done ✓", "done"));
   if (p && p.runs) {
     pills.push(pill(`Level ${p.level}`));
     if (best) pills.push(pill(`Best ${best.toLocaleString()}`));
@@ -1585,49 +1586,49 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   }
   setPills(id, pills);
   // the daily strip at the top
-  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : (risk ? `🔥 ${p.streak}-day streak` : "Not played yet today");
+  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : S[id].done ? "Done ✓" : (risk ? `🔥 ${p.streak}-day streak` : "Not played yet today");
 }
-fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
-fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
-fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily", "Today's track is");
-fill("sd", "stampede", "stampede.best", "stampede.daily", "Today's shift is");
-fill("ow", "oneway", "oneway.best", "oneway.daily", "Today's house is");
-fill("tt", "toast", "toast.best", "toast.daily", "Today's campfire is");
-fill("pd", "derby", "derby.best", "derby.daily", "Today's derby is");
-fill("fh", "fluff", "fluff.best", "fluff.daily", "Today's rush is");
-fill("wc", "clerk", "clerk.best", "clerk.daily", "Today's week is");
-fill("nb", "bus214", "bus214.best", "bus214.daily", "Today's route is");
-fill("sl", "locks", "locks.best", "locks.daily", "Today's lock is");
-fill("mm", "moth", "moth.best", "moth.daily", "Today's motel is");
-fill("cs", "ceiling", "ceiling.best", "ceiling.daily", "Today's shift is");
-fill("hm", "hexme", "hexme.best", "hexme.daily", "Today's tournament is");
+fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily");
+fill("rp", "riffle", "riffle.best", "riffle.daily");
+fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily");
+fill("sd", "stampede", "stampede.best", "stampede.daily");
+fill("ow", "oneway", "oneway.best", "oneway.daily");
+fill("tt", "toast", "toast.best", "toast.daily");
+fill("pd", "derby", "derby.best", "derby.daily");
+fill("fh", "fluff", "fluff.best", "fluff.daily");
+fill("wc", "clerk", "clerk.best", "clerk.daily");
+fill("nb", "bus214", "bus214.best", "bus214.daily");
+fill("sl", "locks", "locks.best", "locks.daily");
+fill("mm", "moth", "moth.best", "moth.daily");
+fill("cs", "ceiling", "ceiling.best", "ceiling.daily");
+fill("hm", "hexme", "hexme.best", "hexme.daily");
 
-fill("rf", "reef", "reef.best", "reef.daily", "Today's reef is");
-fill("cw", "choir", "choir.best", "choir.daily", "Today's concert is");
-fill("dg", "goblin", "goblin.best", "goblin.daily", "Today's street is");
-fill("ph", "hem", "hem.best", "hem.daily", "Today's sky is");
-fill("pa", "parade", "parade.best", "parade.daily", "Today's parade is");
-fill("sf", "ferry", "ferry.best", "ferry.daily", "Today's sea is");
-fill("lf", "lostfound", "lostfound.best", "lostfound.daily", "Today's shift is");
-fill("fl", "foldlight", "foldlight.best", "foldlight.daily", "Today's sheets are");
-fill("bt", "thunder", "thunder.best", "thunder.daily", "Today's canyons are");
-fill("lt", "lasttrain", "lasttrain.best", "lasttrain.daily", "Today's line is");
-fill("rj", "returnjob", "returnjob.best", "returnjob.daily", "Today's job is");
-fill("es", "echo", "echo.best", "echo.daily", "Today's cave is");
-fill("pz", "parcel", "parcel.best", "parcel.daily", "Today's post is");
-fill("bi", "bagit", "bagit.best", "bagit.daily", "Today's till is");
-fill("hx", "hexsmith", "hexsmith.best", "hexsmith.daily", "Today's forge is");
-fill("ck", "curse", "curse.best", "curse.daily", "Today's shift is");
-fill("bz", "bonsai", "bonsai.best", "bonsai.daily", "Today's trim is");
-fill("cc", "cactus", "cactus.best", "cactus.daily", "Today's rain is");
-fill("sv", "valet", "valet.best", "valet.daily", "Today's rush is");
-fill("pj", "puddle", "puddle.best", "puddle.daily", "Today's race is");
-fill("lc", "lastcall", "lastcall.best", "lastcall.daily", "Today's shift is");
-fill("bb", "bellhop", "bellhop.best", "bellhop.daily", "Today's storm is");
-fill("mp", "mirror", "mirror.best", "mirror.daily", "Today's mirror is");
-fill("fy", "firefly", "firefly.best", "firefly.daily", "Today's night is");
-fill("hk", "hourglass", "hourglass.best", "hourglass.daily", "Today's keep is");
-fill("rr", "rivet", "rivet.best", "rivet.daily", "Today's yard is");
+fill("rf", "reef", "reef.best", "reef.daily");
+fill("cw", "choir", "choir.best", "choir.daily");
+fill("dg", "goblin", "goblin.best", "goblin.daily");
+fill("ph", "hem", "hem.best", "hem.daily");
+fill("pa", "parade", "parade.best", "parade.daily");
+fill("sf", "ferry", "ferry.best", "ferry.daily");
+fill("lf", "lostfound", "lostfound.best", "lostfound.daily");
+fill("fl", "foldlight", "foldlight.best", "foldlight.daily");
+fill("bt", "thunder", "thunder.best", "thunder.daily");
+fill("lt", "lasttrain", "lasttrain.best", "lasttrain.daily");
+fill("rj", "returnjob", "returnjob.best", "returnjob.daily");
+fill("es", "echo", "echo.best", "echo.daily");
+fill("pz", "parcel", "parcel.best", "parcel.daily");
+fill("bi", "bagit", "bagit.best", "bagit.daily");
+fill("hx", "hexsmith", "hexsmith.best", "hexsmith.daily");
+fill("ck", "curse", "curse.best", "curse.daily");
+fill("bz", "bonsai", "bonsai.best", "bonsai.daily");
+fill("cc", "cactus", "cactus.best", "cactus.daily");
+fill("sv", "valet", "valet.best", "valet.daily");
+fill("pj", "puddle", "puddle.best", "puddle.daily");
+fill("lc", "lastcall", "lastcall.best", "lastcall.daily");
+fill("bb", "bellhop", "bellhop.best", "bellhop.daily");
+fill("mp", "mirror", "mirror.best", "mirror.daily");
+fill("fy", "firefly", "firefly.best", "firefly.daily");
+fill("hk", "hourglass", "hourglass.best", "hourglass.daily");
+fill("rr", "rivet", "rivet.best", "rivet.daily");
 
 // Curfew Buck keeps its own save: hs_save = { night, campaign } and hs_best = best season score.
 (function () {
@@ -1726,7 +1727,7 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
   const studioLevel = played.reduce((n, k) => n + (S[k].level || 0), 0);
   const ach = ids.reduce((n, k) => n + (S[k].ach || 0), 0);
   const dk = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const dailiesOn = (key) => DAILY_PREFIXES.reduce((n, pre) => n + (int(get(`${pre}.${key}`)) > 0 ? 1 : 0), 0);
+  const dailiesOn = (key) => DAILY_PREFIXES.reduce((n, pre) => n + (dailyDone(pre, key) ? 1 : 0), 0);
   const now = new Date(), back = (i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
   // studio streak: days in a row with at least one daily finished (today counts once you play it)
   let streak = 0;
@@ -1857,7 +1858,7 @@ chips.forEach((c) => {
 q.addEventListener("input", () => { query = q.value.trim().toLowerCase().slice(0, 40); render(); });
 q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; query = ""; render(); q.blur(); } });
 addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || document.getElementById("puzzles").open) return;   // not behind the open Puzzle Room
   const t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   e.preventDefault(); document.getElementById("games").scrollIntoView({ behavior: calmScroll() }); q.focus({ preventScroll: true });
 });
@@ -1876,7 +1877,7 @@ function setView(v, keep) {
 }
 viewBtns.forEach((b) => b.addEventListener("click", () => setView(b.dataset.v, true)));
 setView(prefs.view || (innerWidth < 560 || innerHeight < 500 ? "compact" : "cards"), false);
-document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.go)));
+document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", () => { q.value = ""; query = ""; setFilter(a.dataset.go); }));   // a footer category clears the search (it could land on "No games match")
 render();
 
 // ---------- the puzzle room: every puzzle game in one place, best first (owner's list item 8) ----------
@@ -1952,11 +1953,12 @@ const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)")
   let stars = [], w = 0, h = 0;
   function size() {
     const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    if (r.width === w && Math.abs(r.height - h) < 80 && stars.length) return;   // phones fire resize as the address bar slides: keep the same sky
     w = r.width; h = r.height; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
     stars = Array.from({ length: Math.round(w * h / 2600) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .2, p: Math.random() * 6.3, s: .3 + Math.random() }));
   }
-  size(); addEventListener("resize", size);
   let seen = true, running = false;
+  size(); addEventListener("resize", () => { size(); if (!running) f(performance.now()); });   // reduced motion draws once: redraw after a resize clears it
   function f(t) {
     x.clearRect(0, 0, w, h);
     for (const s of stars) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s)); x.fillStyle = "#fff"; x.fillRect(s.x, s.y, s.r, s.r); }
