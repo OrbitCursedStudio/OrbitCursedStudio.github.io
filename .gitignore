@@ -9,6 +9,10 @@
 !/favicon-32.png
 !/apple-touch-icon.png
 !/og.png
+# the puzzle room's short address (forwards to /#puzzles)
+!/puzzles/
+/puzzles/*
+!/puzzles/index.html
 # finished games that live inside the site (protected builds only)
 !/games/
 /games/*
