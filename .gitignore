@@ -13,6 +13,10 @@
 !/puzzles/
 /puzzles/*
 !/puzzles/index.html
+# rendered card pictures (made by a private Blender script; WebP only)
+!/art/
+/art/*
+!/art/*.webp
 # finished games that live inside the site (protected builds only)
 !/games/
 /games/*

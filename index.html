@@ -570,7 +570,7 @@
       </article>
 
       <article class="card nb" data-cat="puzzle" data-tags="phone quick">
-        <canvas class="art" id="art-nb" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-nb" src="art/nb.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Eerie rule-following puzzle</div>
@@ -593,7 +593,7 @@
       </article>
 
       <article class="card sl" data-cat="puzzle" data-tags="phone quick">
-        <canvas class="art" id="art-sl" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-sl" src="art/sl.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Daily code-breaking puzzle</div>
@@ -616,7 +616,7 @@
       </article>
 
       <article class="card mm" data-cat="puzzle" data-tags="phone quick">
-        <canvas class="art" id="art-mm" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-mm" src="art/mm.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Cozy motel puzzle</div>
@@ -639,7 +639,7 @@
       </article>
 
       <article class="card cs" data-cat="puzzle" data-tags="phone">
-        <canvas class="art" id="art-cs" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-cs" src="art/cs.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Upside-down bartending</div>
@@ -662,7 +662,7 @@
       </article>
 
       <article class="card hm" data-cat="party" data-tags="phone">
-        <canvas class="art" id="art-hm" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-hm" src="art/hm.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">NEW</span>
         <div class="body">
           <div class="genre">Party tournament</div>
@@ -753,7 +753,7 @@
       </article>
 
       <article class="card ph" data-cat="action" data-tags="phone quick">
-        <canvas class="art" id="art-ph" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-ph" src="art/ph.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <div class="body">
           <div class="genre">Swipe action</div>
           <h3>Panic Hem</h3>
@@ -775,7 +775,7 @@
       </article>
 
       <article class="card pa" data-cat="action" data-tags="phone quick">
-        <canvas class="art" id="art-pa" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-pa" src="art/pa.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <div class="body">
           <div class="genre">Rhythm steering</div>
           <h3>Tiny Parade</h3>
@@ -973,7 +973,7 @@
       </article>
 
       <article class="card bi" data-cat="puzzle" data-tags="phone quick">
-        <canvas class="art" id="art-bi" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-bi" src="art/bi.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <div class="body">
           <div class="genre">Packing puzzle</div>
           <h3>Sack Stack</h3>
@@ -1215,7 +1215,7 @@
       </article>
 
       <article class="card hk" data-cat="puzzle" data-tags="phone">
-        <canvas class="art" id="art-hk" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-hk" src="art/hk.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <div class="body">
           <div class="genre">Tower defence</div>
           <h3>Hourglass Keep</h3>
@@ -1281,7 +1281,7 @@
       </article>
 
       <article class="card ow" data-cat="puzzle" data-tags="phone quick">
-        <canvas class="art" id="art-ow" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-ow" src="art/ow.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
                 <div class="body">
           <div class="genre">Haunted route puzzle</div>
           <h3>One-Way Ghost</h3>
@@ -1303,7 +1303,7 @@
       </article>
 
       <article class="card gl" data-cat="action" data-tags="phone quick">
-        <canvas class="art" id="art-gl" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-gl" src="art/gl.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
                 <div class="body">
           <div class="genre">Arcade racer</div>
           <h3>Ghost Lap</h3>
@@ -1425,7 +1425,7 @@
       </article>
 
       <article class="card sr" data-cat="action" data-tags="phone quick">
-        <canvas class="art" id="art-sr" width="640" height="200" aria-hidden="true"></canvas>
+        <img class="art" id="art-sr" src="art/sr.webp" width="1280" height="400" loading="lazy" decoding="async" alt="">
         <span class="ribbon">ARCADE</span>
         <div class="body">
           <div class="genre">Arcade</div>
@@ -1981,21 +1981,6 @@ function runWhenVisible(canvas, step) {
   new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !on) { on = true; last = 0; requestAnimationFrame(loop); } else if (!v) on = false; }).observe(canvas);
 }
 
-(function () { // Swap Runner: glowing bodies bouncing, now and then two swap their motion
-  const bodies = Array.from({ length: 10 }, (_, i) => ({ x: Math.random() * W, y: 20 + Math.random() * 160, vx: (Math.random() - .5) * 170, vy: (Math.random() - .5) * 170, t: i % 3 }));
-  let link = 0, la = null, lb = null;
-  runWhenVisible(document.getElementById("art-sr"), (x, t, dt) => {
-    x.fillStyle = "rgba(8,7,15,0.35)"; x.fillRect(0, 0, W, H);
-    for (const b of bodies) {
-      b.x += b.vx * dt; b.y += b.vy * dt;
-      if (b.x < 10 || b.x > W - 10) b.vx *= -1; if (b.y < 10 || b.y > H - 10) b.vy *= -1;
-      x.fillStyle = ["#ff4d6d", "#ffb84d", "#4df3ff"][b.t]; x.shadowColor = x.fillStyle; x.shadowBlur = 12;
-      x.beginPath(); x.arc(b.x, b.y, b.t === 2 ? 9 : 7, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
-    }
-    if (dt && Math.random() < 0.012) { la = bodies[0]; lb = bodies[1 + Math.floor(Math.random() * 9)]; [la.vx, lb.vx] = [lb.vx, la.vx]; [la.vy, lb.vy] = [lb.vy, la.vy]; link = .4; }
-    if (link > 0 && la) { link -= dt; x.strokeStyle = "#7dff9b"; x.lineWidth = 2; x.beginPath(); x.moveTo(la.x, la.y); x.lineTo(lb.x, lb.y); x.stroke(); }
-  });
-})();
 runWhenVisible(document.getElementById("art-rp"), (x, t) => { // Riffle Press: the track filling, two belts feeding
   const cols = ["#4aa8ff", "#ff6a3d", "#5fd068"];
   x.fillStyle = "#08070f"; x.fillRect(0, 0, W, H);
@@ -2067,26 +2052,7 @@ runWhenVisible(document.getElementById("art-tue"), (x, t) => { // TUESDAY: a dim
   x.fillStyle = "#d8d6cc"; x.beginPath(); x.arc(400, 62, 8, 0, Math.PI * 2); x.fill();
   x.strokeStyle = "#111"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(400, 62); x.lineTo(400 + Math.cos(t * 0.6) * 6, 62 + Math.sin(t * 0.6) * 6); x.stroke();
 });
-(function () { // Ghost Lap: a dot loops an oval; last lap's path glows pink as a wall
-  const cx = 320, cy = 100, A = 140, B = 66;   // fits the middle of the card art (it is cropped to the card width)
-  const at = (t, lane) => ({ x: cx + (A + lane) * Math.cos(t), y: cy + (B + lane * 0.4) * Math.sin(t) });
-  runWhenVisible(document.getElementById("art-gl"), (x, t) => {
-    x.fillStyle = "#07060f"; x.fillRect(0, 0, W, H);
-    x.lineWidth = 34; x.strokeStyle = "#151129"; x.beginPath(); x.ellipse(cx, cy, A, B, 0, 0, Math.PI * 2); x.stroke();
-    x.lineWidth = 1.5; x.strokeStyle = "#7d5bff"; for (const d of [-17, 17]) { x.beginPath(); x.ellipse(cx, cy, A + d, B + d * 0.4, 0, 0, Math.PI * 2); x.stroke(); }
-    const lap = Math.floor(t / 4), ph = (t % 4) / 4 * Math.PI * 2, lane = lap % 2 ? 8 : -8;
-    x.strokeStyle = "#ff4d8d"; x.lineWidth = 4; x.lineCap = "round"; x.beginPath();
-    for (let i = 0; i <= 60; i++) { const p = at(Math.PI / 2 + (i / 60) * Math.PI * 2 * 0.94 + 0.2, -lane); i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y); }
-    x.stroke();
-    x.setLineDash([2, 6]); x.strokeStyle = "#4df3ff88"; x.lineWidth = 2; x.beginPath();
-    for (let i = 0; i <= 30; i++) { const p = at(Math.PI / 2 + (i / 30) * ph, lane); i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y); }
-    x.stroke(); x.setLineDash([]);
-    const p = at(Math.PI / 2 + ph, lane);
-    x.fillStyle = "#4df3ff44"; x.beginPath(); x.arc(p.x, p.y, 11, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#4df3ff"; x.beginPath(); x.arc(p.x, p.y, 6, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
-  });
-})();
+
 runWhenVisible(document.getElementById("art-pd"), (x, t) => { // Pantomime Derby
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#8ad0ff"); g.addColorStop(0.55, "#e8f6ff"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   // bunting and the crowd
@@ -2160,150 +2126,7 @@ runWhenVisible(document.getElementById("art-wc"), (x, t) => { // Weather Clerk
     x.font = "20px system-ui, sans-serif"; x.globalAlpha = i <= k ? 1 : 0.35; x.fillText(glyph[ws[i]], bx + 19, by + 38); x.globalAlpha = 1;
   }
 });
-runWhenVisible(document.getElementById("art-nb"), (x, t) => { // The 2:14
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0a0d1c"); g.addColorStop(1, "#17121e"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  // the road, lit by the headlights
-  x.fillStyle = "#1c1a22"; x.beginPath(); x.moveTo(0, H); x.lineTo(250, 112); x.lineTo(390, 112); x.lineTo(W, H); x.fill();
-  const hl = x.createRadialGradient(320, 190, 10, 320, 160, 260); hl.addColorStop(0, "#ffe9b040"); hl.addColorStop(1, "#ffe9b000"); x.fillStyle = hl; x.fillRect(0, 100, W, 100);
-  x.fillStyle = "#e8d9a066"; for (let i = 0; i < 5; i++) { const k = ((t * 0.6 + i / 5) % 1), y = 115 + k * k * 85, w = 2 + k * 10; x.fillRect(320 - w / 2, y, w, 4 + k * 14); }
-  // the stop: lamp, shelter, a waiting figure
-  x.fillStyle = "#2a2630"; x.fillRect(392, 30, 5, 92);
-  const lamp = Math.sin(t * 9) > -0.92 ? 1 : 0.25;
-  const lg = x.createRadialGradient(394, 34, 2, 394, 80, 90); lg.addColorStop(0, `rgba(255,200,120,${0.55 * lamp})`); lg.addColorStop(1, "rgba(255,200,120,0)"); x.fillStyle = lg; x.fillRect(310, 20, 170, 110);
-  x.fillStyle = "#3a465a88"; x.fillRect(405, 70, 84, 52); x.strokeStyle = "#8aa0c0"; x.lineWidth = 2; x.strokeRect(405, 70, 84, 52);
-  x.fillStyle = "#0b0a10"; x.beginPath(); x.arc(440, 82, 7, 0, Math.PI * 2); x.fill(); x.fillRect(433, 88, 14, 30);
-  const eyes = (t % 6) > 4.6; if (eyes) { x.fillStyle = "#ffef7a"; x.shadowColor = "#ffef7a"; x.shadowBlur = 8; x.fillRect(436, 80, 3, 2); x.fillRect(442, 80, 3, 2); x.shadowBlur = 0; }
-  // windscreen frame, the rules card and the dash clock
-  x.fillStyle = "#08070c"; x.fillRect(0, 0, W, 14); x.fillRect(0, 0, 16, H); x.fillRect(W - 16, 0, 16, H); x.fillRect(0, 160, W, 40);
-  x.fillStyle = "#f2e6c8"; x.save(); x.translate(132, 150); x.rotate(-0.06); x.fillRect(0, 0, 120, 44);
-  x.fillStyle = "#3a2a1a"; x.font = "800 10px system-ui, sans-serif"; x.textAlign = "left"; x.fillText("RULES FOR DRIVERS", 8, 13);
-  x.fillStyle = "#5a4630"; x.fillRect(8, 20, 90, 3); x.fillRect(8, 28, 70, 3); x.fillRect(8, 36, 82, 3); x.restore();
-  const blink = Math.floor(t * 2) % 2;
-  x.fillStyle = "#120c06"; x.fillRect(402, 168, 96, 26);
-  x.fillStyle = "#ff9a3c"; x.shadowColor = "#ff9a3c"; x.shadowBlur = 10; x.font = "700 20px ui-monospace, monospace"; x.textAlign = "center"; x.fillText(blink ? "2:14" : "2 14", 450, 188); x.shadowBlur = 0;
-});
-runWhenVisible(document.getElementById("art-sl"), (x, t) => { // Seven Locks
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3a2618"); g.addColorStop(1, "#0c0810"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? "#00000022" : "#ffffff08"; x.fillRect(i * 72, 0, 70, H); }
-  const cx = 236, cy = 100, cols = ["#ffd23f", "#8fb8ff", "#f4f0ff", "#5ee0c0", "#ff9d5c", "#ff8ac8"];
-  x.fillStyle = "#c9a45a"; x.beginPath(); x.arc(cx, cy, 92, 0, Math.PI * 2); x.fill();
-  const rings = 4, ro = 86, ri = 22;
-  for (let k = 0; k < rings; k++) {
-    const r1 = ro - k * (ro - ri) / rings, r2 = r1 - (ro - ri) / rings, rm = (r1 + r2) / 2;
-    x.fillStyle = k % 2 ? "#3a2c22" : "#46362a"; x.beginPath(); x.arc(cx, cy, r1, 0, Math.PI * 2); x.fill();
-    const spin = (k % 2 ? -1 : 1) * (Math.sin(t * 0.7 + k) * 0.5) + k;
-    for (let i = 0; i < 6; i++) {
-      const a = spin + i * Math.PI / 3, px = cx + Math.cos(a) * rm, py = cy + Math.sin(a) * rm;
-      x.fillStyle = cols[(i + k * 2) % 6]; x.beginPath(); x.arc(px, py, Math.max(3, (r1 - r2) * 0.22), 0, Math.PI * 2); x.fill();
-    }
-    x.strokeStyle = "#00000080"; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r1, 0, Math.PI * 2); x.stroke();
-  }
-  x.fillStyle = "#c9a45a"; x.beginPath(); x.arc(cx, cy, ri, 0, Math.PI * 2); x.fill();
-  x.fillStyle = "#0a0608"; x.beginPath(); x.arc(cx, cy - 4, 7, 0, Math.PI * 2); x.fill(); x.beginPath(); x.moveTo(cx - 4, cy); x.lineTo(cx + 4, cy); x.lineTo(cx + 6, cy + 12); x.lineTo(cx - 6, cy + 12); x.fill();
-  x.strokeStyle = "#ffe9a880"; x.lineWidth = 2; x.strokeRect(cx - 9, cy - 92, 18, 70);
-  // the try grid: lights filling in row by row
-  const rows = [[0, 1, 2, 0], [1, 2, 2, 0], [2, 2, 2, 1], [2, 2, 2, 2]], fb = ["#3a3346", "#d9a92a", "#3fae6a"];
-  const shown = Math.floor(t * 1.2) % 7;
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) {
-    const bx = 350 + c * 38, by = 22 + r * 34;
-    x.fillStyle = r < rows.length && r < shown ? fb[rows[r][c]] : "#1c1626";
-    x.beginPath(); x.roundRect ? x.roundRect(bx, by, 34, 28, 6) : x.rect(bx, by, 34, 28); x.fill();
-  }
-  x.fillStyle = "#ffcf6b"; x.font = "900 28px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("7", 568, 92);
-  x.fillStyle = "#f4ecff"; x.font = "800 14px system-ui, sans-serif"; x.fillText("TRIES", 568, 112);
-});
-runWhenVisible(document.getElementById("art-mm"), (x, t) => { // Moth Motel
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#07061a"); g.addColorStop(0.75, "#2a1838"); g.addColorStop(1, "#3a1f3a"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${0.3 + 0.3 * Math.sin(t * 2 + i)})`; x.fillRect((i * 97) % W, (i * 53) % 90, 2, 2); }
-  x.fillStyle = "#fff6d8"; x.beginPath(); x.arc(560, 40, 22, 0, Math.PI * 2); x.fill();
-  x.fillStyle = "#2a1a22"; x.fillRect(0, 176, W, 24);
-  const bx = 190, bw = 260, fh = 44;
-  x.fillStyle = "#2a1a26"; x.fillRect(bx - 8, 82, bw + 16, 8); x.fillStyle = "#ff5fa8"; x.fillRect(bx - 8, 81, bw + 16, 2);
-  x.save(); const on = (t % 6) < 5.8; x.shadowColor = "#ff5fa8"; x.shadowBlur = on ? 18 : 0; x.fillStyle = on ? "#ff5fa8" : "#5a3a4a";
-  x.font = "900 30px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("MOTH MOTEL", bx + bw / 2, 70); x.restore();
-  const guests = [["#a8f0c0", "#5ec48a"], ["#ff9f5c", "#c0502e"], null, ["#ffb0d0", "#ff5f9f"], ["#ffb0d0", "#ff5f9f"], ["#c9b8ff", "#8a74d8"]];
-  for (let k = 0; k < 6; k++) {
-    const c = k % 3, f = Math.floor(k / 3), rx = bx + c * (bw / 3), ry = 90 + f * fh, rw = bw / 3;
-    x.fillStyle = "#5a2a4a"; x.fillRect(rx, ry, rw, fh); x.fillStyle = "#00000040"; x.fillRect(rx, ry, 2, fh);
-    const lit = guests[k] && k !== 5;
-    x.fillStyle = guests[k] ? (lit ? "#ffe9a8" : "#5a4a6a") : "#1a1424"; x.fillRect(rx + 8, ry + 6, rw - 16, fh - 22);
-    x.strokeStyle = "#ff5fa8"; x.lineWidth = 1.5; x.strokeRect(rx + 8, ry + 6, rw - 16, fh - 22);
-    x.fillStyle = "#2a1424"; x.fillRect(rx + rw / 2 - 7, ry + fh - 14, 14, 14);
-    if (guests[k]) {
-      const [c1, c2] = guests[k], mx = rx + rw / 2, my = ry + 17, fl = 1 - 0.25 * Math.abs(Math.sin(t * 6 + k));
-      for (const sd of [-1, 1]) { x.fillStyle = c1; x.beginPath(); x.ellipse(mx + sd * 8 * fl, my - 2, 8 * fl, 5, sd * -0.5, 0, Math.PI * 2); x.fill(); x.fillStyle = c2; x.beginPath(); x.arc(mx + sd * 9 * fl, my - 3, 2, 0, Math.PI * 2); x.fill(); }
-      x.fillStyle = "#3a2a30"; x.beginPath(); x.ellipse(mx, my, 2.5, 7, 0, 0, Math.PI * 2); x.fill();
-      x.fillStyle = k === 1 || k === 3 ? "#59d68a" : "#e8b84a"; x.beginPath(); x.arc(rx + rw - 10, ry + fh - 10, 7, 0, Math.PI * 2); x.fill();
-    } else { x.fillStyle = "#acf0c4"; x.font = "900 16px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("+5", rx + rw / 2, ry + 23); }
-  }
-  // a moth on its way in, and the street lamp
-  x.fillStyle = "#3a3040"; x.fillRect(560, 90, 4, 90); x.fillRect(536, 90, 28, 4);
-  x.fillStyle = "rgba(255,233,168,0.2)"; x.beginPath(); x.arc(540, 98, 28, 0, Math.PI * 2); x.fill();
-  for (let k = 0; k < 3; k++) { const a = t * (1.5 + k * 0.3) + k * 2, mx = 540 + Math.cos(a) * 20, my = 98 + Math.sin(a * 1.3) * 12; x.fillStyle = ["#c8b48e", "#9a8a7a", "#fff3a0"][k]; x.beginPath(); x.ellipse(mx - 4, my, 4, 3, 0, 0, Math.PI * 2); x.ellipse(mx + 4, my, 4, 3, 0, 0, Math.PI * 2); x.fill(); }
-  const fx = 120 + Math.sin(t * 0.8) * 40, fy = 120 + Math.sin(t * 1.7) * 10;
-  x.fillStyle = "#b8fff0"; x.beginPath(); x.ellipse(fx - 9, fy, 9, 6, 0.4, 0, Math.PI * 2); x.ellipse(fx + 9, fy, 9, 6, -0.4, 0, Math.PI * 2); x.fill();
-  x.strokeStyle = "#b8fff0"; x.lineWidth = 3; x.beginPath(); x.moveTo(fx - 6, fy + 5); x.quadraticCurveTo(fx - 9, fy + 18, fx - 4, fy + 24); x.moveTo(fx + 6, fy + 5); x.quadraticCurveTo(fx + 9, fy + 18, fx + 4, fy + 24); x.stroke();
-  x.fillStyle = "#3a2a30"; x.beginPath(); x.ellipse(fx, fy, 2.5, 7, 0, 0, Math.PI * 2); x.fill();
-});
-runWhenVisible(document.getElementById("art-cs"), (x, t) => { // Ceiling Service
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0c0816"); g.addColorStop(0.5, "#2a1730"); g.addColorStop(1, "#120a14"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#33212a"; for (let j = 0; j < 9; j++) for (let i = -1; i < 22; i++) x.fillRect(i * 32 + (j % 2) * 16 + 1, 30 + j * 16, 30, 14);
-  x.fillStyle = "#120d18"; x.fillRect(0, 0, W, 24); x.fillStyle = "#ffb070"; x.fillRect(0, 23, W, 2);
-  x.fillStyle = "#7a4a32"; x.fillRect(0, 172, W, 10); x.fillStyle = "#1a1016"; x.fillRect(0, 182, W, 18);
-  const seam = (px) => 104 + Math.sin(px * 0.02 + t * 1.3) * 5;
-  x.save(); x.shadowColor = "#ffd9a8"; x.shadowBlur = 14; x.strokeStyle = "#ffd9a8"; x.lineWidth = 2.5; x.beginPath();
-  for (let px = 0; px <= W; px += 8) x.lineTo(px, seam(px)); x.stroke(); x.restore();
-  for (const [tx, c] of [[150, "#ff5f7a"], [250, "#8dff6b"], [560, "#57c8ff"]]) { x.fillStyle = "#8a7a6a"; x.fillRect(tx - 1, 24, 3, 10); x.fillStyle = "#241a2a"; x.fillRect(tx - 11, 34, 22, 18); x.fillStyle = c; x.beginPath(); x.arc(tx, 43, 6, 0, Math.PI * 2); x.fill(); }
-  // the bartender, feet on the ceiling
-  const bx = 210; x.fillStyle = "#2a2030"; x.fillRect(bx - 8, 24, 6, 16); x.fillRect(bx + 2, 24, 6, 16);
-  x.fillStyle = "#f4ece0"; x.fillRect(bx - 11, 40, 22, 30); x.fillStyle = "#7a2638"; x.fillRect(bx - 11, 42, 6, 26); x.fillRect(bx + 5, 42, 6, 26); x.fillStyle = "#ffcf6b"; x.fillRect(bx - 2, 58, 4, 12);
-  x.fillStyle = "#f1c7a5"; x.beginPath(); x.arc(bx, 80, 10, 0, Math.PI * 2); x.fill(); x.fillStyle = "#3a2418"; x.fillRect(bx - 10, 86, 20, 5); x.fillRect(bx - 6, 75, 12, 3);
-  x.fillStyle = "#20141c"; x.fillRect(bx - 5, 81, 3, 3); x.fillRect(bx + 2, 81, 3, 3);
-  // the flick: falls up above the seam, down below it
-  const pts = []; let px = bx + 16, py = 70, vx = 230, vy = 162;
-  for (let k = 0; k < 400 && py < 168; k++) { const up = py < seam(px); vy += (up ? -330 : 330) / 120; px += vx / 120; py += vy / 120; if (k % 5 === 0) pts.push([px, py]); }
-  const gx = pts.length ? pts[pts.length - 1][0] : 420;
-  // customers and glasses on the counter
-  for (const [cx, col, skin] of [[gx, "#5a3a8a", "#c98d66"], [gx + 120, "#2f6a5a", "#f1c7a5"]]) {
-    x.fillStyle = col; x.fillRect(cx - 16, 120, 32, 52); x.fillStyle = skin; x.beginPath(); x.arc(cx, 108, 12, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#20141c"; x.fillRect(cx - 5, 105, 3, 3); x.fillRect(cx + 3, 105, 3, 3);
-    x.strokeStyle = "#e8f4ff"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 13, 142); x.lineTo(cx - 10, 172); x.lineTo(cx + 10, 172); x.lineTo(cx + 13, 142); x.stroke();
-  }
-  x.fillStyle = "#ff5f7acc"; for (const [a, b] of pts) { x.beginPath(); x.arc(a, b, 2.2, 0, Math.PI * 2); x.fill(); }
-  const d = pts[Math.floor(((t * 0.45) % 1) * pts.length)] || pts[0]; x.fillStyle = "#ff5f7a"; x.beginPath(); x.arc(d[0], d[1], 6, 0, Math.PI * 2); x.fill();
-  // a ghost with an upside-down glass hanging from the ceiling
-  const hx = 300, hy = 46 + Math.sin(t * 2) * 3; x.fillStyle = "#9aa"; x.fillRect(hx - 1, 24, 2, 14);
-  x.strokeStyle = "#ffe9a8"; x.beginPath(); x.moveTo(hx - 9, 38); x.lineTo(hx - 12, 66); x.moveTo(hx + 9, 38); x.lineTo(hx + 12, 66); x.moveTo(hx - 9, 38); x.lineTo(hx + 9, 38); x.stroke();
-  x.fillStyle = "#e6fff6d0"; x.beginPath(); x.arc(hx + 34, hy + 16, 13, Math.PI, 0); x.lineTo(hx + 47, hy + 34); x.lineTo(hx + 21, hy + 34); x.closePath(); x.fill();
-  x.fillStyle = "#1a2a24"; x.fillRect(hx + 28, hy + 14, 3, 3); x.fillRect(hx + 37, hy + 14, 3, 3);
-});
-runWhenVisible(document.getElementById("art-hm"), (x, t) => { // HEX ME!
-x.save(); x.scale(2, 2);   // drawn at half size, scaled up: chunky pixels, and the action sits in the middle that narrow cards show
-  x.fillStyle = "#1c1430"; x.fillRect(0, 0, 320, 100);
-  for (let i = 0; i < 20; i++) for (let j = 0; j < 7; j++) { x.fillStyle = (i + j) % 2 ? "#5a4a8a" : "#4e4080"; x.fillRect(i * 16, j * 16, 16, 16); x.fillStyle = "#6a5a9a"; x.fillRect(i * 16, j * 16, 16, 1); }
-  for (const [a, b] of [[12, 1], [13, 1], [13, 2], [4, 4], [17, 3]]) { x.fillStyle = "#0e0a1a"; x.fillRect(a * 16, b * 16, 16, 16); }
-  x.fillStyle = Math.sin(t * 5) > 0 ? "#e89090" : "#c87070"; x.fillRect(11 * 16, 16, 16, 16); x.fillRect(12 * 16, 32, 16, 16);
-  const hk = (hx, hy, col, hat) => { hx = Math.round(hx); hy = Math.round(hy);
-    x.fillStyle = "#00000050"; x.fillRect(hx - 4, hy + 6, 9, 2); x.fillStyle = col; x.fillRect(hx - 4, hy - 1, 9, 8);
-    x.fillStyle = hat; x.fillRect(hx - 5, hy - 2, 11, 2); x.fillRect(hx - 3, hy - 5, 7, 3); x.fillRect(hx - 1, hy - 8, 4, 3); x.fillRect(hx + 1, hy - 10, 2, 2);
-    x.fillStyle = "#fff"; x.fillRect(hx - 2, hy + 1, 2, 2); x.fillRect(hx + 1, hy + 1, 2, 2); x.fillStyle = "#1a1024"; x.fillRect(hx - 1, hy + 2, 1, 1); x.fillRect(hx + 2, hy + 2, 1, 1); };
-  const pos = [[110 + Math.sin(t) * 16, 62], [150, 30 + Math.cos(t * 0.9) * 8], [196 + Math.cos(t * 0.7) * 10, 74], [84, 34 + Math.sin(t * 1.2) * 8], [166 + Math.sin(t * 1.1) * 12, 56], [230, 40 + Math.sin(t * 0.8) * 10]];
-  const cols = ["#ffd84a", "#4ac8e8", "#e8643a", "#7ae05a", "#e85ac8", "#f0f0f0"];
-  for (let i = 0; i < 4; i++) { const sx = 70 + ((i * 53) % 170), sy = 18 + ((i * 29) % 66), b = Math.round(Math.sin(t * 3 + i)); x.fillStyle = "#c060ff"; x.fillRect(sx, sy - 6 + b, 3, 7); x.fillStyle = "#f0c0ff"; x.fillRect(sx + 1, sy - 5 + b, 1, 2); }
-  pos.forEach(([a, b], i) => hk(a, b, cols[i], i ? "#6a3ab0" : "#ffd700"));
-  const p = (t * 0.7) % 1, s0 = pos[0], s1 = pos[4]; x.fillStyle = "#8affc0"; x.fillRect(Math.round(s0[0] + (s1[0] - s0[0]) * p) - 2, Math.round(s0[1] + (s1[1] - s0[1]) * p) - 3, 4, 4);
-  const sw = (t * 0.5) % 1, down = Math.min(1, sw * 2.2), fx = 205, sy0 = 36;
-  const fy = sy0 - 60 + down * 56, shr = 6 + down * 12;
-  x.fillStyle = "#00000070"; x.fillRect(fx - shr, sy0 + 2, shr * 2, 5);
-  if (sw > 0.46 && sw < 0.6) { x.fillStyle = "#ffffffa0"; for (let k = 0; k < 6; k++) x.fillRect(fx - 20 + k * 8, sy0 - 2 - (k % 2) * 3, 3, 2); }
-  x.fillStyle = "#c8865a"; x.fillRect(fx - 13, fy - 20, 26, 22); x.fillStyle = "#a86a42"; for (let i = 0; i < 4; i++) x.fillRect(fx - 12 + i * 6, fy - 4, 5, 6);
-  x.fillStyle = "#3a2a6a"; x.fillRect(fx - 15, fy - 40, 30, 20);
-  x.fillStyle = "#7a3ad0"; x.fillRect(266, 8, 34, 5); x.fillRect(272, -2, 22, 11); x.fillStyle = "#ffd700"; x.fillRect(272, 6, 22, 2);
-  x.fillStyle = "#f0c8a0"; x.fillRect(268, 13, 30, 24); x.fillStyle = "#1a1024"; x.fillRect(275, 20, 3, 3); x.fillRect(287, 20, 3, 3);
-  x.fillStyle = "#ffd700"; x.fillRect(285, 18, 7, 1); x.fillRect(285, 24, 7, 1); x.fillRect(285, 18, 1, 7); x.fillRect(291, 18, 1, 7);
-  x.fillStyle = "#c83a3a"; x.fillRect(278, 30, 10, 3);
-  x.restore();
-});
+
 runWhenVisible(document.getElementById("art-rf"), (x, t) => { // Receipt Reef
 const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#102c49"); g.addColorStop(1, "#091830"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#09172a"; x.fillRect(180, 14, 280, 10); x.fillStyle = "#3579ae"; const tide = 40 + ((t * 18) % 240); x.fillRect(181, 15, tide, 8);
@@ -2350,34 +2173,7 @@ runWhenVisible(document.getElementById("art-dg"), (x, t) => { // Debt Goblin: a 
   x.fillStyle = "#ffe060"; x.beginPath(); x.arc(430, 50 + bob, 4, 0, Math.PI * 2); x.arc(450, 50 + bob, 4, 0, Math.PI * 2); x.fill();
   x.fillStyle = "#ffd36b"; x.font = "900 16px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("DEBT " + (200 + Math.floor(t * 3) % 90), 300, 40);
 });
-runWhenVisible(document.getElementById("art-ph"), (x, t) => { // Panic Hem: a kite with a flapping tear and a stitch, a ring above
-  const sky = x.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#5aa8e0"); sky.addColorStop(1, "#f6d9a8"); x.fillStyle = sky; x.fillRect(0, 0, W, H);
-  x.fillStyle = "rgba(255,255,255,0.75)"; for (const [cx, cy] of [[200, 40], [430, 160]]) { x.beginPath(); x.ellipse(cx + Math.sin(t * 0.3) * 10, cy, 40, 14, 0, 0, Math.PI * 2); x.fill(); }
-  x.strokeStyle = "rgba(255,220,120,0.9)"; x.lineWidth = 5; x.beginPath(); x.arc(420, 50, 30, 0, Math.PI * 2); x.stroke();
-  const kx = 320 + Math.sin(t * 0.9) * 22, ky = 96, tilt = Math.sin(t * 0.9) * 0.12;
-  x.save(); x.translate(kx, ky); x.rotate(tilt);
-  const quad = (c, pts) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, 0); for (const [a, b] of pts) x.lineTo(a, b); x.closePath(); x.fill(); };
-  quad("#ffc56b", [[0, -62], [-46, -10]]); quad("#ff7a5c", [[0, -62], [46, -10]]); quad("#a888e8", [[-46, -10], [0, 66]]); quad("#9878d8", [[46, -10], [0, 66]]);
-  x.strokeStyle = "#4a3048"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, -62); x.lineTo(0, 66); x.moveTo(-46, -10); x.lineTo(46, -10); x.stroke();
-  x.strokeStyle = "rgba(255,80,60,0.6)"; x.lineWidth = 7; x.beginPath(); for (let i = 0; i <= 6; i++) { const px = 10 + i * 4, py = -30 + i * 3 + Math.sin(t * 20 + i) * 2; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
-  x.strokeStyle = "#302037"; x.lineWidth = 3; x.stroke();
-  x.strokeStyle = "#fffaf0"; x.lineWidth = 2; for (const [sx, sy] of [[-22, 20], [-14, 28]]) { x.beginPath(); x.moveTo(sx - 4, sy - 4); x.lineTo(sx + 4, sy + 4); x.moveTo(sx - 4, sy + 4); x.lineTo(sx + 4, sy - 4); x.stroke(); }
-  x.restore();
-  x.strokeStyle = "#5a4a60"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(kx, ky + 66); x.quadraticCurveTo(kx - 20, 170, kx - 6, 200); x.stroke();
-});
-runWhenVisible(document.getElementById("art-pa"), (x, t) => { // Tiny Parade: a band marching through a gate gap, on the beat
-  x.fillStyle = "#3a3440"; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#443d4c"; for (let yy = 0; yy < H; yy += 16) for (let xx = (yy / 16) % 2 ? 0 : 8; xx < W; xx += 16) x.fillRect(xx + 1, yy + 1, 13, 13);
-  x.fillStyle = "#5a5262"; x.fillRect(0, 0, 170, H); x.fillRect(470, 0, 170, H);
-  x.fillStyle = "#8a4a3a"; x.fillRect(170, 60, 92, 10); x.fillRect(378, 60, 92, 10); x.fillStyle = "#c8805a"; x.fillRect(258, 54, 8, 22); x.fillRect(374, 54, 8, 22);
-  x.strokeStyle = "#ffd36b"; x.setLineDash([6, 5]); x.lineWidth = 2; x.strokeRect(200, 130, 240, 50); x.setLineDash([]);
-  const off = (t * 22) % 30, step = Math.sin(t * 6) * 2;
-  for (let row = 0; row < 3; row++) for (let c = 0; c < 4; c++) { const px = 275 + c * 30, py = 200 - row * 30 - off + 30; if (py < -10 || py > H + 10) continue;
-    x.fillStyle = "#00000044"; x.beginPath(); x.ellipse(px + 2, py + 2, 11, 8, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = `hsl(${(row * 4 + c) * 47 % 360},60%,45%)`; x.beginPath(); x.ellipse(px, py + (c % 2 ? step : -step), 10, 7, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#f4f0ea"; x.beginPath(); x.arc(px, py + (c % 2 ? step : -step), 5, 0, Math.PI * 2); x.fill(); x.fillStyle = "#c8a040"; x.beginPath(); x.arc(px, py + (c % 2 ? step : -step), 2.4, 0, Math.PI * 2); x.fill(); }
-  const k = 1 - ((t * 112 / 60) % 1); x.fillStyle = `rgba(255,211,107,${0.3 + 0.6 * k * k})`; x.beginPath(); x.arc(440, 30, 14 + 4 * k * k, 0, Math.PI * 2); x.fill();
-});
+
 runWhenVisible(document.getElementById("art-sf"), (x, t) => { // Shadow Ferry: the beam swings, a pillar's shadow bridges two islands
   x.fillStyle = "#091b36"; x.fillRect(0, 0, W, H);
   x.strokeStyle = "#306283"; x.lineWidth = 2; for (let i = 0; i < 6; i++) { const yy = 20 + i * 30 + Math.sin(t + i) * 3; x.beginPath(); x.moveTo(170 + (i % 2) * 20, yy); x.lineTo(210 + (i % 2) * 20, yy); x.stroke(); }
@@ -2491,22 +2287,7 @@ runWhenVisible(document.getElementById("art-pz"), (x, t) => { // Orbit Mail: a p
   x.save(); x.translate(bx, by); x.rotate(k * 6); x.fillStyle = "#c89058"; x.fillRect(-8, -7, 16, 14); x.strokeStyle = "#7a5030"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -7); x.lineTo(0, 7); x.moveTo(-8, 0); x.lineTo(8, 0); x.stroke(); x.restore();
   if (k > 0.93) { x.fillStyle = "#a0ffce"; x.font = "900 15px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("DELIVERED!", 430, 182); }
 });
-runWhenVisible(document.getElementById("art-bi"), (x, t) => { // Sack Stack: a melon thuds in, the eggs wait on top
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1d2a3a"); g.addColorStop(1, "#2c4058"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#c9a06a"; x.beginPath(); x.moveTo(236, 40); x.lineTo(404, 40); x.lineTo(398, 196); x.lineTo(242, 196); x.fill(); x.fillStyle = "#a87f4c"; x.fillRect(232, 34, 176, 8);
-  const cell = 26, bx = 242, by = 196;
-  const box = (c, r, w, h, col) => { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(bx + c * cell + 2, by - (r + h) * cell + 2, w * cell - 4, h * cell - 4, 5) : x.rect(bx + c * cell + 2, by - (r + h) * cell + 2, w * cell - 4, h * cell - 4); x.fill(); };
-  box(2, 0, 1, 2, "#f4f6ff"); x.fillStyle = "#4a8ae8"; x.fillRect(bx + 2 * cell + 2, by - 1.1 * cell, cell - 4, 8);
-  box(3, 0, 2, 3, "#e84a5a"); x.fillStyle = "#ffe08a"; x.beginPath(); x.arc(bx + 4 * cell, by - 1.5 * cell, 14, 0, Math.PI * 2); x.fill();
-  box(5, 0, 1, 1, "#b8c0cc"); box(5, 1, 1, 1, "#b8c0cc"); x.fillStyle = "#e84a4a"; x.fillRect(bx + 5 * cell + 2, by - 0.6 * cell, cell - 4, 6); x.fillRect(bx + 5 * cell + 2, by - 1.6 * cell, cell - 4, 6);
-  const k = (t * 0.5) % 1, drop = Math.min(1, k * 2.2), my = 10 + drop * drop * (by - 2 * cell - 10 - 10);
-  x.fillStyle = "#4fa85a"; x.beginPath(); x.arc(bx + cell, my + cell, cell - 2, 0, Math.PI * 2); x.fill();
-  x.strokeStyle = "#2a6a32"; x.lineWidth = 3; x.beginPath(); x.ellipse(bx + cell, my + cell, 8, cell - 3, 0, 0, Math.PI * 2); x.stroke();
-  x.fillStyle = "#e8d4a8"; x.beginPath(); x.roundRect ? x.roundRect(bx + 3 * cell + 2, by - 4 * cell + 2, 2 * cell - 4, cell - 4, 5) : x.rect(bx + 3 * cell, by - 4 * cell, 2 * cell, cell); x.fill();
-  x.fillStyle = "#fffaf0"; for (let i = 0; i < 4; i++) { x.beginPath(); x.ellipse(bx + 3 * cell + 8 + i * 12, by - 3.5 * cell, 5, 7, 0, 0, Math.PI * 2); x.fill(); }
-  x.setLineDash([4, 3]); x.strokeStyle = "#ff9fd0"; x.lineWidth = 2; x.strokeRect(bx + 3 * cell + 3, by - 4 * cell + 3, 2 * cell - 6, cell - 6); x.setLineDash([]);
-  if (drop >= 1 && k < 0.75) { x.fillStyle = "#ffd36b"; x.font = "900 16px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("THUD!", bx + cell, by - 2.4 * cell); }
-});
+
 runWhenVisible(document.getElementById("art-hx"), (x, t) => { // Hexsmith: a molten chain runs across glowing hex runes
   x.fillStyle = "#24160f"; x.fillRect(0, 0, W, H);
   const glow = x.createRadialGradient(320, 110, 10, 320, 110, 200); glow.addColorStop(0, "#ff8a3d" + Math.round(40 + 20 * Math.sin(t * 2)).toString(16)); glow.addColorStop(1, "#ff8a3d00"); x.fillStyle = glow; x.fillRect(0, 0, W, H);
@@ -2691,22 +2472,7 @@ runWhenVisible(document.getElementById("art-fy"), (x, t) => { // Firefly Shepher
   x.fillStyle = "#1f3a22"; x.beginPath(); x.ellipse(300, 168, 18, 12, 0, 0, Math.PI * 2); x.fill();
   x.fillStyle = "#ffe14d"; x.beginPath(); x.arc(292, 158, 3, 0, Math.PI * 2); x.arc(308, 158, 3, 0, Math.PI * 2); x.fill();
 });
-runWhenVisible(document.getElementById("art-hk"), (x, t) => { // Hourglass Keep: golems slide toward the keep at the neck, then the glass flips
-  x.fillStyle = "#171230"; x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 26; i++) { x.fillStyle = "#ffffff" + ((i * 37) % 50 + 30).toString(16); x.fillRect((i * 113) % W, (i * 29) % H, 1.5, 1.5); }
-  const cyc = t % 5, flip = cyc > 4 ? (cyc - 4) : 0, ease = flip * flip * (3 - 2 * flip), up = Math.floor(t / 5) % 2;
-  x.save(); x.translate(320, 100); x.rotate((up + ease) * Math.PI); // drawn sideways: bulbs left and right of the neck
-  const glass = (sgn) => { x.beginPath(); x.moveTo(0, -5); x.bezierCurveTo(sgn * 40, -10, sgn * 70, -80, sgn * 150, -78); x.lineTo(sgn * 150, 78); x.bezierCurveTo(sgn * 70, 80, sgn * 40, 10, 0, 5); x.closePath(); };
-  for (const sgn of [-1, 1]) { glass(sgn); x.fillStyle = "#2a2150"; x.fill(); x.strokeStyle = "#b9c3e0"; x.lineWidth = 3; x.stroke(); }
-  x.fillStyle = "#e9b84a"; x.beginPath(); x.ellipse(150, 0, 16, 70, 0, Math.PI / 2, Math.PI * 1.5, true); x.fill();
-  for (const [tx, ty, c] of [[-70, -40, "#7dd3ff"], [-70, 40, "#ffb84d"], [70, -40, "#7dd3ff"], [70, 40, "#b8f1ff"]]) { x.fillStyle = "#0b0918"; x.beginPath(); x.arc(tx, ty, 10, 0, Math.PI * 2); x.fill(); x.strokeStyle = c; x.lineWidth = 2.5; x.stroke(); }
-  const k = cyc < 4 ? cyc / 4 : 1;
-  for (let i = 0; i < 4; i++) { const d = 140 - ((k * 110 + i * 30) % 120), gy = Math.sin(i * 2.1) * d * 0.25; if (d < 14) continue; x.fillStyle = i === 2 ? "#c98a4a" : "#e0b07a"; x.beginPath(); x.arc(-d, gy, i === 2 ? 11 : 7, 0, Math.PI * 2); x.fill(); x.fillStyle = "#2b1838"; x.fillRect(-d - 3, gy - 2, 2, 2); x.fillRect(-d + 1, gy - 2, 2, 2); }
-  x.restore();
-  x.fillStyle = "#7c6cf0"; x.fillRect(308, 88, 24, 20); for (let i = 0; i < 3; i++) x.fillRect(308 + i * 9, 82, 6, 6);
-  x.fillStyle = "#171230"; x.beginPath(); x.arc(320, 104, 4, Math.PI, 0); x.fill(); x.fillRect(316, 104, 8, 4);
-  x.fillStyle = "#5fd17a"; x.fillRect(308, 112, 24, 3);
-});
+
 runWhenVisible(document.getElementById("art-rr"), (x, t) => { // Rivet & Rust: a beam swings from one bolt, drops, and lands on a passing truck
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2b1838"); g.addColorStop(1, "#c2603e"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#1d1226"; x.beginPath(); x.moveTo(0, 170); for (let i = 0; i <= 32; i++) x.lineTo(i * 20, 140 + Math.sin(i * 0.9) * 10); x.lineTo(W, 170); x.fill();
@@ -2739,33 +2505,7 @@ runWhenVisible(document.getElementById("art-tt"), (x, t) => { // Tether & Toast:
   x.fillStyle = "#3b2a1d"; x.fillRect(mx - 7, my - 4, 3, 3); x.fillRect(mx + 4, my - 4, 3, 3);
   x.strokeStyle = "#3b2a1d"; x.lineWidth = 1.5; x.beginPath(); x.arc(mx, my + 2, 4, 0.3, Math.PI - 0.3); x.stroke();
 });
-(function () { // One-Way Ghost: a ghost drifts a fixed route through a 6x3 house; every dashed wall it crosses seals solid
-  const C = 6, R = 3, s = 48, bx = 320 - C * s / 2, by = 100 - R * s / 2;
-  const route = [[1, 0], [0, 0], [0, 1], [1, 1], [2, 1], [2, 2], [1, 2], [0, 2], [0, 3], [1, 3], [1, 4], [0, 4], [0, 5], [1, 5], [2, 5]];
-  const candles = [[0, 1], [2, 2], [0, 3], [0, 5]];
-  const cx = (c) => bx + (c + 0.5) * s, cy = (r) => by + (r + 0.5) * s;
-  runWhenVisible(document.getElementById("art-ow"), (x, t) => {
-    x.fillStyle = "#1d1733"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#271f43"; x.fillRect(bx, by, C * s, R * s);
-    const k = (t * 2.2) % (route.length + 4), i = Math.min(route.length - 1, Math.floor(k)), f = Math.min(1, k - i);
-    const passed = (a, b) => { for (let j = 1; j <= i; j++) { const p = route[j - 1], q = route[j]; if ((p[0] === a[0] && p[1] === a[1] && q[0] === b[0] && q[1] === b[1]) || (p[0] === b[0] && p[1] === b[1] && q[0] === a[0] && q[1] === a[1])) return true; } return false; };
-    for (const [r, c] of candles) { if (route.slice(0, i + 1).some((p) => p[0] === r && p[1] === c)) continue;
-      x.fillStyle = "#ffb84d33"; x.beginPath(); x.arc(cx(c), cy(r), 22, 0, Math.PI * 2); x.fill();
-      x.fillStyle = "#efe6d0"; x.fillRect(cx(c) - 3, cy(r) - 4, 6, 14); x.fillStyle = "#ffb84d"; x.beginPath(); x.ellipse(cx(c), cy(r) - 8, 3, 5 + Math.sin(t * 12 + c) * 0.8, 0, 0, Math.PI * 2); x.fill(); }
-    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) for (const [dr, dc] of [[0, 1], [1, 0]]) {
-      const nr = r + dr, nc = c + dc; if (nr >= R || nc >= C) continue;
-      const vert = dr === 0, mx = (cx(c) + cx(nc)) / 2, my = (cy(r) + cy(nr)) / 2;
-      const solid = (r * 7 + c * 3 + dr) % 5 === 0 && !route.some((p, j) => j && ((route[j - 1][0] === r && route[j - 1][1] === c && p[0] === nr && p[1] === nc) || (p[0] === r && p[1] === c && route[j - 1][0] === nr && route[j - 1][1] === nc)));
-      if (solid || passed([r, c], [nr, nc])) { x.fillStyle = "#6b5fa3"; vert ? x.fillRect(mx - 3, my - s / 2, 6, s) : x.fillRect(mx - s / 2, my - 3, s, 6); }
-      else { x.strokeStyle = "#9fe8ff99"; x.lineWidth = 2; x.setLineDash([5, 4]); x.beginPath(); vert ? (x.moveTo(mx, my - s / 2), x.lineTo(mx, my + s / 2)) : (x.moveTo(mx - s / 2, my), x.lineTo(mx + s / 2, my)); x.stroke(); x.setLineDash([]); }
-    }
-    x.strokeStyle = "#4a3f78"; x.lineWidth = 6; x.strokeRect(bx - 3, by - 3, C * s + 6, R * s + 6);
-    const a = route[i], b = route[Math.min(route.length - 1, i + 1)], gx = cx(a[1]) + (cx(b[1]) - cx(a[1])) * f, gy = cy(a[0]) + (cy(b[0]) - cy(a[0])) * f + Math.sin(t * 4) * 2;
-    x.fillStyle = "#f4f2ff"; x.beginPath(); x.arc(gx, gy - 3, 13, Math.PI, 0); x.lineTo(gx + 13, gy + 12);
-    for (let j = 0; j < 4; j++) x.quadraticCurveTo(gx + 13 - (j + 0.5) * 6.5, gy + 7, gx + 13 - (j + 1) * 6.5, gy + 12);
-    x.closePath(); x.fill(); x.fillStyle = "#1b1530"; x.fillRect(gx - 6, gy - 6, 3, 5); x.fillRect(gx + 3, gy - 6, 3, 5);
-  });
-})();
+
 runWhenVisible(document.getElementById("art-sd"), (x, t) => { // Stampede Desk: pages slide down a desk, a stamp slams, they fly to the trays
   x.fillStyle = "#120f22"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#3a2c22"; x.fillRect(276, 0, 88, H);
