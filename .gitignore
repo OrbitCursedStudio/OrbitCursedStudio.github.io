@@ -141,6 +141,10 @@
 /games/hex-me/*
 !/games/hex-me/index.html
 !/games/hex-me/game.js
+!/games/ceiling-service/
+/games/ceiling-service/*
+!/games/ceiling-service/index.html
+!/games/ceiling-service/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
