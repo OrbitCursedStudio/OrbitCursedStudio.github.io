@@ -25,7 +25,7 @@ The home of 38 free, original browser games, with a daily challenge for most of 
 | **[Foldlight](https://orbitcursedstudio.github.io/games/foldlight/)** | Folding puzzle | 📱 Phone + 🖥 computer |
 | **[Last Train Loop](https://orbitcursedstudio.github.io/games/last-train/)** | Track builder | 📱 Phone + 🖥 computer |
 | **[Return Job](https://orbitcursedstudio.github.io/games/return-job/)** | Sneaky puzzle | 📱 Phone + 🖥 computer |
-| **[Bag It](https://orbitcursedstudio.github.io/games/bag-it/)** | Packing puzzle | 📱 Phone + 🖥 computer |
+| **[Sack Stack](https://orbitcursedstudio.github.io/games/bag-it/)** | Packing puzzle | 📱 Phone + 🖥 computer |
 | **[Hexsmith](https://orbitcursedstudio.github.io/games/hexsmith/)** | Rune-chain forging | 📱 Phone + 🖥 computer |
 | **[Stampede Valet](https://orbitcursedstudio.github.io/games/stampede-valet/)** | Draw-a-lane traffic | 📱 Phone + 🖥 computer |
 | **[Mirror Pair](https://orbitcursedstudio.github.io/games/mirror-pair/)** | Puzzle against the clock | 📱 Phone + 🖥 computer |
@@ -38,12 +38,12 @@ The home of 38 free, original browser games, with a daily challenge for most of 
 | Game | Type | Plays on |
 |---|---|---|
 | **[Panic Hem](https://orbitcursedstudio.github.io/games/panic-hem/)** | Swipe action | 📱 Phone + 🖥 computer |
-| **[Pocket Parade](https://orbitcursedstudio.github.io/games/pocket-parade/)** | Rhythm steering | 📱 Phone + 🖥 computer |
+| **[Tiny Parade](https://orbitcursedstudio.github.io/games/pocket-parade/)** | Rhythm steering | 📱 Phone + 🖥 computer |
 | **[Borrowed Thunder](https://orbitcursedstudio.github.io/games/borrowed-thunder/)** | Physics flock | 📱 Phone + 🖥 computer |
 | **[Echo Sculptor](https://orbitcursedstudio.github.io/games/echo-sculptor/)** | Echo flyer | 📱 Phone + 🖥 computer |
-| **[Parcel Panic: Zero-G](https://orbitcursedstudio.github.io/games/parcel-panic/)** | Gravity slingshot | 📱 Phone + 🖥 computer |
+| **[Orbit Mail](https://orbitcursedstudio.github.io/games/parcel-panic/)** | Gravity slingshot | 📱 Phone + 🖥 computer |
 | **[Curse Counter](https://orbitcursedstudio.github.io/games/curse-counter/)** | Quick-tap shopkeeping | 📱 Phone + 🖥 computer |
-| **[Bonsai Barber](https://orbitcursedstudio.github.io/games/bonsai-barber/)** | Swipe-to-trim | 📱 Phone + 🖥 computer |
+| **[Snip Grove](https://orbitcursedstudio.github.io/games/bonsai-barber/)** | Swipe-to-trim | 📱 Phone + 🖥 computer |
 | **[Cactus Choir](https://orbitcursedstudio.github.io/games/cactus-choir/)** | Raindrop cascade | 📱 Phone + 🖥 computer |
 | **[Puddle Jockey](https://orbitcursedstudio.github.io/games/puddle-jockey/)** | Rainy-day racer | 📱 Phone + 🖥 computer |
 | **[Last Call for Gravity](https://orbitcursedstudio.github.io/games/last-call/)** | Gravity-flip pouring | 📱 Phone + 🖥 computer |

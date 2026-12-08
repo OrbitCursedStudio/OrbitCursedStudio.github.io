@@ -1,0 +1,11 @@
+THIRD-PARTY NOTICES: Peel the Planet (web build)
+
+Peel the Planet is (c) 2026 Orbit Cursed Studio. All rights reserved.
+Its models, textures, font, music and sounds are original, made for this game.
+
+Made with Unity (Unity 6000.6.7f1, Web player).
+Unity's runtime contains third-party components under their own licenses (for example zlib,
+libpng, FreeType, HarfBuzz and mbed TLS). Unity publishes the full list and every license text for
+this exact version as "Third Party Notices", linked from:
+  https://unity.com/releases/editor/whats-new/6000.6.7f1
+Unity and the Unity logo are trademarks of Unity Technologies.
