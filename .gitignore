@@ -165,6 +165,10 @@
 /games/fluffhold/*
 !/games/fluffhold/index.html
 !/games/fluffhold/game.js
+!/games/pantomime-derby/
+/games/pantomime-derby/*
+!/games/pantomime-derby/index.html
+!/games/pantomime-derby/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
