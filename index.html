@@ -169,6 +169,7 @@
     /* studio pass */
     .pass { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; }
     .pstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .pstats.three { grid-template-columns: repeat(3, 1fr); }
     .pstats div { padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
     .pstats b { display: block; font-size: 24px; line-height: 1.1; } .pstats small { color: var(--dim); font-size: 12.5px; font-weight: 700; }
     .pweek { padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 8px; }
@@ -182,7 +183,7 @@
              background: #0f2a1a; border: 1px solid #23502f; color: var(--sr2); }
     .badge.locked { background: #0b0a18; border-color: var(--line); color: var(--dim); }
     @media (max-width: 860px) { .pass { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { .pstats { grid-template-columns: 1fr 1fr; } .pstats b { font-size: 20px; } }
+    @media (max-width: 560px) { .pstats, .pstats.three { grid-template-columns: 1fr 1fr; } .pstats b { font-size: 20px; } }
     /* daily: progress, picks, collapsible full list */
     .dprog { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px 16px; margin-bottom: 18px;
              border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
@@ -356,7 +357,7 @@
   </section>
 
   <section id="pass" class="wrap" hidden>
-    <div class="head"><div><h2 class="sec">Your studio pass</h2><p class="sub">Progress across every game, saved in this browser.</p></div></div>
+    <div class="head"><div><h2 class="sec">Your studio pass</h2><p class="sub">Progress across every game, saved in this browser.</p></div><button class="tbtn" id="calmBtn" type="button"></button></div>
     <div class="pass">
       <div class="pstats" id="pstats"></div>
       <div class="pweek">
@@ -1036,7 +1037,7 @@
       </div>
       <div class="promise">
         <div><span>🎮</span><p><b>Free to play</b><small>Every game on this site is free. No paywalls in the middle of a run.</small></p></div>
-        <div><span>⚖️</span><p><b>Fair by design</b><small>No loot boxes, no fake countdowns, no pressure to pay. Dailies and streaks are just for fun.</small></p></div>
+        <div><span>⚖️</span><p><b>Fair by design</b><small>No loot boxes, no fake countdowns, no pressure to pay. Dailies and streaks are just for fun, and one button in your studio pass hides them.</small></p></div>
         <div><span>🔒</span><p><b>No account, no tracking</b><small>We don't ask who you are. Saves live on your device only.</small></p></div>
       </div>
     </div>
@@ -1094,6 +1095,8 @@ function pill(text, cls) {
   s.textContent = text;
   return s;
 }
+// calm mode (studio-wide, also switchable on any game's results card): no streaks, missions or weekly goal anywhere
+const CALM = get("ocs.calm") === "1";
 const S = {};   // what this browser knows about each game: played, level, today's daily, streak
 const DAILY_PREFIXES = [];   // every game's daily key prefix, for the studio pass
 const setPills = (id, pills) => document.getElementById("stats-" + id).replaceChildren(...pills);
@@ -1105,23 +1108,23 @@ function fill(id, prefix, bestKey, dailyPrefix, dailyLabel) {
   // a streak is alive if you played today or yesterday, or the day before with a streak freeze in hand
   const g = p && p.lastDay ? gap(p.lastDay, day) : null;
   const live = !!(p && p.streak && (g === 0 || g === 1 || (g === 2 && p.freeze > 0)));
-  const risk = live && g > 0;
+  const risk = live && g > 0 && !CALM;
   S[id] = { played: !!(p && p.runs), level: p ? p.level : 0, runs: p ? p.runs : 0, last: (p && p.lastDay) || "",
-            done: daily > 0, risk, streak: live ? p.streak : 0, ach: p ? p.ach : 0 };
+            done: daily > 0, risk, streak: live && !CALM ? p.streak : 0, ach: p ? p.ach : 0 };
   if (daily) pills.push(pill(`Daily done ✓ ${daily.toLocaleString()}`, "done"));
   if (p && p.runs) {
     pills.push(pill(`Level ${p.level}`));
     if (best) pills.push(pill(`Best ${best.toLocaleString()}`));
-    if (live) pills.push(pill(`🔥 ${p.streak}-day streak${g === 0 ? "" : ` · play today for day ${p.streak + 1}`}${p.freeze ? " " + "❄".repeat(p.freeze) : ""}`, "on"));
+    if (live && !CALM) pills.push(pill(`🔥 ${p.streak}-day streak${p.freeze ? " " + "❄".repeat(p.freeze) : ""}`, "on"));
     const missions = p.day === day ? Math.min(3, p.missionsDone) : 0;
-    pills.push(pill(`Missions ${missions}/3 today`, missions === 3 ? "done" : ""));
+    if (!CALM) pills.push(pill(`Missions ${missions}/3 today`, missions === 3 ? "done" : ""));
     document.getElementById("xp-" + id).style.width = Math.min(100, (p.xp / xpNeeded(p.level)) * 100) + "%";
   } else {
     pills.push(pill("New! Start playing", "on"));
   }
   setPills(id, pills);
   // the daily strip at the top
-  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : (risk ? `🔥 ${p.streak}-day streak: play for day ${p.streak + 1}` : "Not played yet today");
+  document.getElementById("d-" + id).textContent = daily ? `Done · ${daily.toLocaleString()} ✓` : (risk ? `🔥 ${p.streak}-day streak` : "Not played yet today");
 }
 fill("sr", "swaprunner", "swaprunner.best", "swaprunner.daily", "Today's arena is");
 fill("rp", "riffle", "riffle.best", "riffle.daily", "Today's puzzle is");
@@ -1267,7 +1270,9 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
   const tile = (big, small) => { const d = el("div"); d.append(el("b", "", big), el("small", "", small)); return d; };
   document.getElementById("pstats").replaceChildren(
     tile(String(studioLevel), "studio level"), tile(`${played.length}/${ids.length}`, "games tried"),
-    tile(String(ach), "achievements"), tile(streak ? `🔥 ${streak}` : "0", "daily streak"));
+    tile(String(ach), "achievements"), ...(CALM ? [] : [tile(streak ? `🔥 ${streak}` : "0", "daily streak")]));
+  document.querySelector("#pass .pweek").hidden = CALM;
+  document.getElementById("pstats").classList.toggle("three", CALM);
   document.getElementById("wTitle").textContent = week >= GOAL ? "🏆 Weekly goal done!" : `This week: finish ${GOAL} dailies`;
   document.getElementById("wCount").textContent = `${Math.min(week, GOAL)}/${GOAL}`;
   document.getElementById("wBar").style.width = Math.min(100, week / GOAL * 100) + "%";
@@ -1290,12 +1295,18 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
     ["🏅", "Collector", "25 achievements", ach >= 25],
     ["🔥", "Regular", "7-day daily streak", streak >= 7],
     ["🏆", "Weekly hero", `${GOAL} dailies this week`, week >= GOAL],
-  ];
+  ].filter((b) => !CALM || (b[1] !== "Regular" && b[1] !== "Weekly hero"));
   // earned ones, then only the next three to aim for (the rest wait their turn)
   const got = B.filter((b) => b[3]), next = B.filter((b) => !b[3]).slice(0, 3);
   document.getElementById("badges").replaceChildren(
     ...got.map(([ico, name]) => el("span", "badge", `${ico} ${name}`)),
     ...next.map(([, name, need]) => el("span", "badge locked", `🔒 ${name}: ${need}`)));
+  const calmBtn = document.getElementById("calmBtn");
+  calmBtn.textContent = CALM ? "Show streaks and missions" : "Hide streaks and missions";
+  calmBtn.addEventListener("click", () => {
+    try { if (CALM) localStorage.removeItem("ocs.calm"); else localStorage.setItem("ocs.calm", "1"); } catch { /* private mode */ }
+    location.reload();
+  });
   document.getElementById("pass").hidden = false;
 })();
 
@@ -1397,7 +1408,7 @@ render();
   if (!mine.length) return;
   const tiles = mine.slice(0, 4).map((c) => {
     const s = st(c), a = el("a", "tile"); a.href = c.play; a.style.setProperty("--c", `var(--${c.id})`);
-    const info = el("span"); info.append(el("b", "", c.name), el("small", "", (s.level ? `Level ${s.level}` : "Saved game") + (s.done ? " · daily done ✓" : s.risk ? " · streak on the line" : "")));
+    const info = el("span"); info.append(el("b", "", c.name), el("small", "", (s.level ? `Level ${s.level}` : "Saved game") + (s.done ? " · daily done ✓" : s.risk ? " · 🔥 streak" : "")));
     a.append(el("span", "ico", ICONS[c.id] || "🎮"), info, el("span", "go", "PLAY ›"));
     return a;
   });
