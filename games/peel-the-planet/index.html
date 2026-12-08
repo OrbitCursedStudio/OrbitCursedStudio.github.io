@@ -96,6 +96,8 @@
       productName: "Peel The Planet",
       productVersion: "0.10.0",
       autoSyncPersistentDataPath: true,   // saves reach the browser's storage as soon as each file closes
+      // Sharp but affordable: high-density screens (phones at 3x, 4K at 2x) would otherwise draw 4-9x the pixels.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.25 : 1.5),
       showBanner: function (message, type) {
         if (type === "error") { document.querySelector("#status").textContent = message; document.querySelector("#loading").style.display = "flex"; }
         else console.warn(message);
