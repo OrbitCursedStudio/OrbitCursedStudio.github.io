@@ -150,8 +150,7 @@
 
     /* ---- organizing tools (2026-12-07 cleanup) ---- */
     [hidden] { display: none !important; }
-    :focus-visible { outline: 3px solid var(--acc2); outline-offset: 2px; }
-    .skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--text); color: var(--bg); font-weight: 800;
+    :focus-visible { outline: 3px solid var(--acc2); outline-offset: 2px; }    .skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--text); color: var(--bg); font-weight: 800;
             padding: 10px 14px; border-radius: 10px; text-decoration: none; }
     .skip:focus { top: 12px; }
     .links a[aria-current="true"] { color: var(--text); background: #ffffff12; }
@@ -159,6 +158,7 @@
     .tbtn { font: 800 14px system-ui, sans-serif; color: var(--text); background: #0f0d20; border: 1px solid var(--line);
             padding: 9px 14px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
     .tbtn:hover { border-color: var(--acc2); }
+    .head .tbtn { white-space: normal; }   /* long labels wrap on 320-360px phones instead of widening the page */
     /* the puzzle room (owner's list item 8): every puzzle game in one place */
     dialog#puzzles { width: min(1100px, 100vw); max-width: 100vw; height: min(900px, 100dvh); max-height: 100dvh; margin: auto; padding: 0;
                      border: 1px solid var(--line); border-radius: 18px; background: #0d0b1c; color: var(--text); }
@@ -211,6 +211,7 @@
     .chain span { flex: 1; text-align: center; font-size: 11px; font-weight: 800; color: var(--dim); padding: 6px 0; border-radius: 9px; background: #0b0a18; border: 1px solid var(--line); }
     .chain span.on { color: var(--bg); background: var(--hot); border-color: var(--hot); }
     .chain span.today { outline: 2px solid var(--acc2); outline-offset: 1px; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
     .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 800;
              background: #0f2a1a; border: 1px solid #23502f; color: var(--sr2); }
@@ -258,6 +259,7 @@
     .views { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     .views button { font: 700 14px system-ui, sans-serif; color: var(--dim); background: #0f0d20; border: 0; padding: 9px 12px; cursor: pointer; }
     .views button[aria-pressed="true"] { color: var(--bg); background: var(--text); }
+    .views button:focus-visible { outline-offset: -3px; }   /* .views clips overflow: keep the focus ring inside */
     .chip .n { margin-left: 6px; font-size: 12px; opacity: .7; }
     .shown { margin: 0 0 14px; color: var(--dim); font-size: 14px; font-weight: 700; }
     .empty { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 22px; border-radius: 18px; border: 1px dashed var(--line); color: var(--dim); }
@@ -285,11 +287,12 @@
     .totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 9;
              width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-weight: 900; font-size: 20px;
              background: var(--text); color: var(--bg); box-shadow: 0 8px 24px #000a; opacity: 0; pointer-events: none; transition: opacity .2s; }
-    .totop.on { opacity: 1; pointer-events: auto; }
+    .totop.on, .totop:focus-visible { opacity: 1; pointer-events: auto; }   /* a keyboard user who tabs onto it can see it */
     footer nav { flex-wrap: wrap; }
     @media (min-width: 700px) and (min-height: 640px) {
       .toolbar { position: sticky; top: calc(60px + env(safe-area-inset-top)); z-index: 6; background: #07060fee;
                  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #ffffff0d; }
+      #grid a, #grid summary, #empty button { scroll-margin-top: 220px; }   /* on top of scroll-padding-top: tabbing back up never hides focus under the sticky toolbar */
     }
 
     @media (max-width: 860px) {
@@ -312,6 +315,7 @@
       .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
       .chips::-webkit-scrollbar { display: none; }
       .chip { flex: none; }
+      .chip:focus-visible { outline-offset: -3px; }   /* the scrolling chip row clips anything outside it */
       .search { flex-basis: 100%; }
       #sort { flex: 1; }
       .search kbd { display: none; }
@@ -1475,7 +1479,7 @@
   <dialog id="puzzles" aria-labelledby="pzTitle">
     <div class="pz">
       <div class="pz-head">
-        <div><h2 id="pzTitle">🧩 The Puzzle Room</h2><p>Every puzzle game in one place. Pick one and play.</p></div>
+        <div><h2 id="pzTitle"><span aria-hidden="true">🧩</span> The Puzzle Room</h2><p>Every puzzle game in one place. Pick one and play.</p></div>
         <button type="button" class="pz-x" id="pzClose" aria-label="Close the puzzle room">✕</button>
       </div>
       <div class="pz-tools">
@@ -1526,6 +1530,8 @@
 <script>
 "use strict";
 document.getElementById("privacyLink").addEventListener("click", () => { document.getElementById("privacy").open = true; });
+// Back from a game restores this page from the back/forward cache with the old numbers: read the saves again
+addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
 // ---------- progress from this browser (same site, so the games' saved data is visible here) ----------
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const day = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
@@ -1541,7 +1547,8 @@ function profile(prefix) {
   try { raw = JSON.parse(get(prefix + ".profile") || "null"); } catch { return null; }
   if (!raw || typeof raw !== "object") return null;
   return {
-    level: Math.min(999, Math.max(1, int(raw.level))), xp: Math.min(1e7, int(raw.xp)), runs: int(raw.runs),   // capped like the games' own loader streak: int(raw.streak),
+    level: Math.min(999, Math.max(1, int(raw.level))), xp: Math.min(1e7, int(raw.xp)), runs: int(raw.runs),
+    streak: Math.min(99999, int(raw.streak)),   // level, xp and streak are capped like the games' own loader
     lastDay: isDay(raw.lastDay) ? raw.lastDay : null, day: isDay(raw.day) ? raw.day : null,
     missionsDone: Array.isArray(raw.daily) ? raw.daily.filter((m) => m && m.done === true).length : 0,
     freeze: Math.min(2, int(raw.freeze)),
@@ -1681,7 +1688,7 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
   dailyLinks.filter((a) => a.classList.contains("done")).forEach((a) => list.appendChild(a));
   const total = dailyLinks.length;
   document.getElementById("dprog").hidden = false;
-  document.getElementById("dcount").textContent = done ? `${done} of ${total} done today` : `0 of ${total} done today: pick one and go`;
+  document.getElementById("dcount").textContent = `${done} of ${total} done today`;   // a plain count: no "go play" nudge (fair-hooks rule)
   document.getElementById("dbar").style.width = (done / total) * 100 + "%";
   if (top) document.getElementById("dstreak").textContent = `🔥 Longest streak going: ${top.streak} day${top.streak === 1 ? "" : "s"} in ${top.name}`;
   const heroDaily = document.getElementById("heroDaily");
@@ -1749,9 +1756,11 @@ const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++)
   document.getElementById("wBar").style.width = Math.min(100, week / GOAL * 100) + "%";
   const chain = [];
   for (let i = 6; i >= 0; i--) {
-    const d = back(i), sp = el("span", dailiesOn(dk(d)) ? "on" : "", d.toLocaleDateString(undefined, { weekday: "narrow" }));
+    const d = back(i), on = dailiesOn(dk(d)) > 0, sp = el("span", on ? "on" : "");
     if (i === 0) sp.classList.add("today");
     sp.title = d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+    // the letter and colour are visual only: screen readers hear the full date and whether a daily was finished
+    sp.append(deco(el("b", "", d.toLocaleDateString(undefined, { weekday: "narrow" }))), el("small", "vh", `${sp.title}${i === 0 ? " (today)" : ""}: ${on ? "daily finished" : "no daily"}`));
     chain.push(sp);
   }
   document.getElementById("chain").replaceChildren(...chain);
@@ -1791,8 +1800,11 @@ const cards = [...grid.querySelectorAll(".card")].map((node, i) => {
   const words = `${name} ${node.querySelector(".genre").textContent} ${node.querySelector(".tag").textContent} ${node.dataset.cat}`.toLowerCase();
   const tags = node.dataset.tags.split(" ").filter(Boolean);
   // device badge on the art, and the art itself starts the game
-  node.insertBefore(el("span", "dev", tags.includes("phone") ? "📱 + 🖥" : "🖥 Computer"), node.querySelector(".body"));
+  const dev = el("span", "dev"), phone = tags.includes("phone");
+  dev.append(deco(el("span", "", phone ? "📱 + 🖥" : "🖥 Computer")), el("span", "vh", phone ? "Plays on phone or computer" : "Best on a computer"));   // read as words, not emoji names
+  node.insertBefore(dev, node.querySelector(".body"));
   node.querySelector(".art").addEventListener("click", () => { location.href = play; });
+  node.querySelectorAll(".buttons .btn").forEach((b) => b.setAttribute("aria-label", `${b.textContent.trim()}: ${name}`));   // a links list reads "PLAY: Ghost Lap", not 44 bare "PLAY"s
   return { node, id, i, name, play, words, tags, cat: node.dataset.cat };
 });
 const GROUPS = [
@@ -1893,8 +1905,8 @@ render();
       t.style.setProperty("--c", `var(--${c.id})`);
       nm.append(el("b", "", c.name), el("div", "g", c.node.querySelector(".genre").textContent));
       top.append(deco(el("span", "ico", ICONS[c.id] || "🧩")), nm);
-      const row = el("div", "row"), play = el("a", "main", "PLAY"); play.href = c.play; row.append(play);
-      if (d) { const a = el("a", "", "TODAY'S"); a.href = d.href; a.title = d.text; row.append(a); }
+      const row = el("div", "row"), play = el("a", "main", "PLAY"); play.href = c.play; play.setAttribute("aria-label", `PLAY: ${c.name}`); row.append(play);
+      if (d) { const a = el("a", "", "TODAY'S"); a.href = d.href; a.title = d.text; a.setAttribute("aria-label", `TODAY'S: ${d.text}, ${c.name}`); row.append(a); }
       t.append(top, el("div", "st" + (s.done ? " done" : ""), s.done ? "Today's done ✓" : s.played ? `Level ${s.level}` : "Not played yet"), row);
       return t;
     }));
