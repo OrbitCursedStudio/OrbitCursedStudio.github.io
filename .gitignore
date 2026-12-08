@@ -153,6 +153,11 @@
 /games/seven-locks/*
 !/games/seven-locks/index.html
 !/games/seven-locks/game.js
+!/games/the-214/
+/games/the-214/*
+!/games/the-214/index.html
+!/games/the-214/game.js
+!/games/the-214/art/
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
