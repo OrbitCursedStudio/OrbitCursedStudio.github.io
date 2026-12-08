@@ -145,6 +145,10 @@
 /games/ceiling-service/*
 !/games/ceiling-service/index.html
 !/games/ceiling-service/game.js
+!/games/moth-motel/
+/games/moth-motel/*
+!/games/moth-motel/index.html
+!/games/moth-motel/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
