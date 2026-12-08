@@ -161,6 +161,10 @@
 /games/weather-clerk/*
 !/games/weather-clerk/index.html
 !/games/weather-clerk/game.js
+!/games/fluffhold/
+/games/fluffhold/*
+!/games/fluffhold/index.html
+!/games/fluffhold/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
