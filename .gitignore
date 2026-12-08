@@ -157,6 +157,10 @@
 !/games/the-214/index.html
 !/games/the-214/game.js
 !/games/the-214/art/
+!/games/weather-clerk/
+/games/weather-clerk/*
+!/games/weather-clerk/index.html
+!/games/weather-clerk/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
