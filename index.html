@@ -443,6 +443,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico" aria-hidden="true">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico" aria-hidden="true">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico" aria-hidden="true">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/scribble-stalker/?daily" style="--c: var(--ss)"><span class="ico" aria-hidden="true">✏️</span><span><b>Scribble Stalker</b><small id="d-ss">Today's monster, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/pantomime-derby/?daily" style="--c: var(--pd)"><span class="ico" aria-hidden="true">🏇</span><span><b>Pantomime Derby</b><small id="d-pd">Today's derby, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/fluffhold/?daily" style="--c: var(--fh)"><span class="ico" aria-hidden="true">🐇</span><span><b>Fluffhold</b><small id="d-fh">Today's crumb rush, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/weather-clerk/?daily" style="--c: var(--wc)"><span class="ico" aria-hidden="true">🌦️</span><span><b>Weather Clerk</b><small id="d-wc">Today's week, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -526,6 +527,8 @@
           <details class="how"><summary>About and how to play</summary>
             <p>Pass the device round: one of you draws the head, others the body, arms and legs, 30 seconds each, and nobody peeks. Then meet what you made. What you drew decides how it hunts: long legs run fast, a big head sees far, long arms grab from farther, and a big body gets stuck in doorways.</p>
             <p><b>Goal:</b> Find the four torn sketchbook pages hidden in the house. Each one rubs out a part of the monster (no head and it is nearly blind, no legs and it crawls). Find all four to erase it. Walk quietly, hide in wardrobes and under beds, and don't let it see you climb in. Scarier monsters score more. Play alone, or with up to four people on one computer.</p>
+            <p><b>Caught?</b> You come back as a ghost: float through walls and rattle to lure the monster away from your friends. Playing alone, it fumbles its first grab, so you get one lucky escape.</p>
+            <p><b>Today's monster:</b> one monster and house a day, the same for everyone. Try to beat your best. Your favourite monsters go in the gallery, and you can save a picture or a short clip to share.</p>
             <p><b>Computer:</b> Player 1 WASD, Shift sprints, E hides · Player 2 arrows, Right Shift, . · Players 3 and 4: IJKL and the number pad · gamepads work · Esc pauses · M mutes</p>
             <p><b>Phone:</b> Draw with your finger · drag anywhere to move (drag far to sprint) · tap Hide by a wardrobe or bed · extra players become computer friends</p>
             <p><b>Tip:</b> Sprinting is loud. If it hasn't seen you, walking past it in the dark is often safer.</p>
@@ -534,6 +537,7 @@
           <div class="xp"><i id="xp-ss" style="width:0"></i></div>
           <div class="buttons">
             <a class="btn main" href="games/scribble-stalker/">PLAY</a>
+            <a class="btn" href="games/scribble-stalker/?daily">TODAY'S MONSTER</a>
           </div>
         </div>
       </article>
@@ -1643,7 +1647,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily");
 fill("sd", "stampede", "stampede.best", "stampede.daily");
 fill("ow", "oneway", "oneway.best", "oneway.daily");
 fill("tt", "toast", "toast.best", "toast.daily");
-fill("ss", "scribble", "scribble.best", null);
+fill("ss", "scribble", "scribble.best", "scribble.daily");
 fill("pd", "derby", "derby.best", "derby.daily");
 fill("fh", "fluff", "fluff.best", "fluff.daily");
 fill("wc", "clerk", "clerk.best", "clerk.daily");
@@ -2148,17 +2152,26 @@ runWhenVisible(document.getElementById("art-ss"), (x, t) => { // Scribble Stalke
   for (let i = 0; i < 14; i++) { x.fillStyle = i % 2 ? "#2a2018" : "#30251c"; x.fillRect(0, 120 + i * 6, W, 6); }
   x.fillStyle = "#1c1822"; x.fillRect(0, 0, W, 118); x.fillStyle = "#14111a"; x.fillRect(0, 108, W, 12);
   // a torn page glinting on the floor
-  x.save(); x.translate(560, 160); x.rotate(Math.sin(t * 2) * 0.06); x.fillStyle = "#efe6d2"; x.beginPath(); x.moveTo(-14, -18); x.lineTo(14, -18); x.lineTo(10, -4); x.lineTo(15, 6); x.lineTo(12, 18); x.lineTo(-14, 18); x.closePath(); x.fill();
+  x.save(); x.translate(305, 176); x.rotate(Math.sin(t * 2) * 0.06); x.fillStyle = "#efe6d2"; x.beginPath(); x.moveTo(-14, -18); x.lineTo(14, -18); x.lineTo(10, -4); x.lineTo(15, 6); x.lineTo(12, 18); x.lineTo(-14, 18); x.closePath(); x.fill();
   x.fillStyle = "#7a2a2a"; x.font = "900 8px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("LEGS", 0, 0); x.restore();
   // the runner and their torch
-  const px = 170 + Math.sin(t * 0.7) * 10, py = 158, bounce = Math.abs(Math.sin(t * 9)) * 3;
+  const px = 228 + Math.sin(t * 0.7) * 10, py = 158, bounce = Math.abs(Math.sin(t * 9)) * 3;
   const g = x.createRadialGradient(px, py, 10, px, py, 150); g.addColorStop(0, "rgba(255,236,190,0.30)"); g.addColorStop(1, "rgba(255,236,190,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#00000066"; x.beginPath(); x.ellipse(px, py + 12, 12, 4, 0, 0, Math.PI * 2); x.fill();
-  x.fillStyle = "#ffd34d"; x.beginPath(); x.arc(px, py - bounce, 11, 0, Math.PI * 2); x.fill();
-  x.fillStyle = "#1a1622"; x.beginPath(); x.arc(px - 4, py - 2 - bounce, 3.5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#00000066"; x.beginPath(); x.ellipse(px, py + 22, 13, 4, 0, 0, Math.PI * 2); x.fill();
+  // a kid in striped pyjamas with a torch, looking back over their shoulder
+  const kb = py - bounce, sw = Math.sin(t * 9) * 5; x.lineCap = "round";
+  for (const k of [-1, 1]) { x.strokeStyle = "#f4ecdc"; x.lineWidth = 8; x.beginPath(); x.moveTo(px + k * 4, kb + 6); x.lineTo(px + k * 4 + k * sw, py + 20); x.stroke(); x.strokeStyle = "#9a7a20"; x.lineWidth = 5.5; x.stroke(); }
+  x.fillStyle = "#f4ecdc"; x.beginPath(); x.roundRect(px - 11, kb - 16, 22, 25, 7); x.fill(); x.fillStyle = "#ffd34d"; x.beginPath(); x.roundRect(px - 9.5, kb - 14.5, 19, 22, 6); x.fill();
+  x.fillStyle = "#ffe9a0"; for (let k = 0; k < 3; k++) x.fillRect(px - 9.5, kb - 11 + k * 7, 19, 2.2);
+  x.strokeStyle = "#ffd34d"; x.lineWidth = 5; x.beginPath(); x.moveTo(px - 9, kb - 10); x.lineTo(px - 20, kb - 4); x.stroke(); x.fillStyle = "#5a5a66"; x.fillRect(px - 28, kb - 7, 9, 5); x.fillStyle = "#ffe9a0"; x.fillRect(px - 31, kb - 8, 3, 7);
+  x.fillStyle = "#f4ecdc"; x.beginPath(); x.arc(px, kb - 25, 12.5, 0, Math.PI * 2); x.fill(); x.fillStyle = "#f1d0b0"; x.beginPath(); x.arc(px, kb - 25, 11, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#3a2a20"; x.beginPath(); x.arc(px, kb - 27, 11, Math.PI * 1.02, Math.PI * 1.98); x.fill();
+  x.fillStyle = "#fff"; x.beginPath(); x.arc(px + 2, kb - 24, 3.2, 0, Math.PI * 2); x.arc(px + 8, kb - 24, 3.2, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#1a1622"; x.beginPath(); x.arc(px + 3.5, kb - 24, 1.6, 0, Math.PI * 2); x.arc(px + 9.5, kb - 24, 1.6, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#3a1a1a"; x.beginPath(); x.ellipse(px + 5, kb - 18, 2, 2.6, 0, 0, Math.PI * 2); x.fill();
   // the scribbled monster: wobbly chalk lines that "boil", red eyes
   const f = Math.floor(t * 8) % 3, j = (k) => Math.sin(k * 12.9898 + f * 78.233) * 1.6;
-  const mx = 410 + Math.sin(t * 0.7 - 0.6) * 14, my = 186, step = Math.sin(t * 5);
+  const mx = 400 + Math.sin(t * 0.7 - 0.6) * 14, my = 186, step = Math.sin(t * 5);
   const line = (pts) => { x.beginPath(); pts.forEach(([a, b], k) => (k ? x.lineTo(a + j(k + a), b + j(k + b)) : x.moveTo(a + j(k + a), b + j(k + b)))); x.stroke(); };
   x.lineCap = x.lineJoin = "round";
   for (const [w, c] of [[7, "rgba(246,239,224,0.35)"], [3, "#f4ecdc"]]) {
