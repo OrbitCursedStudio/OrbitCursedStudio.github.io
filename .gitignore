@@ -177,6 +177,10 @@
 /games/pantomime-derby/*
 !/games/pantomime-derby/index.html
 !/games/pantomime-derby/game.js
+!/games/scribble-stalker/
+/games/scribble-stalker/*
+!/games/scribble-stalker/index.html
+!/games/scribble-stalker/game.js
 !/games/shadow-ferry/
 /games/shadow-ferry/*
 !/games/shadow-ferry/index.html
