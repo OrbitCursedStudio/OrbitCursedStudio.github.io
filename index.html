@@ -25,7 +25,7 @@
   <style>
     :root { --bg: #07060f; --card: #120f24; --card2: #171331; --line: #2a2448; --text: #f1edff; --dim: #8d87b0;
             --acc: #b06dff; --acc2: #4df3ff; --hot: #ffb84d; --ok: #7dff9b;
-            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; --sf: #7ee0ff; --pa: #ffd36b; --ph: #b8a0ff; --dg: #9fe870; --cw: #f0c060; --rf: #7fe0d0; --hm: #b48cff; --cs: #ffb070; --mm: #ff8ac0; --sl: #ffd23f; --nb: #ff9a3c; --wc: #ffb347; --fh: #c8b0ff; --pd: #ffd34d; --ss: #ff5a4a; }
+            --sr: #4df3ff; --sr2: #7dff9b; --rp: #ffd166; --cb: #9be564; --inf: #b06dff; --tue: #c23b3b; --pp: #f2a541; --gl: #ff4d8d; --sd: #ff9f43; --ow: #9fe8ff; --tt: #ffc46b; --rr: #e08a4f; --hk: #f2c46d; --fy: #d4ff6b; --mp: #6be4ff; --bb: #ffcf5c; --lc: #ff8a5c; --pj: #5cc8ff; --sv: #6bffc8; --cc: #8fe36b; --bz: #ff9fb8; --ck: #c58cff; --hx: #ffb35c; --bi: #ffd36b; --pz: #7ad8ff; --es: #9f8cff; --rj: #8fb8ff; --lt: #ffb35c; --bt: #ffd23f; --fl: #ffd9a0; --lf: #ff9fc0; --sf: #7ee0ff; --pa: #ffd36b; --ph: #b8a0ff; --dg: #9fe870; --cw: #f0c060; --rf: #7fe0d0; --hm: #b48cff; --cs: #ffb070; --mm: #ff8ac0; --sl: #ffd23f; --nb: #ff9a3c; --wc: #ffb347; --fh: #c8b0ff; --pd: #ffd34d; --ss: #ff5a4a; --cf: #ffd84a; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body { margin: 0; background: var(--bg); color: var(--text);
@@ -98,7 +98,7 @@
             display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s; }
     .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 50px #0008, 0 0 0 1px var(--c); }
         .card.sr { --c: var(--sr); } .card.rp { --c: var(--rp); } .card.cb { --c: var(--cb); } .card.inf { --c: var(--inf); }
-    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); } .card.ph { --c: var(--ph); } .card.dg { --c: var(--dg); } .card.cw { --c: var(--cw); } .card.rf { --c: var(--rf); } .card.hm { --c: var(--hm); } .card.cs { --c: var(--cs); } .card.mm { --c: var(--mm); } .card.sl { --c: var(--sl); } .card.nb { --c: var(--nb); } .card.wc { --c: var(--wc); } .card.fh { --c: var(--fh); } .card.ss { --c: var(--ss); } .card.pd { --c: var(--pd); }
+    .card.tue { --c: var(--tue); } .card.pp { --c: var(--pp); } .card.gl { --c: var(--gl); } .card.sd { --c: var(--sd); } .card.ow { --c: var(--ow); } .card.tt { --c: var(--tt); } .card.rr { --c: var(--rr); } .card.hk { --c: var(--hk); } .card.fy { --c: var(--fy); } .card.mp { --c: var(--mp); } .card.bb { --c: var(--bb); } .card.lc { --c: var(--lc); } .card.pj { --c: var(--pj); } .card.sv { --c: var(--sv); } .card.cc { --c: var(--cc); } .card.bz { --c: var(--bz); } .card.ck { --c: var(--ck); } .card.hx { --c: var(--hx); } .card.bi { --c: var(--bi); } .card.pz { --c: var(--pz); } .card.es { --c: var(--es); } .card.rj { --c: var(--rj); } .card.lt { --c: var(--lt); } .card.bt { --c: var(--bt); } .card.fl { --c: var(--fl); } .card.lf { --c: var(--lf); } .card.sf { --c: var(--sf); } .card.pa { --c: var(--pa); } .card.ph { --c: var(--ph); } .card.dg { --c: var(--dg); } .card.cw { --c: var(--cw); } .card.rf { --c: var(--rf); } .card.hm { --c: var(--hm); } .card.cs { --c: var(--cs); } .card.mm { --c: var(--mm); } .card.sl { --c: var(--sl); } .card.nb { --c: var(--nb); } .card.wc { --c: var(--wc); } .card.fh { --c: var(--fh); } .card.ss { --c: var(--ss); } .card.cf { --c: var(--cf); } .card.pd { --c: var(--pd); }
     .art { height: 200px; display: block; width: 100%; background: #08070f; object-fit: cover; }   /* crop, never squash */
     .ribbon { position: absolute; top: 14px; left: 14px; font: 900 11px system-ui, sans-serif; letter-spacing: 1px; padding: 5px 9px;
               border-radius: 8px; background: var(--c); color: #0b0a12; }
@@ -443,6 +443,7 @@
       <a class="daily" href="games/stampede-desk/?daily" style="--c: var(--sd)"><span class="ico" aria-hidden="true">📋</span><span><b>Stampede Desk</b><small id="d-sd">Today's pile, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/one-way-ghost/?daily" style="--c: var(--ow)"><span class="ico" aria-hidden="true">🕯️</span><span><b>One-Way Ghost</b><small id="d-ow">Today's house, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/tether-toast/?daily" style="--c: var(--tt)"><span class="ico" aria-hidden="true">🔥</span><span><b>Tether &amp; Toast</b><small id="d-tt">Today's flames, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="daily" href="games/captioned-footsteps/?daily" style="--c: var(--cf)"><span class="ico" aria-hidden="true">🕶️</span><span><b>Captioned Footsteps</b><small id="d-cf">Today's night shift, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/scribble-stalker/?daily" style="--c: var(--ss)"><span class="ico" aria-hidden="true">✏️</span><span><b>Scribble Stalker</b><small id="d-ss">Today's monster, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/pantomime-derby/?daily" style="--c: var(--pd)"><span class="ico" aria-hidden="true">🏇</span><span><b>Pantomime Derby</b><small id="d-pd">Today's derby, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
       <a class="daily" href="games/fluffhold/?daily" style="--c: var(--fh)"><span class="ico" aria-hidden="true">🐇</span><span><b>Fluffhold</b><small id="d-fh">Today's crumb rush, same for everyone</small></span><span class="go" aria-hidden="true">›</span></a>
@@ -517,6 +518,29 @@
     <p class="shown" id="shown" aria-live="polite"></p>
 
     <div class="grid" id="grid">
+      <article class="card cf" data-cat="adventure" data-tags="phone">
+        <canvas class="art" id="art-cf" width="640" height="200" aria-hidden="true"></canvas>
+        <span class="ribbon">NEW</span>
+        <div class="body">
+          <div class="genre">Story horror with captions</div>
+          <h3>Captioned Footsteps</h3>
+          <p class="tag">You can't hear. Your glasses turn every sound into a caption. Something in the snowed-in lodge hunts by sound, and it has learned to write captions too.</p>
+          <details class="how"><summary>About and how to play</summary>
+            <p>Wren is the winter caretaker of Larkspur Lodge, alone until the plough comes. She is deaf, so her new glasses print what they hear as subtitles, each with an arrow toward the sound. Over three nights, do the jobs on the owner's clipboard while the Hush, a tall pale thing that hunts by sound and can't see, walks the halls.</p>
+            <p><b>Goal:</b> Finish each night's jobs and get to bed (on the last night, drive out). Sneaking is silent, walking is quiet, running is loud. Stand completely still and it can't find you, even right beside you. Hide under beds and in wardrobes. Then it starts writing lies: a real sound makes a bright ring on its source, a lie doesn't. Doubt a caption to catch a lie and see where it really was.</p>
+            <p><b>Night Shift:</b> after night one, the same lodge with new jobs and lies from the start, scored for jobs, caught lies and speed. Today's shift is the same for everyone. The lodge is silent on purpose: you play with sound off or on.</p>
+            <p><b>Computer:</b> WASD or arrows · C sneaks · Shift runs · hold E to use · Space hides · Q (or 1-3) doubts a caption · Esc pauses · gamepads work</p>
+            <p><b>Phone:</b> Drag anywhere to move (a little sneaks, far runs) · hold USE · tap HIDE · tap a caption to doubt it</p>
+            <p><b>Tip:</b> Don't freeze on the spot where you were last loud. That's where it is going.</p>
+          </details>
+          <div class="stats" id="stats-cf"></div>
+          <div class="xp"><i id="xp-cf" style="width:0"></i></div>
+          <div class="buttons">
+            <a class="btn main" href="games/captioned-footsteps/">PLAY</a>
+            <a class="btn" href="games/captioned-footsteps/?daily">TODAY'S SHIFT</a>
+          </div>
+        </div>
+      </article>
       <article class="card ss" data-cat="party" data-tags="phone quick">
         <canvas class="art" id="art-ss" width="640" height="200" aria-hidden="true"></canvas>
         <span class="ribbon">NEW</span>
@@ -1647,6 +1671,7 @@ fill("gl", "ghostlap", "ghostlap.best", "ghostlap.daily");
 fill("sd", "stampede", "stampede.best", "stampede.daily");
 fill("ow", "oneway", "oneway.best", "oneway.daily");
 fill("tt", "toast", "toast.best", "toast.daily");
+fill("cf", "footsteps", "footsteps.best", "footsteps.daily");
 fill("ss", "scribble", "scribble.best", "scribble.daily");
 fill("pd", "derby", "derby.best", "derby.daily");
 fill("fh", "fluff", "fluff.best", "fluff.daily");
@@ -1861,7 +1886,7 @@ const GROUPS = [
   ["adventure", "🗺️ Bigger adventures", "Longer games with a world or a story"],
 ];
 // the fun ranking (best first; owner's list item 1). Games missing here go after the ranked ones, newest first.
-const RANK = ["hk", "gl", "nb", "sr", "mm", "hm", "ph", "ss", "cs", "sl", "pa", "bi", "ow", "pz", "pd", "es", "fl", "cw", "wc", "bt", "rj", "dg", "sv",
+const RANK = ["hk", "cf", "gl", "nb", "sr", "mm", "hm", "ph", "ss", "cs", "sl", "pa", "bi", "ow", "pz", "pd", "es", "fl", "cw", "wc", "bt", "rj", "dg", "sv",
   "pj", "sf", "cb", "rf", "bz", "fh", "rp", "rr", "fy", "lc", "lt", "inf", "lf", "hx", "cc", "ck", "mp", "sd", "tt", "bb", "pp", "tue"];
 const TOP = 8;   // the page opens on these; the rest live in the rooms (owner, 2026-12-08: the page was too crowded)
 const rankOf = (c) => { const r = RANK.indexOf(c.id); return r < 0 ? RANK.length + c.i : r; };
@@ -2147,7 +2172,45 @@ runWhenVisible(document.getElementById("art-rp"), (x, t) => { // Riffle Press: t
     x.fillStyle = "#fff"; for (let i = 0; i < 6; i++) x.fillRect(cx - 3, cy + B - 16 + i * 6, 6, 3);
   });
 })();
-runWhenVisible(document.getElementById("art-ss"), (x, t) => { // Scribble Stalker
+runWhenVisible(document.getElementById("art-cf"), (x, t) => { // Captioned Footsteps
+  // a lodge corridor at night: pine panelling, a snowy window, a runner rug
+  x.fillStyle = "#0b0d13"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < W; i += 16) { x.fillStyle = (i / 16) % 2 ? "#2a1e16" : "#30231a"; x.fillRect(i, 18, 16, 120); }
+  x.fillStyle = "#3a2a1c"; x.fillRect(0, 132, W, 6); x.fillStyle = "#4a3426"; x.fillRect(0, 138, W, 62); x.fillStyle = "#5a1f22"; x.fillRect(0, 160, W, 18);
+  x.fillStyle = "#1a2638"; x.fillRect(470, 40, 70, 60); x.fillStyle = "#ffffff"; for (let i = 0; i < 18; i++) x.fillRect(470 + ((i * 37 + t * 8) % 70), 40 + ((i * 23 + t * 26 * (1 + (i % 2))) % 60), 2, 2);
+  x.strokeStyle = "#5a4232"; x.lineWidth = 4; x.strokeRect(470, 40, 70, 60); x.beginPath(); x.moveTo(505, 40); x.lineTo(505, 100); x.stroke();
+  // the Hush: tall, pale, an ear for a head, listening
+  const hx = 440, tilt = Math.sin(t * 0.9) * 0.18, hs = 0.9;
+  x.save(); x.translate(hx, 172); x.scale(hs, hs); x.lineCap = "round";
+  x.strokeStyle = "#1c1a18"; x.lineWidth = 9; for (const k of [-1, 1]) { x.beginPath(); x.moveTo(k * 8, -70); x.lineTo(k * 12, -34); x.lineTo(k * 9, 0); x.stroke(); }
+  x.strokeStyle = "#cfc9bd"; x.lineWidth = 6; for (const k of [-1, 1]) { x.beginPath(); x.moveTo(k * 8, -70); x.lineTo(k * 12, -34); x.lineTo(k * 9, 0); x.stroke(); }
+  x.fillStyle = "#cfc9bd"; x.strokeStyle = "#1c1a18"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(-16, -128); x.lineTo(16, -128); x.lineTo(11, -68); x.lineTo(-11, -68); x.closePath(); x.fill(); x.stroke();
+  x.strokeStyle = "#8a8478"; x.lineWidth = 1.5; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(-11, -116 + k * 9); x.quadraticCurveTo(0, -112 + k * 9, 11, -116 + k * 9); x.stroke(); }
+  for (const k of [-1, 1]) { x.strokeStyle = "#1c1a18"; x.lineWidth = 7; x.beginPath(); x.moveTo(k * 15, -124); x.lineTo(k * 22, -82); x.lineTo(k * 20, -46); x.stroke(); x.strokeStyle = "#cfc9bd"; x.lineWidth = 4.5; x.stroke(); }
+  x.save(); x.translate(0, -132); x.rotate(tilt); x.strokeStyle = "#1c1a18"; x.lineWidth = 6; x.beginPath(); x.moveTo(0, 4); x.lineTo(0, -14); x.stroke(); x.strokeStyle = "#cfc9bd"; x.lineWidth = 4; x.stroke();
+  x.fillStyle = "#d8d2c6"; x.strokeStyle = "#1c1a18"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(0, -36, 17, 24, 0, 0, Math.PI * 2); x.fill(); x.stroke();
+  x.strokeStyle = "#7a7468"; x.lineWidth = 3; x.beginPath(); x.arc(1, -38, 10, Math.PI * 1.1, Math.PI * 2.3); x.stroke(); x.fillStyle = "#2a0e0e"; x.beginPath(); x.ellipse(1, -34, 4, 6, 0, 0, Math.PI * 2); x.fill();
+  x.restore(); x.fillStyle = "#5a1414"; x.beginPath(); x.ellipse(0, -126, 4, 2, 0, 0, Math.PI * 2); x.fill();
+  x.restore();
+  // Wren with her torch and glasses
+  const wx = 190 + Math.sin(t * 0.5) * 6, wy = 172;
+  const g = x.createRadialGradient(wx + 20, wy - 40, 10, wx + 20, wy - 40, 260); g.addColorStop(0, "rgba(255,190,110,0.32)"); g.addColorStop(1, "rgba(255,190,110,0)");
+  x.fillStyle = g; x.beginPath(); x.moveTo(wx + 14, wy - 40); x.lineTo(W, wy - 140); x.lineTo(W, wy + 40); x.closePath(); x.fill();
+  // darkness everywhere else
+  const d = x.createRadialGradient(wx + 60, wy - 40, 40, wx + 60, wy - 40, 420); d.addColorStop(0, "rgba(5,6,10,0.1)"); d.addColorStop(1, "rgba(5,6,10,0.85)"); x.fillStyle = d; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#00000088"; x.beginPath(); x.ellipse(wx, wy + 2, 14, 4, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#2a3048"; x.fillRect(wx - 8, wy - 26, 7, 26); x.fillRect(wx + 1, wy - 26, 7, 26);
+  x.fillStyle = "#f2ead8"; x.beginPath(); x.roundRect(wx - 13, wy - 58, 26, 34, 8); x.fill(); x.strokeStyle = "#6a4a30"; x.lineWidth = 3; x.beginPath(); x.moveTo(wx - 10, wy - 56); x.lineTo(wx + 10, wy - 30); x.stroke();
+  x.fillStyle = "#f2ead8"; x.fillRect(wx + 8, wy - 48, 12, 7); x.fillStyle = "#5a5a66"; x.fillRect(wx + 18, wy - 49, 9, 8);
+  x.fillStyle = "#f1cfaa"; x.beginPath(); x.arc(wx, wy - 70, 12, 0, Math.PI * 2); x.fill(); x.fillStyle = "#1e1a1c"; x.beginPath(); x.arc(wx - 1, wy - 74, 12.5, Math.PI * 0.95, Math.PI * 2.05); x.fill();
+  x.fillStyle = "#9fd6ff"; x.strokeStyle = "#141418"; x.lineWidth = 2; x.beginPath(); x.roundRect(wx + 1, wy - 74, 11, 7, 2); x.fill(); x.stroke();
+  // a real step pulses at its feet; the captions (the last one is its lie)
+  const k = (t * 0.8) % 1; x.strokeStyle = `rgba(255,246,208,${1 - k})`; x.lineWidth = 2; x.beginPath(); x.ellipse(hx, 174, 10 + k * 26, 4 + k * 8, 0, 0, Math.PI * 2); x.stroke();
+  const lie = Math.floor(t / 3) % 2 === 1;
+  const caps = lie ? [["", "[slow, heavy footsteps, close]"], ["Dagny: ", "Wren? Come down to the lobby."]] : [["", "[wind howls at the window]"], ["", "[slow, heavy footsteps, close]"]];
+  x.font = "700 13px system-ui, sans-serif"; x.textBaseline = "middle"; x.textAlign = "left";
+  caps.forEach(([who, text], i) => { const w = x.measureText(who + text).width + 16, cx = 320 - w / 2, cy = 160 + i * 22; x.fillStyle = "rgba(8,8,12,0.85)"; x.fillRect(cx, cy - 9, w, 19); x.fillStyle = "#ffd84a"; x.fillText(who, cx + 8, cy + 1); x.fillStyle = "#fff"; x.fillText(text, cx + 8 + x.measureText(who).width, cy + 1); });
+});runWhenVisible(document.getElementById("art-ss"), (x, t) => { // Scribble Stalker
   x.fillStyle = "#0c0a12"; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 14; i++) { x.fillStyle = i % 2 ? "#2a2018" : "#30251c"; x.fillRect(0, 120 + i * 6, W, 6); }
   x.fillStyle = "#1c1822"; x.fillRect(0, 0, W, 118); x.fillStyle = "#14111a"; x.fillRect(0, 108, W, 12);

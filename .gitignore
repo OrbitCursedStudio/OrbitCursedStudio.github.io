@@ -192,3 +192,7 @@
 *.pem
 *secret*
 *token*
+!/games/captioned-footsteps/
+/games/captioned-footsteps/*
+!/games/captioned-footsteps/index.html
+!/games/captioned-footsteps/game.js
