@@ -63,6 +63,10 @@ The home of 38 free, original browser games, with a daily challenge for most of 
 | **[TUESDAY](https://orbitcursedstudio.github.io/tuesday-game/)** | Psychological horror | 🖥 Computer |
 | **[Infinity](https://orbitcursedstudio.github.io/infinity-demo/)** | Pixel-art roguelike | 📱 Phone + 🖥 computer |
 
+### 🌳 In the making
+
+**[Bellbough](https://orbitcursedstudio.github.io/games/bellbough/)**: a creature-collecting RPG about a parcel that is a hundred years late. Not playable yet; the page has the trailer and pictures.
+
 ---
 
 This repository holds only the published site and compiled games, served by GitHub Pages. The source code is private.

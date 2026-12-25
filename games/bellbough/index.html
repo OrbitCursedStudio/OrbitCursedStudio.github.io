@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bellbough · Orbit Cursed Studio</title>
+  <meta name="description" content="Bellbough is a creature-collecting RPG with turn-based battles, about a parcel that is a hundred years late. Still being made by Orbit Cursed Studio.">
+  <meta name="theme-color" content="#10172b">
+  <link rel="canonical" href="https://orbitcursedstudio.github.io/games/bellbough/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit Cursed Studio">
+  <meta property="og:title" content="Bellbough">
+  <meta property="og:description" content="One parcel. A hundred years late. A creature-collecting RPG, still being made.">
+  <meta property="og:url" content="https://orbitcursedstudio.github.io/games/bellbough/">
+  <meta property="og:image" content="https://orbitcursedstudio.github.io/games/bellbough/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bellbough: a courier on a branch at night, with a lantern and a parcel">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { --night: #10172b; --deep: #0a0f1e; --line: #33456f; --paper: #f4e6c8; --text: #e6e9f5; --dim: #a9b3d1; --lamp: #ffc85a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--deep); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+           -webkit-text-size-adjust: 100%; }
+    a { color: var(--lamp); }
+    :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
+    .back { display: inline-block; padding: 14px 0; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
+    .back:hover { color: var(--lamp); }
+    .top { background: var(--night); padding-top: env(safe-area-inset-top); }
+    .scene { width: 100%; height: clamp(230px, 34vw, 460px); object-fit: cover; object-position: 50% 40%; }
+    .intro { background: linear-gradient(var(--night), var(--deep)); padding: 26px 0 8px; }
+    h1 { margin: 0; } h1 img { width: min(100%, 520px); height: auto; }
+    .state { display: inline-block; margin: 20px 0 0; padding: 6px 12px; border-radius: 6px; background: var(--paper); color: #2a1d10; font-weight: 800; font-size: 14px; }
+    .lead { max-width: 36em; margin: 16px 0 0; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.5; }
+    h2 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 30px); line-height: 1.2; font-weight: 900; color: var(--paper); }
+    section { margin-top: 52px; }
+    video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; }
+    .row + .row { margin-top: 44px; }
+    .row p { margin: 0; max-width: 32em; }
+    .row:nth-child(even) .shot { order: 2; }
+    .shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .note { padding: 22px 24px; border-radius: 14px; background: var(--night); border: 1px solid var(--line); }
+    .note h2 { font-size: 21px; } .note p { margin: 0 0 10px; color: var(--dim); font-size: 16px; } .note p:last-child { margin: 0; }
+    footer { margin-top: 56px; padding: 24px 0 calc(30px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--dim); font-size: 15px; }
+    @media (max-width: 720px) {
+      section { margin-top: 42px; }
+      .row { grid-template-columns: 1fr; gap: 14px; }
+      .row:nth-child(even) .shot { order: 0; }
+      .more { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="wrap"><a class="back" href="../../">‹ Orbit Cursed Studio</a></div></div>
+  <img class="scene" src="img/hero.webp" width="2200" height="710" alt="A courier sits on a huge branch at night, with a lantern, a small parcel and a black cat beside them">
+  <div class="intro"><div class="wrap">
+    <h1><img src="img/logo.webp" width="1000" height="230" alt="Bellbough"></h1>
+    <p class="state">Still being made</p>
+    <p class="lead">You have one parcel left to deliver. It is a hundred years late, and the address says "The Top." Climb a tree so big it has towns in it, befriend the strange creatures that live there, and fight your way up in turn-based battles. Somebody up there has been waiting.</p>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <section aria-label="Trailer">
+    <video controls playsinline preload="none" poster="img/camp.webp" width="1280" height="720" aria-label="Bellbough trailer, 52 seconds, with sound">
+      <source src="trailer.mp4" type="video/mp4">
+      <a href="trailer.mp4">Watch the trailer</a>
+    </video>
+  </section>
+
+  <section>
+    <div class="row">
+      <a class="shot" href="img/lower_yield.webp"><img loading="lazy" src="img/lower_yield-s.webp" width="800" height="450" alt="The courier and a small red bull walk through a farming village among the roots"></a>
+      <div><h2>A whole world in one tree</h2><p>Turnip fields in the roots, a lake that hangs in the branches, a mushroom market, mines, a desert of bark, frozen boughs, and a place where sound stops.</p></div>
+    </div>
+    <div class="row">
+      <a class="shot" href="img/stamp.webp"><img loading="lazy" src="img/stamp-s.webp" width="800" height="450" alt="A new stamp showing Snugrub, a worried grub living in a striped sock"></a>
+      <div><h2>104 Boughlings</h2><p>Small furious bulls, cats that have trouble with their shadows, and worse. Tire one out, hold out a postage stamp, and it decides. No luck and no percentages: if it is tired, it comes. If it isn't, it eats the stamp.</p></div>
+    </div>
+    <div class="row">
+      <a class="shot" href="img/fight.webp"><img loading="lazy" src="img/fight-s.webp" width="800" height="450" alt="A battle between Huffox the bull and Harvestout, a pig covered in vegetables, with four moves to choose from"></a>
+      <div><h2>Turn-based battles</h2><p>Eight elements, five in a team, and creatures that grow in odd ways. A Huffox grows up by losing.</p></div>
+    </div>
+    <div class="row">
+      <a class="shot" href="img/camp.webp"><img loading="lazy" src="img/camp-s.webp" width="800" height="450" alt="The courier and four creatures around a camp fire at night"></a>
+      <div><h2>Things to do that are not saving the world</h2><p>Jobs on the board, a camp fire where your team sits down with you, fishing, cooking, clothes, a house of your own.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>More from the climb</h2>
+    <div class="more">
+      <a class="shot" href="img/lake.webp"><img loading="lazy" src="img/lake-s.webp" width="800" height="450" alt="Rowing a small boat across the green lake"></a>
+      <a class="shot" href="img/market.webp"><img loading="lazy" src="img/market-s.webp" width="800" height="450" alt="The mushroom market, with a baker holding pies"></a>
+      <a class="shot" href="img/desert.webp"><img loading="lazy" src="img/desert-s.webp" width="800" height="450" alt="Striped tents and traders in the desert of bark"></a>
+      <a class="shot" href="img/room.webp"><img loading="lazy" src="img/room-s.webp" width="800" height="450" alt="A warm room full of knitting, with snow outside the window"></a>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>Made with help from AI tools</h2>
+    <p>Bellbough is made by a very small studio with a lot of help from AI tools. Most of the art, including the pictures on this page, was made with two image generators, OpenAI's Codex and FLUX.2 klein, then cut out, corrected, recolored and animated with our own tools. Some pictures were drawn by program code written with Claude.</p>
+    <p>The story and dialogue were drafted with Claude from the studio's own ideas and decisions. The creatures' voices come from the Kokoro text-to-speech program, and the music and sound effects are made by code written with Claude. The game's code was also written with AI help. Nothing is generated while you play.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">The game is still being made, so what you see here can change. © 2026 Orbit Cursed Studio. <a href="../../">See the games you can play now</a></div></footer>
+</body>
+</html>

@@ -196,3 +196,12 @@
 /games/captioned-footsteps/*
 !/games/captioned-footsteps/index.html
 !/games/captioned-footsteps/game.js
+# Bellbough: not a playable game, only its page, trailer and pictures
+!/games/bellbough/
+/games/bellbough/*
+!/games/bellbough/index.html
+!/games/bellbough/trailer.mp4
+!/games/bellbough/img/
+/games/bellbough/img/*
+!/games/bellbough/img/*.webp
+!/games/bellbough/img/share.jpg

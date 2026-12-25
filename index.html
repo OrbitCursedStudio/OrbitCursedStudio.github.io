@@ -130,6 +130,17 @@
     .tue .btn.main { color: #fff; }
     .btn:hover { filter: brightness(1.1); } .btn:active { transform: scale(.98); }
 
+    /* a bigger game still being made (Bellbough): not a .card, so the counts, search and rooms skip it */
+    .making { display: grid; grid-template-columns: 1.1fr .9fr; border-radius: 22px; overflow: hidden; text-decoration: none;
+              background: #10172b; border: 1px solid #33456f; transition: border-color .15s; }
+    .making:hover { border-color: #ffc85a; }
+    .making img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1232 / 706; }
+    .making .txt { padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; }
+    .making h3 { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.1; color: #ffc85a; }
+    .making p { margin: 0; color: #dfe3f3; }
+    .making .see { margin-top: 6px; padding: 13px 20px; border-radius: 14px; font-weight: 800; background: #ffc85a; color: #10172b; }
+    @media (max-width: 760px) { .making { grid-template-columns: 1fr; } .making .txt { padding: 18px 18px 20px; } }
+
     /* coming soon */
     .soon { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px;
             border: 1px dashed var(--line); color: var(--dim); }
@@ -343,7 +354,8 @@
       .alld .daily .ico { display: none; }
       .alld .daily .go { display: none; }
     }
-    @media (max-width: 380px) { .brand span { display: none; } }
+    @media (max-width: 480px) { .brand span { display: none; } }   /* the name and the links together were wider than a phone */
+    @media (max-width: 350px) { .links a { padding: 8px 8px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .card:hover { transition: none; transform: none; } }
   </style>
 </head>
@@ -406,6 +418,19 @@
   <section id="continue" class="wrap" hidden>
     <div class="head"><div><h2 class="sec">Continue playing</h2><p class="sub">Your latest games on this device.</p></div></div>
     <div class="cont" id="cont"></div>
+  </section>
+
+  <section id="making" class="wrap">
+    <div class="head"><div><h2 class="sec">In the making</h2><p class="sub">Our next big game. You can't play it yet, but you can see it.</p></div></div>
+    <a class="making" href="games/bellbough/">
+      <img src="games/bellbough/img/cover.webp" width="1232" height="706" alt="Bellbough: a courier sits on a branch at night beside a lantern and a parcel, looking at a lit house">
+      <div class="txt">
+        <div class="genre">Creature-collecting RPG</div>
+        <h3>Bellbough</h3>
+        <p>You have one parcel left to deliver. It is a hundred years late, and the address says "The Top." Climb a tree so big it has towns in it.</p>
+        <span class="see">Watch the trailer</span>
+      </div>
+    </a>
   </section>
 
   <section id="pass" class="wrap" hidden>
@@ -1543,7 +1568,7 @@
       <button class="door all" id="showAll" type="button"><span class="ico" aria-hidden="true">▦</span><span><b>Every game here</b><small id="allN">All the cards, with search and filters</small></span><span class="go" aria-hidden="true">SHOW ›</span></button>
     </div>
     <div class="empty" id="empty" hidden><b>No games match.</b> Try another word or filter. <button class="tbtn" id="clear" type="button">Clear filters</button></div>
-    <div class="soon"><b>More on the way.</b> New games land here as they are finished, each one free to play.</div>
+    <div class="soon"><b>More on the way.</b> New browser games land here as they are finished, each one free to play.</div>
   </section>
 
   <dialog id="room" aria-labelledby="pzTitle">
@@ -1570,7 +1595,7 @@
         <p>Your progress, streaks and unlocks are saved in this browser on this device, so there is nothing to sign up for.</p>
       </div>
       <div class="promise">
-        <div><span>🎮</span><p><b>Free to play</b><small>Every game on this site is free. No paywalls in the middle of a run.</small></p></div>
+        <div><span>🎮</span><p><b>Free to play</b><small>Every game you can play on this site is free. No paywalls in the middle of a run.</small></p></div>
         <div><span>⚖️</span><p><b>Fair by design</b><small>No loot boxes, no fake countdowns, no pressure to pay. Dailies and streaks are just for fun, and one button in your studio pass hides them.</small></p></div>
         <div><span>🔒</span><p><b>No account, no tracking</b><small>We don't ask who you are. Saves live on your device only.</small></p></div>
       </div>
