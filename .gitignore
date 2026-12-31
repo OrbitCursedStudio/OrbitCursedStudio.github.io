@@ -205,3 +205,13 @@
 /games/bellbough/img/*
 !/games/bellbough/img/*.webp
 !/games/bellbough/img/share.jpg
+# Six Feet Greedy: early playable version
+!/games/six-feet-greedy/
+/games/six-feet-greedy/*
+!/games/six-feet-greedy/index.html
+!/games/six-feet-greedy/game.js
+!/games/six-feet-greedy/cover.webp
+!/games/six-feet-greedy/share.jpg
+!/games/six-feet-greedy/art/
+/games/six-feet-greedy/art/*
+!/games/six-feet-greedy/art/*.webp

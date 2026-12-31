@@ -65,6 +65,8 @@ The home of 38 free, original browser games, with a daily challenge for most of 
 
 ### 🌳 In the making
 
+**[Six Feet Greedy](https://orbitcursedstudio.github.io/games/six-feet-greedy/)**: one-thumb grave robbing. An early version you can already play, on phone or computer.
+
 **[Bellbough](https://orbitcursedstudio.github.io/games/bellbough/)**: a creature-collecting RPG about a parcel that is a hundred years late. Not playable yet; the page has the trailer and pictures.
 
 ---
